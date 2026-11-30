@@ -13,6 +13,11 @@
 
     var dict = {
         en: {
+            'xp.now': "Now",
+            'xp.coOrg': "Reblate Solutions",
+            'xp.flOrg': "Independent · remote clients",
+            'xp.edOrg': "University of Kitakyushu",
+            'xp.tabs': "Roles",
             'footer.name': "Muhammad Kamran.",
             'footer.wordmark': "KAMRAN",
             'form.typing': "Usually replies within 24 hours",
@@ -223,8 +228,8 @@
             'facts.focusVal': "LLM apps & RAG · AI automation · AI-powered web apps · Full stack engineering",
 
             'exp.eyebrow': 'Experience',
-            'exp.title': 'Career <span class="grad-text">timeline</span>',
-            'exp.sub': 'Two clear phases: almost four years in-house at a software company, then independent work from Japan.',
+            'exp.title': "Where I've <span class=\"grad-text\">worked</span>",
+            'exp.sub': "Pick a role to see what I did there.",
             'exp.barAria': 'Career overview: Full Stack Engineer at Reblate Solutions from January 2021 to August 2024, freelance from August 2024 to present, and an M.Sc. completed between October 2024 and September 2026',
             'exp.segCompany': 'Reblate Solutions',
             'exp.segFreelance': 'Freelance',
@@ -496,6 +501,11 @@
         },
 
         ja: {
+            'xp.now': "現在",
+            'xp.coOrg': "Reblate Solutions",
+            'xp.flOrg': "個人・リモートのクライアント",
+            'xp.edOrg': "北九州市立大学大学院",
+            'xp.tabs': "経歴一覧",
             'footer.name': "ムハンマド・カムラン",
             'footer.wordmark': "カムラン",
             'form.typing': "通常24時間以内に返信します",
@@ -706,8 +716,8 @@
             'facts.focusVal': "LLMアプリ・RAG・AI自動化・AI搭載Webアプリ・フルスタック開発",
 
             'exp.eyebrow': '経歴',
-            'exp.title': 'キャリアの<span class="grad-text">あゆみ</span>',
-            'exp.sub': 'ソフトウェア開発会社での約4年間の社内開発と、日本を拠点としたフリーランスでの活動。2つのフェーズで歩んできました。',
+            'exp.title': "これまでの<span class=\"grad-text\">仕事</span>",
+            'exp.sub': "役割を選ぶと、詳しい内容が表示されます。",
             'exp.barAria': 'キャリア概要：2021年1月〜2024年8月 Reblate Solutionsでフルスタックエンジニア、2024年8月〜現在 フリーランス、2024年10月〜2026年9月 修士課程（修了）',
             'exp.segCompany': 'Reblate Solutions',
             'exp.segFreelance': 'フリーランス',

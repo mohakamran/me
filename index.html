@@ -720,49 +720,27 @@
             <div class="container">
                 <header class="fx-3d section-head reveal">
                     <span class="eyebrow" data-i18n="exp.eyebrow">Experience</span>
-                    <h2 id="exp-title" data-i18n-html="exp.title">Career <span class="grad-text">timeline</span></h2>
-                    <p class="section-sub" data-i18n="exp.sub">Two clear phases: almost four years in-house at a software company, then independent work from Japan.</p>
+                    <h2 id="exp-title" data-i18n-html="exp.title">Where I've <span class="grad-text">worked</span></h2>
+                    <p class="section-sub" data-i18n="exp.sub">Pick a role to see what I did there.</p>
                 </header>
 
-                <!-- Proportional overview bar: Jan 2021 → Dec 2026 (72 months) -->
-                <div class="career-bar reveal" role="img" aria-label="Career overview: Full Stack Engineer at Reblate Solutions from January 2021 to August 2024, freelance from August 2024 to present, and an M.Sc. completed between October 2024 and September 2026" data-i18n-attr="aria-label:exp.barAria">
-                    <div class="career-track">
-                        <span class="seg seg-company" data-tl="0" style="--from:0%;--to:59.7%"><span data-i18n="exp.segCompany">Reblate Solutions</span></span>
-                        <span class="seg seg-freelance" data-tl="1" style="--from:59.7%;--to:95.8%"><span data-i18n="exp.segFreelance">Freelance</span></span>
+                <div class="xp reveal">
+                    <div class="xp-tabs hue-cycle" role="tablist" aria-label="Roles" data-i18n-attr="aria-label:xp.tabs">
+                        <button type="button" class="xp-tab" role="tab" id="xp-t-fl" aria-controls="xp-p-fl" aria-selected="true" tabindex="0">
+                            <span class="xp-ico" aria-hidden="true"><i class="fa-solid fa-laptop-code"></i></span>
+                            <span class="xp-txt"><small data-i18n="exp.fl.date">Aug 2024 – Present</small><strong data-i18n="exp.fl.role">Freelance Full Stack &amp; AI Engineer</strong><span data-i18n="xp.flOrg">Independent · remote clients</span></span>
+                        </button>
+                        <button type="button" class="xp-tab" role="tab" id="xp-t-co" aria-controls="xp-p-co" aria-selected="false" tabindex="-1">
+                            <span class="xp-ico" aria-hidden="true"><i class="fa-solid fa-building"></i></span>
+                            <span class="xp-txt"><small data-i18n="exp.co.date">Jan 2021 – Aug 2024</small><strong data-i18n="exp.co.role">Full Stack Engineer</strong><span data-i18n="xp.coOrg">Reblate Solutions</span></span>
+                        </button>
+                        <button type="button" class="xp-tab" role="tab" id="xp-t-ed" aria-controls="xp-p-ed" aria-selected="false" tabindex="-1">
+                            <span class="xp-ico" aria-hidden="true"><i class="fa-solid fa-graduation-cap"></i></span>
+                            <span class="xp-txt"><small data-i18n="exp.ed.date">Oct 2024 – Sep 2026</small><strong data-i18n="exp.ed.role">M.Sc. Applied Information Systems</strong><span data-i18n="xp.edOrg">University of Kitakyushu</span></span>
+                        </button>
                     </div>
-                    <div class="career-track career-track-thin">
-                        <span class="seg seg-edu" data-tl="2" style="--from:62.5%;--to:95.8%"><span data-i18n="exp.segEdu">M.Sc.</span></span>
-                    </div>
-                    <ol class="career-years" aria-hidden="true">
-                        <li data-year="2021"></li><li data-year="2022"></li><li data-year="2023"></li><li data-year="2024"></li><li data-year="2025"></li><li data-year="2026"></li>
-                    </ol>
-                </div>
-
-                <ol class="timeline">
-                    <li class="tl-item reveal">
-                        <span class="tl-dot" aria-hidden="true"></span>
-                        <article class="tl-card glass">
-                            <header class="tl-head">
-                                <span class="tl-date" data-i18n="exp.co.date">Jan 2021 – Aug 2024</span>
-                                <span class="chip chip-accent" data-i18n="exp.co.type">Full-time · 3 yrs 8 mos</span>
-                            </header>
-                            <h3 data-i18n="exp.co.role">Full Stack Engineer</h3>
-                            <p class="tl-org"><i class="fa-solid fa-building" aria-hidden="true"></i><span data-i18n="exp.co.org">Reblate Solutions · Software development company, Pakistan</span></p>
-                            <ul class="tl-points">
-                                <li data-i18n="exp.co.p1">Engineered 15+ production web applications for internal business systems and e-commerce clients.</li>
-                                <li data-i18n="exp.co.p2">Owned features end-to-end: database design, Laravel/PHP back ends, REST APIs and React front ends.</li>
-                                <li data-i18n="exp.co.p3">Built custom WordPress/WooCommerce and Shopify stores, including payment-gateway integrations.</li>
-                            </ul>
-                            <p class="tl-key"><i class="fa-solid fa-trophy" aria-hidden="true"></i><span data-i18n="exp.co.key">Key achievement: built the company CRM that centralized customer data and employee performance tracking — improving team workflow efficiency by 70%.</span></p>
-                            <ul class="tag-list" aria-label="Stack">
-                                <li>PHP</li><li>Laravel</li><li>React</li><li>JavaScript</li><li>MySQL</li><li>WordPress</li><li>Shopify</li>
-                            </ul>
-                        </article>
-                    </li>
-
-                    <li class="tl-item reveal">
-                        <span class="tl-dot" aria-hidden="true"></span>
-                        <article class="tl-card glass">
+                    <div class="xp-panels">
+                        <article class="tl-card glass xp-panel" id="xp-p-fl" role="tabpanel" aria-labelledby="xp-t-fl">
                             <header class="tl-head">
                                 <span class="tl-date" data-i18n="exp.fl.date">Aug 2024 – Present</span>
                                 <span class="chip chip-accent" data-i18n="exp.fl.type">Freelance · Remote</span>
@@ -779,11 +757,24 @@
                                 <li>Python</li><li>FastAPI</li><li>OpenAI API</li><li>LangChain</li><li>RAG</li><li>Streamlit</li><li>Next.js</li><li>Laravel</li><li>Docker</li>
                             </ul>
                         </article>
-                    </li>
-
-                    <li class="tl-item tl-item-edu reveal">
-                        <span class="tl-dot" aria-hidden="true"></span>
-                        <article class="tl-card glass">
+                        <article class="tl-card glass xp-panel xp-off" id="xp-p-co" role="tabpanel" aria-labelledby="xp-t-co" inert aria-hidden="true">
+                            <header class="tl-head">
+                                <span class="tl-date" data-i18n="exp.co.date">Jan 2021 – Aug 2024</span>
+                                <span class="chip chip-accent" data-i18n="exp.co.type">Full-time · 3 yrs 8 mos</span>
+                            </header>
+                            <h3 data-i18n="exp.co.role">Full Stack Engineer</h3>
+                            <p class="tl-org"><i class="fa-solid fa-building" aria-hidden="true"></i><span data-i18n="exp.co.org">Reblate Solutions · Software development company, Pakistan</span></p>
+                            <ul class="tl-points">
+                                <li data-i18n="exp.co.p1">Engineered 15+ production web applications for internal business systems and e-commerce clients.</li>
+                                <li data-i18n="exp.co.p2">Owned features end-to-end: database design, Laravel/PHP back ends, REST APIs and React front ends.</li>
+                                <li data-i18n="exp.co.p3">Built custom WordPress/WooCommerce and Shopify stores, including payment-gateway integrations.</li>
+                            </ul>
+                            <p class="tl-key"><i class="fa-solid fa-trophy" aria-hidden="true"></i><span data-i18n="exp.co.key">Key achievement: built the company CRM that centralized customer data and employee performance tracking — improving team workflow efficiency by 70%.</span></p>
+                            <ul class="tag-list" aria-label="Stack">
+                                <li>PHP</li><li>Laravel</li><li>React</li><li>JavaScript</li><li>MySQL</li><li>WordPress</li><li>Shopify</li>
+                            </ul>
+                        </article>
+                        <article class="tl-card glass xp-panel xp-off" id="xp-p-ed" role="tabpanel" aria-labelledby="xp-t-ed" inert aria-hidden="true">
                             <header class="tl-head">
                                 <span class="tl-date" data-i18n="exp.ed.date">Oct 2024 – Sep 2026</span>
                                 <span class="chip chip-success"><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span data-i18n="exp.ed.type">Graduated</span></span>
@@ -792,8 +783,8 @@
                             <p class="tl-org"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i><span data-i18n="exp.ed.org">University of Kitakyushu, Japan · MEXT Scholarship</span></p>
                             <p class="tl-summary" data-i18n="exp.ed.summary">Completed alongside freelance work. Research on traffic psychology, driver behavior and speech articulation using Python and the CARLA simulator (Unreal Engine), resulting in three first-author conference papers — all presented, including one in IEEE Xplore.</p>
                         </article>
-                    </li>
-                </ol>
+                    </div>
+                </div>
             </div>
         </section>
 
