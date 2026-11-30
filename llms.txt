@@ -1,6 +1,6 @@
-# Muhammad Kamran — Full Stack & AI Engineer (Japan)
+# Muhammad Kamran — AI Engineer (LLMs, RAG, AI Automation) · Full Stack (Japan)
 
-> Muhammad Kamran is a Full Stack & AI Engineer based in Kitakyushu, Fukuoka, Japan, with 5+ years of professional experience. He builds production web apps, SaaS platforms, ERPs and LLM-powered products with Laravel, React, Next.js, Node.js, Python and FastAPI. He works in English and Japanese and is open to full-time roles in Japan and remote freelance work.
+> Muhammad Kamran is an AI Engineer in Japan who builds LLM applications, RAG systems and AI automation with Python, FastAPI, OpenAI, LangChain and vector databases (FAISS, Pinecone), and machine-learning models with scikit-learn and TensorFlow. This AI work is backed by 5+ years of professional full stack engineering with Laravel, React and Next.js. He works in English and Japanese and is open to AI engineering roles in Japan and remote freelance AI projects.
 
 Website: https://kamranweb.vercel.app/
 GitHub: https://github.com/mohakamran
@@ -8,25 +8,31 @@ LinkedIn: https://www.linkedin.com/in/mokamran/
 Email: mohammadkamran1515@gmail.com
 
 ## Key facts
-- Role: Full Stack & AI Engineer (backend, front end, LLM applications)
+- Role: AI Engineer (LLM applications, RAG, AI automation, machine learning) and Full Stack Engineer
 - Location: Kitakyushu, Fukuoka, Japan (JST, UTC+9)
 - Languages: English and Japanese
-- Education: M.Sc. Applied Information Systems, University of Kitakyushu (2026), MEXT scholar; B.Sc. IT, University of Gujrat
-- Experience: ~4 years as Full Stack Engineer at Reblate Solutions (15+ production apps, CRM that improved workflow efficiency by 70%); independent full stack & AI work since August 2024
-- Research: traffic behaviour with Python and the CARLA driving simulator; papers at SICE 2026 and VTCA 2026
-- Stack: Laravel/PHP 8, Node.js, Python, FastAPI, Django, React, Next.js, TypeScript, Tailwind CSS, MySQL, PostgreSQL, SQLite, Firebase, OpenAI, Google Gemini, Ollama, RAG, Shopify, WordPress
+- Education: M.Sc. Applied Information Systems, University of Kitakyushu (September 2026), MEXT scholar; B.Sc. IT, University of Gujrat
+- Experience: ~4 years as Full Stack Engineer at Reblate Solutions (15+ production apps, CRM that improved workflow efficiency by 70%); freelance Full Stack & AI Engineer since August 2024
+- Research: three first-author papers, all presented — ICCITX 2026 (IEEE Xplore), SICE 2026 (Yokohama) and VTCA 2026 (University of Miyazaki, presented 27 November 2026; Springer proceedings forthcoming)
+- AI skills: LLMs (OpenAI, Claude, Gemini, Ollama), generative AI, prompt engineering, structured outputs, LangChain, RAG, embeddings, FAISS, Pinecone, vector databases, scikit-learn, TensorFlow/Keras, pandas, NumPy, Seaborn, statistics
+- Engineering skills: Python, FastAPI, pytest, test automation, Docker, CI/CD with GitHub Actions, Laravel/PHP, React, Next.js, TypeScript, Node.js, PostgreSQL, MySQL, MongoDB, Redis
 
-## AI case studies
+## AI & machine-learning case studies
 - [Scholaria](https://github.com/mohakamran/scholaria): private, offline AI research assistant (Ollama, FastAPI, Streamlit, SQLite FTS5). Page-cited RAG answers, statistics computed in Python, 64 tests.
 - [Personal Doctor AI](https://github.com/mohakamran/personal-doctor-ai): local-first health companion (React 19, FastAPI, OpenAI Responses API) with an emergency-symptom safety layer, 69 tests.
 - [Japanese AI Tutor](https://github.com/mohakamran/japanese-ai-tutor): AI Japanese teacher with Pydantic-validated structured outputs and code-based quiz scoring, 208 tests.
 - [JobAI Japan](https://github.com/mohakamran/jobai-japan): generates Japanese résumés (履歴書, 職務経歴書) with Gemini, plus job matching and an application tracker.
+- [LearnFlow AI](https://github.com/mohakamran/LearnFlow): GPT-4o turns a learning goal into a step-by-step roadmap (Laravel 12 API, React 19, Docker).
+- [Customer Churn Prediction](https://github.com/mohakamran/customer-churn-predictor): five scikit-learn models on the IBM Telco dataset; Gradient Boosting best with ROC-AUC 0.843.
+
+## More AI & ML projects
+- [SMS Spam Classifier](https://github.com/mohakamran/sms-text-classification) (TF-IDF + Logistic Regression), [Healthcare Cost Prediction](https://github.com/mohakamran/health-cost-predictor) (TensorFlow regression, MAE under $3,500), [Cats vs Dogs CNN](https://github.com/mohakamran/dog-image-classifier) (TensorFlow/Keras), [Book Recommendation Engine](https://github.com/mohakamran/book-recommendation) (KNN), [Adaptive Rock-Paper-Scissors AI](https://github.com/mohakamran/rock-paper-scissors), [Neural Nexus](https://github.com/mohakamran/neural-nexus), [CVInsight](https://github.com/mohakamran/cvinsight-ai-resume-analyzer), [AceHire](https://github.com/mohakamran/acehire), [AI Engineering Academy](https://github.com/mohakamran/ai-engineering-academy)
 
 ## Full-stack & SaaS case studies
 - [GymFlow](https://github.com/mohakamran/gymflow): multi-tenant gym management SaaS (Laravel 13), 85 tests.
 - [MediCore](https://github.com/mohakamran/medicore-pharmacy-erp): pharmacy ERP with FEFO batch inventory and barcode POS (Laravel 13), 88 tests.
 - [PixelForge](https://github.com/mohakamran/pixelforge): privacy-first image toolkit (Next.js).
-- [LearnFlow](https://github.com/mohakamran/LearnFlow), [StayEase](https://github.com/mohakamran/stayease), [Task Manager](https://github.com/mohakamran/task-manager), [Bulk Email Sender](https://github.com/mohakamran/bulk_email_sender), [TravelX](https://github.com/mohakamran/travelx)
+- Also: [StayEase](https://github.com/mohakamran/stayease), [Task Manager](https://github.com/mohakamran/task-manager), [Bulk Email Sender](https://github.com/mohakamran/bulk_email_sender), [TravelX](https://github.com/mohakamran/travelx)
 
 ## Optional
 - [CV (PDF)](https://kamranweb.vercel.app/japan-kamran-cv.pdf)

@@ -159,6 +159,69 @@ window.SITE_DATA = {
             links: { github: 'https://github.com/mohakamran/jobai-japan' }
         },
         {
+            id: 'learnflow',
+            highlights: [
+                { en: 'GPT-4o turns a learning goal into a step-by-step roadmap', ja: 'GPT-4oが学習目標をステップ式のロードマップに変換' },
+                { en: 'Lessons unlock in order, with XP, levels and daily streaks', ja: 'レッスンは順番に解放され、XP・レベル・連続学習日数で継続を支援' },
+                { en: 'One-command Docker setup: MySQL, Laravel API, React + Nginx', ja: 'Dockerのコマンド1つでMySQL・Laravel API・React＋Nginxが起動' }
+            ],
+            category: 'ai',
+            image: 'img/projects/learnflow.webp',
+            label: { en: 'AI · Full stack', ja: 'AI・フルスタック' },
+            title: { en: 'LearnFlow AI', ja: 'LearnFlow AI（AI学習プラットフォーム）' },
+            summary: {
+                en: 'An AI learning platform that turns a goal into a step-by-step roadmap with curated videos and articles, XP levels, streaks and progress tracking.',
+                ja: '学びたい目標を伝えるだけで、厳選された動画や記事付きのステップ式ロードマップを作成するAI学習プラットフォーム。XP・レベル・連続学習日数・進捗管理にも対応しています。'
+            },
+            role: { en: 'Sole developer (API + frontend)', ja: '個人開発（API・フロントエンド）' },
+            problem: {
+                en: 'Self-learners lose time deciding what to study next and lose motivation without structure or visible progress.',
+                ja: '独学では「次に何を学ぶか」を決めるのに時間がかかり、体系的な道筋や進捗が見えないとモチベーションも続きません。'
+            },
+            solution: {
+                en: 'Users describe a goal and experience level, and GPT-4o generates a structured roadmap where each lesson links to real tutorials and documentation. Lessons unlock one after another, with XP, levels, daily streaks, weekly activity charts and notifications. The Laravel 12 REST API uses Sanctum token authentication; the React 19 + TypeScript frontend uses TanStack Query, with light and dark themes.',
+                ja: '目標と経験レベルを入力すると、GPT-4oが体系的なロードマップを生成し、各レッスンに実際のチュートリアルや公式ドキュメントへのリンクを付けます。レッスンは順番に解放され、XP・レベル・連続学習日数・週間アクティビティのグラフ・通知でモチベーションを支えます。Laravel 12のREST APIはSanctumのトークン認証を使い、React 19＋TypeScriptのフロントエンドはTanStack Queryで構築し、ライト／ダークテーマにも対応しました。'
+            },
+            result: {
+                en: 'Runs with one command via Docker Compose — MySQL, the Laravel API and the React app served by Nginx.',
+                ja: 'Docker Composeのコマンド1つで、MySQL・Laravel API・Nginxで配信するReactアプリが起動します。'
+            },
+            stack: ['Laravel 12', 'React 19', 'TypeScript', 'MySQL', 'OpenAI GPT-4o', 'Docker'],
+            links: { github: 'https://github.com/mohakamran/LearnFlow' }
+        },
+        {
+            id: 'churn',
+            highlights: [
+                { en: 'Five models compared on ROC-AUC, the right metric for a 73/27 class imbalance', ja: 'クラス不均衡（73:27）に適したROC-AUCで5つのモデルを比較' },
+                { en: 'Reproducible scikit-learn Pipeline with ColumnTransformer, scaling and one-hot encoding', ja: 'ColumnTransformer・標準化・One-Hotエンコーディングを組み込んだ再現性のあるscikit-learnパイプライン' },
+                { en: 'Turns predictions into retention actions, with the top five churn drivers explained', ja: '解約の主要因5つを示し、予測結果を具体的な顧客維持施策につなげる' }
+            ],
+            category: 'ai',
+            image: 'img/projects/customer-churn.webp',
+            label: { en: 'Machine learning', ja: '機械学習' },
+            title: { en: 'Customer Churn Prediction', ja: '顧客解約（チャーン）予測' },
+            summary: {
+                en: 'An end-to-end machine-learning project that predicts which telecom customers will leave, compares five models and explains the business drivers behind churn.',
+                ja: '通信会社の顧客のうち誰が解約するかを予測し、5つのモデルを比較したうえで、解約の背景にある要因まで説明するエンドツーエンドの機械学習プロジェクトです。'
+            },
+            role: { en: 'Data analysis, modelling & insights', ja: 'データ分析・モデル構築・考察' },
+            problem: {
+                en: 'Telecom companies lose 15–25% of customers a year, and winning new ones costs far more than keeping existing ones. With only about a quarter of customers churning, a model that simply predicts "stays" looks accurate but is useless.',
+                ja: '通信業界では年間15〜25%の顧客が解約し、新規獲得には既存顧客の維持よりはるかに大きなコストがかかります。解約者は全体の約4分の1しかいないため、「解約しない」とだけ予測するモデルでも正解率は高く見えますが、実際には役に立ちません。'
+            },
+            solution: {
+                en: 'Using the IBM Telco dataset (7,043 customers, 21 features), I cleaned missing charges, encoded 15 categorical features and scaled the numeric ones inside a scikit-learn Pipeline with a ColumnTransformer. Exploratory analysis surfaced the churn drivers, and Logistic Regression, Random Forest, Gradient Boosting, SVM and k-NN were trained on a stratified 80/20 split and compared on ROC-AUC, F1, precision and recall.',
+                ja: 'IBM Telcoデータセット（顧客7,043人・21特徴量）を使用し、欠損値の処理、15のカテゴリ変数のエンコード、数値の標準化をColumnTransformerを含むscikit-learnパイプラインにまとめました。探索的データ分析で解約要因を明らかにし、ロジスティック回帰・ランダムフォレスト・勾配ブースティング・SVM・k近傍法を層化した80/20の分割で学習させ、ROC-AUC・F1・適合率・再現率で比較しました。'
+            },
+            result: {
+                en: 'Gradient Boosting scored the best ROC-AUC (0.843). Month-to-month contracts, fiber-optic service, electronic-check payment, short tenure and missing security add-ons were the strongest drivers — each turned into a concrete retention recommendation.',
+                ja: '勾配ブースティングが最も高いROC-AUC（0.843）を記録しました。月単位の契約、光回線、電子小切手での支払い、契約期間の短さ、セキュリティ系オプションの未加入が主な要因で、それぞれを具体的な顧客維持施策の提案につなげました。'
+            },
+            metric: { value: '0.843', label: { en: 'ROC-AUC (Gradient Boosting)', ja: 'ROC-AUC（勾配ブースティング）' } },
+            stack: ['Python', 'scikit-learn', 'pandas', 'NumPy', 'Seaborn', 'Jupyter'],
+            links: { github: 'https://github.com/mohakamran/customer-churn-predictor' }
+        },
+        {
             id: 'gymflow',
             highlights: [
                 { en: 'Self-service signup with a fully isolated, branded workspace for every gym', ja: 'ジムごとに完全に分離された、ブランド付きワークスペースをセルフ登録で提供' },
@@ -256,161 +319,6 @@ window.SITE_DATA = {
             },
             stack: ['React 19', 'TypeScript', 'Vite', 'Tailwind CSS', 'Canvas API', 'Gemini API'],
             links: { github: 'https://github.com/mohakamran/pixelforge', live: 'https://pixelforge-images.vercel.app/' }
-        },
-        {
-            id: 'learnflow',
-            highlights: [
-                { en: 'GPT-4o turns a learning goal into a step-by-step roadmap', ja: 'GPT-4oが学習目標をステップ式のロードマップに変換' },
-                { en: 'Lessons unlock in order, with XP, levels and daily streaks', ja: 'レッスンは順番に解放され、XP・レベル・連続学習日数で継続を支援' },
-                { en: 'One-command Docker setup: MySQL, Laravel API, React + Nginx', ja: 'Dockerのコマンド1つでMySQL・Laravel API・React＋Nginxが起動' }
-            ],
-            category: 'web-app',
-            image: 'img/projects/learnflow.webp',
-            label: { en: 'AI · Full stack', ja: 'AI・フルスタック' },
-            title: { en: 'LearnFlow AI', ja: 'LearnFlow AI（AI学習プラットフォーム）' },
-            summary: {
-                en: 'An AI learning platform that turns a goal into a step-by-step roadmap with curated videos and articles, XP levels, streaks and progress tracking.',
-                ja: '学びたい目標を伝えるだけで、厳選された動画や記事付きのステップ式ロードマップを作成するAI学習プラットフォーム。XP・レベル・連続学習日数・進捗管理にも対応しています。'
-            },
-            role: { en: 'Sole developer (API + frontend)', ja: '個人開発（API・フロントエンド）' },
-            problem: {
-                en: 'Self-learners lose time deciding what to study next and lose motivation without structure or visible progress.',
-                ja: '独学では「次に何を学ぶか」を決めるのに時間がかかり、体系的な道筋や進捗が見えないとモチベーションも続きません。'
-            },
-            solution: {
-                en: 'Users describe a goal and experience level, and GPT-4o generates a structured roadmap where each lesson links to real tutorials and documentation. Lessons unlock one after another, with XP, levels, daily streaks, weekly activity charts and notifications. The Laravel 12 REST API uses Sanctum token authentication; the React 19 + TypeScript frontend uses TanStack Query, with light and dark themes.',
-                ja: '目標と経験レベルを入力すると、GPT-4oが体系的なロードマップを生成し、各レッスンに実際のチュートリアルや公式ドキュメントへのリンクを付けます。レッスンは順番に解放され、XP・レベル・連続学習日数・週間アクティビティのグラフ・通知でモチベーションを支えます。Laravel 12のREST APIはSanctumのトークン認証を使い、React 19＋TypeScriptのフロントエンドはTanStack Queryで構築し、ライト／ダークテーマにも対応しました。'
-            },
-            result: {
-                en: 'Runs with one command via Docker Compose — MySQL, the Laravel API and the React app served by Nginx.',
-                ja: 'Docker Composeのコマンド1つで、MySQL・Laravel API・Nginxで配信するReactアプリが起動します。'
-            },
-            stack: ['Laravel 12', 'React 19', 'TypeScript', 'MySQL', 'OpenAI GPT-4o', 'Docker'],
-            links: { github: 'https://github.com/mohakamran/LearnFlow' }
-        },
-        {
-            id: 'stayease',
-            highlights: [
-                { en: 'JWT authentication with separate guest and host roles', ja: 'ゲストとホストの権限を分けたJWT認証' },
-                { en: 'Booking engine that rejects overlapping dates', ja: '日程の重複を防ぐ予約エンジン' },
-                { en: 'Dockerized PostgreSQL, Redis, Celery, Django and React', ja: 'PostgreSQL・Redis・Celery・Django・ReactをDockerで構成' }
-            ],
-            category: 'web-app',
-            image: 'img/projects/stayease.webp',
-            label: { en: 'Full stack', ja: 'フルスタック' },
-            title: { en: 'StayEase — Property Booking Platform', ja: 'StayEase（宿泊予約プラットフォーム）' },
-            summary: {
-                en: 'An Airbnb-style booking platform with guest and host roles, property listings, search, conflict-free bookings, payments and reviews.',
-                ja: 'ゲストとホストの役割、物件掲載、検索、重複のない予約、決済、レビューを備えたAirbnb型の宿泊予約プラットフォームです。'
-            },
-            role: { en: 'Sole developer', ja: '個人開発（単独）' },
-            problem: {
-                en: 'A booking platform has to serve two kinds of users and must never let two guests book the same property for overlapping dates.',
-                ja: '宿泊予約サービスでは、ゲストとホストという2種類のユーザーに対応し、同じ物件に日程が重なる予約が入らないようにする必要があります。'
-            },
-            solution: {
-                en: 'A Django REST Framework API with JWT authentication and guest/host roles. Hosts list and manage properties with images; guests search, filter, book and review. The booking engine rejects overlapping dates, a simulated payment step confirms the booking, and each role has its own dashboard. The frontend is React with Vite and Tailwind CSS.',
-                ja: 'Django REST FrameworkのAPIで、JWT認証とゲスト／ホストの権限管理を実装しました。ホストは画像付きで物件を掲載・管理し、ゲストは検索・絞り込み・予約・レビューができます。予約エンジンは日程の重複を防ぎ、決済シミュレーションで予約を確定し、役割ごとに専用のダッシュボードを用意しました。フロントエンドはReact・Vite・Tailwind CSSです。'
-            },
-            result: {
-                en: 'A Dockerized stack — PostgreSQL, Redis, Celery, Django and React — with a documented REST API.',
-                ja: 'PostgreSQL・Redis・Celery・Django・ReactをDockerでまとめて起動でき、REST APIもドキュメント化しています。'
-            },
-            stack: ['Django REST Framework', 'React', 'PostgreSQL', 'Celery', 'Redis', 'Docker'],
-            links: { github: 'https://github.com/mohakamran/stayease' }
-        },
-        {
-            id: 'task-manager',
-            highlights: [
-                { en: 'Drag-and-drop board across Pending, Working and Completed', ja: '「未着手・作業中・完了」をドラッグ＆ドロップで移動できるボード' },
-                { en: 'bcrypt hashing, JWT authentication and protected routes', ja: 'bcryptによるハッシュ化、JWT認証、保護されたルート' },
-                { en: 'Containerized with Docker Compose', ja: 'Docker Composeでコンテナ化' }
-            ],
-            category: 'web-app',
-            image: 'img/projects/task-manager.webp',
-            label: { en: 'MERN', ja: 'MERN' },
-            title: { en: 'MERN Task Manager', ja: 'MERNタスク管理アプリ' },
-            summary: {
-                en: 'A full-stack task manager with secure accounts and a drag-and-drop board that moves tasks between Pending, Working and Completed.',
-                ja: '安全なアカウント管理と、タスクを「未着手・作業中・完了」の間でドラッグ＆ドロップで移動できるボードを備えたフルスタックのタスク管理アプリです。'
-            },
-            role: { en: 'Sole developer', ja: '個人開発（単独）' },
-            problem: {
-                en: 'Small teams and individuals need a simple, private place to track work — without the complexity of large project-management tools.',
-                ja: '小規模チームや個人には、大規模なプロジェクト管理ツールほど複雑ではない、シンプルで安全に作業を管理できる場所が必要です。'
-            },
-            solution: {
-                en: 'An Express 5 + MongoDB API with bcrypt password hashing, JWT authentication and protected routes, and a React 18 frontend with a three-column drag-and-drop board, task editing, confirmation dialogs, toast notifications, a profile page and a collapsible sidebar.',
-                ja: 'Express 5とMongoDBのAPIで、bcryptによるパスワードのハッシュ化、JWT認証、保護されたルートを実装しました。React 18のフロントエンドには、3列のドラッグ＆ドロップボード、タスク編集、確認ダイアログ、トースト通知、プロフィール画面、折りたたみ式サイドバーを備えています。'
-            },
-            result: {
-                en: 'Containerized with Docker Compose, with every change saved to MongoDB in real time.',
-                ja: 'Docker Composeでコンテナ化し、すべての変更をリアルタイムでMongoDBに保存します。'
-            },
-            stack: ['MongoDB', 'Express 5', 'React 18', 'Node.js', 'JWT', 'Docker'],
-            links: { github: 'https://github.com/mohakamran/task-manager' }
-        },
-        {
-            id: 'bulk-email',
-            highlights: [
-                { en: 'A personalized email for each recipient, with a CV attached', ja: '受信者ごとにパーソナライズし、CVを添付したメールを送信' },
-                { en: 'Spaced-out sending, with each email tracked as sent, pending or failed', ja: '送信間隔を空け、各メールを「送信済み・保留・失敗」で記録' },
-                { en: 'Searchable dashboard with one-click resend', ja: '検索できるダッシュボードと、ワンクリック再送信' }
-            ],
-            category: 'web-app',
-            image: 'img/projects/bulk-email.webp',
-            label: { en: 'Automation', ja: '業務自動化' },
-            title: { en: 'Bulk Email Sender', ja: '一括メール送信ツール' },
-            summary: {
-                en: 'A Laravel tool that sends personalized outreach emails — each with a CV attached — to a whole list of contacts, and tracks the status of every message.',
-                ja: '連絡先リスト全員に、CVを添付したパーソナライズされたメールを一括送信し、すべてのメールの送信状況を追跡できるLaravel製ツールです。'
-            },
-            role: { en: 'Sole developer', ja: '個人開発（単独）' },
-            problem: {
-                en: 'Reaching out to many professors or companies means writing near-identical emails one by one and keeping track of who has been contacted.',
-                ja: '多くの教授や企業に連絡するには、ほぼ同じ内容のメールを1通ずつ作成し、誰に送ったかを自分で管理する必要がありました。'
-            },
-            solution: {
-                en: 'Paste names, email addresses, universities and research fields, attach one PDF CV, and the app sends each person a personalized email. Sends are spaced out to respect mail-server limits, each one is logged as sent, pending or failed, and a searchable dashboard lets you filter by status and resend individual emails. Behind a login, with a queued job for background sending.',
-                ja: '名前・メールアドレス・大学・研究分野を貼り付け、PDFのCVを1つ添付するだけで、一人ひとりに合わせたメールを送信します。メールサーバーの制限に合わせて送信間隔を空け、各メールを「送信済み・保留・失敗」として記録します。検索できるダッシュボードでステータス別に絞り込み、個別に再送信することもできます。ログイン保護とバックグラウンド送信用のキュージョブにも対応しています。'
-            },
-            result: {
-                en: 'Replaces one-by-one manual outreach with a single form, with a full record of every email sent.',
-                ja: '1通ずつの手作業を1つのフォーム入力に置き換え、送信したすべてのメールを記録として残せるようにしました。'
-            },
-            stack: ['Laravel 12', 'PHP 8.2', 'MySQL', 'Laravel Queues', 'Bootstrap'],
-            links: { github: 'https://github.com/mohakamran/bulk_email_sender' }
-        },
-        {
-            id: 'travelx',
-            highlights: [
-                { en: 'Guided 4-step booking, pre-filled from destination pages', ja: '目的地ページから自動入力される4ステップの予約フロー' },
-                { en: 'Particle effects, Framer Motion transitions and glass UI', ja: 'パーティクル演出、Framer Motionの画面遷移、ガラス風UI' },
-                { en: 'Destination filters and an interactive Leaflet map', ja: '目的地の絞り込みと、インタラクティブなLeaflet地図' }
-            ],
-            category: 'web-app',
-            image: 'img/projects/travelx.webp',
-            label: { en: 'Frontend', ja: 'フロントエンド' },
-            title: { en: 'TravelX — Luxury Travel Booking', ja: 'TravelX（高級旅行予約サイト）' },
-            summary: {
-                en: 'A cinematic luxury-travel booking site with particle effects, destination filters, an interactive map and a guided 4-step booking flow.',
-                ja: 'パーティクル演出、目的地の絞り込み、インタラクティブな地図、4ステップの予約フローを備えた、映画のような雰囲気の高級旅行予約サイトです。'
-            },
-            role: { en: 'Design & development', ja: 'デザイン・開発' },
-            problem: {
-                en: 'Luxury travel brands need a site that feels premium yet still makes booking quick and easy.',
-                ja: '高級旅行ブランドには、高級感のある体験と、迷わずスムーズに予約できる使いやすさの両立が求められます。'
-            },
-            solution: {
-                en: 'A React 18 + TypeScript site with a "Sunset Explorer" design, tsparticles background, Framer Motion transitions and glass-style UI. A 4-step booking flow (destination → dates → services → details) is pre-filled from destination pages, with a date-picker calendar and add-on services. Destinations can be filtered by continent, name and price, and shown on a Leaflet map.',
-                ja: 'React 18とTypeScriptで、「サンセット・エクスプローラー」をテーマにしたデザイン、tsparticlesの背景、Framer Motionの画面遷移、ガラス風のUIを実装しました。4ステップの予約フロー（目的地→日程→サービス→詳細）は目的地ページから自動入力され、カレンダーでの日付選択やオプションサービスにも対応しています。目的地は大陸・名前・価格で絞り込め、Leafletの地図で表示できます。'
-            },
-            result: {
-                en: 'Live on Vercel, with a code-split, optimized Vite build.',
-                ja: 'Vercelで公開中。Viteによるコード分割と最適化を行っています。'
-            },
-            stack: ['React 18', 'TypeScript', 'Vite', 'Tailwind CSS', 'Framer Motion', 'React Leaflet'],
-            links: { github: 'https://github.com/mohakamran/travelx', live: 'https://travelx-gold.vercel.app/' }
         }
     ],
 
@@ -419,14 +327,23 @@ window.SITE_DATA = {
     archive: [
         /* Web apps */
         { image: 'img/projects/pinspire.webp', category: 'web-app', isNew: true, title: { en: 'Pinspire', ja: 'Pinspire（ビジュアル発見アプリ）' }, desc: { en: 'Full-stack visual discovery app with a masonry feed, boards and pin details — Next.js 16 front end on a Laravel 13 REST API.', ja: 'メイソンリー型フィード、ボード、ピン詳細を備えたビジュアル発見アプリ。Next.js 16のフロントエンドとLaravel 13のREST API。' }, tags: ['Next.js 16', 'Laravel 13'], github: 'https://github.com/mohakamran/pinspire' },
+        { image: 'img/projects/stayease.webp', category: 'web-app', title: { en: 'StayEase — Property Booking Platform', ja: 'StayEase（宿泊予約プラットフォーム）' }, desc: { en: 'An Airbnb-style booking platform with guest and host roles, search, conflict-free bookings, payments and reviews (Django REST + React).', ja: 'ゲスト／ホストの権限、検索、日程が重複しない予約、決済、レビューを備えたAirbnb風の予約プラットフォーム（Django REST＋React）。' }, tags: ['Django REST', 'React'], github: 'https://github.com/mohakamran/stayease' },
+        { image: 'img/projects/task-manager.webp', category: 'web-app', title: { en: 'MERN Task Manager', ja: 'MERNタスク管理アプリ' }, desc: { en: 'A full-stack task manager with JWT accounts and a drag-and-drop board across Pending, Working and Completed.', ja: 'JWT認証のアカウントと、「未着手・作業中・完了」を移動できるドラッグ＆ドロップのボードを備えたタスク管理アプリ。' }, tags: ['MongoDB', 'React'], github: 'https://github.com/mohakamran/task-manager' },
+        { image: 'img/projects/bulk-email.webp', category: 'web-app', title: { en: 'Bulk Email Sender', ja: '一括メール送信ツール' }, desc: { en: 'A Laravel tool that sends personalized emails with a CV attached to a whole contact list and tracks every message as sent, pending or failed.', ja: '連絡先リスト全員にCVを添付したパーソナライズメールを送り、各メールの状態（送信済み・保留・失敗）を記録するLaravel製ツール。' }, tags: ['Laravel', 'Queues'], github: 'https://github.com/mohakamran/bulk_email_sender' },
+        { image: 'img/projects/travelx.webp', category: 'javascript', title: { en: 'TravelX — Luxury Travel Booking', ja: 'TravelX（高級旅行予約サイト）' }, desc: { en: 'A cinematic luxury-travel site with particle effects, destination filters, an interactive map and a guided 4-step booking flow.', ja: 'パーティクル演出、目的地の絞り込み、インタラクティブな地図、4ステップの予約フローを備えた高級旅行予約サイト。' }, tags: ['React', 'TypeScript'], github: 'https://github.com/mohakamran/travelx', live: 'https://travelx-gold.vercel.app/' },
         { image: 'img/projects/unique-links.webp', category: 'web-app', title: { en: 'Unique Links', ja: 'Unique Links' }, desc: { en: 'PHP-based website for a Pakistani web hosting company, with Linux shared-hosting plans and domain search.', ja: 'PHPで構築した、パキスタンのホスティング会社のWebサイト。Linux共用サーバーのプランとドメイン検索を掲載。' }, tags: ['PHP', 'Hosting'], live: 'https://www.unique-links.com.pk/' },
 
         /* AI & Data */
+        { image: 'img/projects/sms-spam.webp', category: 'ai', isNew: true, title: { en: 'SMS Spam Classifier', ja: 'SMSスパム分類器' }, desc: { en: 'A text-classification model that labels SMS messages as spam or ham, with text cleaning, TF-IDF features and Logistic Regression.', ja: 'テキストの前処理、TF-IDF特徴量、ロジスティック回帰でSMSを「スパム／通常」に分類するテキスト分類モデル。' }, tags: ['scikit-learn', 'NLP'], github: 'https://github.com/mohakamran/sms-text-classification' },
+        { image: 'img/projects/health-cost.webp', category: 'ai', isNew: true, title: { en: 'Healthcare Cost Prediction', ja: '医療費予測モデル' }, desc: { en: 'A neural-network regression model that predicts yearly medical expenses from age, BMI, smoking and region, with a mean absolute error under $3,500.', ja: '年齢・BMI・喫煙・地域から年間医療費を予測するニューラルネットワーク回帰モデル。平均絶対誤差は3,500ドル未満。' }, tags: ['TensorFlow', 'Regression'], github: 'https://github.com/mohakamran/health-cost-predictor' },
+        { image: 'img/projects/cats-dogs-cnn.webp', category: 'ai', isNew: true, title: { en: 'Cats vs Dogs Image Classifier', ja: '犬猫画像分類（CNN）' }, desc: { en: 'A convolutional neural network in TensorFlow/Keras that classifies cat and dog photos, using data augmentation to prevent overfitting.', ja: 'データ拡張で過学習を抑えながら、犬と猫の写真を分類するTensorFlow／Kerasの畳み込みニューラルネットワーク。' }, tags: ['TensorFlow', 'CNN'], github: 'https://github.com/mohakamran/dog-image-classifier' },
+        { image: 'img/projects/book-recommender.webp', category: 'ai', isNew: true, title: { en: 'Book Recommendation Engine', ja: '書籍レコメンドエンジン' }, desc: { en: 'A k-nearest-neighbours recommender trained on 1.1 million Book-Crossings ratings that returns the five most similar books to any title.', ja: 'Book-Crossingsの110万件の評価データで学習し、指定した本に最も近い5冊を返すk近傍法のレコメンドエンジン。' }, tags: ['scikit-learn', 'KNN'], github: 'https://github.com/mohakamran/book-recommendation' },
+        { image: 'img/projects/rps-ai.webp', category: 'ai', isNew: true, title: { en: 'Adaptive Rock-Paper-Scissors AI', ja: '適応型じゃんけんAI' }, desc: { en: 'A pattern-learning player that predicts each opponent’s next move from its move history and beats four different bots more than 60% of the time.', ja: '相手の手の履歴から次の手を予測するパターン学習型のプレイヤー。4種類のボットすべてに60%以上の勝率を記録。' }, tags: ['Python', 'pytest'], github: 'https://github.com/mohakamran/rock-paper-scissors' },
+        { image: 'img/projects/neural-nexus.webp', category: 'ai', title: { en: 'Neural Nexus', ja: 'Neural Nexus（ニューラルネット可視化）' }, desc: { en: 'An interactive neural-network visualizer: design layers with drag and drop, watch simulated training metrics and explore the network in 3D.', ja: 'ドラッグ＆ドロップで層を設計し、学習の推移をシミュレーションで確認し、ネットワークを3Dで探索できるニューラルネットワーク可視化ツール。' }, tags: ['React', 'Three.js'], github: 'https://github.com/mohakamran/neural-nexus', live: 'https://mohakamran.github.io/neural-nexus' },
         { image: 'img/projects/ai-engineering-academy.webp', category: 'ai', isNew: true, title: { en: 'AI Engineering Academy', ja: 'AI Engineering Academy' }, desc: { en: 'Day-by-day roadmap from zero to job-ready AI engineer: 294 lessons, 12 portfolio projects, 143 vetted resources, streaks and a learning journal.', ja: 'ゼロから実務レベルのAIエンジニアを目指す日別ロードマップ。294のレッスン、12のポートフォリオ課題、厳選した143の教材、連続学習記録と学習日誌。' }, tags: ['RAG & Agents', 'Vanilla JS'], github: 'https://github.com/mohakamran/ai-engineering-academy', live: 'https://mohakamran.github.io/ai-engineering-academy/' },
         { image: 'img/projects/cvinsight.webp', category: 'ai', title: { en: 'CVInsight — AI Resume Analyzer', ja: 'CVInsight（AI履歴書分析）' }, desc: { en: 'Scores résumés section by section, flags missing ATS keywords, matches them against a job description and exports a PDF report.', ja: '履歴書をセクションごとに採点し、ATSで不足しているキーワードを指摘。求人票との照合やPDFレポートの出力にも対応。' }, tags: ['Gemini', 'React'], github: 'https://github.com/mohakamran/cvinsight-ai-resume-analyzer', live: 'https://cvinsight-ai-resume-analyzer.vercel.app/' },
         { image: 'img/projects/acehire.webp', category: 'ai', title: { en: 'AceHire — AI Interviewer', ja: 'AceHire（AI面接官）' }, desc: { en: 'Simulates role-specific job interviews with adaptive difficulty and realistic follow-ups, then writes an honest hiring report.', ja: '職種別の模擬面接を、難易度の自動調整とリアルな深掘り質問で再現し、率直な採用評価レポートを作成。' }, tags: ['Gemini', 'TypeScript'], github: 'https://github.com/mohakamran/acehire' },
         { image: 'img/projects/sakura-learn.webp', category: 'ai', title: { en: 'Sakura Learn', ja: 'Sakura Learn（日本語学習）' }, desc: { en: 'Interactive Hiragana, Katakana and beginner vocabulary lessons with quizzes, pronunciation and saved progress.', ja: 'ひらがな・カタカナ・初級語彙をクイズや発音機能で学べる、進捗保存つきの学習アプリ。' }, tags: ['React', 'Gemini'], github: 'https://github.com/mohakamran/sakura-learn' },
-        { image: 'img/projects/customer-churn.webp', category: 'ai', title: { en: 'Customer Churn Prediction', ja: '顧客離反（チャーン）予測' }, desc: { en: 'End-to-end machine-learning pipeline that scores telecom customers by churn risk and explains the drivers.', ja: '通信サービスの顧客ごとに解約リスクを算出し、その要因まで可視化する機械学習パイプライン。' }, tags: ['Python', 'Machine Learning'], github: 'https://github.com/mohakamran/customer-churn-predictor' },
         { image: 'img/projects/sentiment.webp', category: 'ai', title: { en: 'Sentiment Analyzer', ja: '感情分析ツール' }, desc: { en: 'NLP tool that classifies the sentiment of reviews and free text with an instant web UI.', ja: 'レビューや自由記述テキストの感情を判定する、シンプルなWebツール。' }, tags: ['NLP', 'JavaScript'], github: 'https://github.com/mohakamran/sentiment-analyzer', live: 'https://sentiment-analyzer-demo.vercel.app/' },
 
         /* WordPress */
@@ -453,12 +370,12 @@ window.SITE_DATA = {
     ],
 
     /* ---------- Publications (first author on all) ----------
-       status: accepted | published;  date (dateEnd optional): ISO presentation date;
+       status: accepted | presented | published;  date (dateEnd optional): ISO presentation date;
        links: [{ href, label: i18n key, icon }] — the first one is the main button   */
     publications: [
         {
-            status: 'accepted',
-            date: '2026-11-25',
+            status: 'presented',
+            date: '2026-11-27',
             title: 'Spacing Over Speed: An Exploratory CARLA Study of Collision Risk During a Gradual Weather Transition',
             titleJa: '速度より車間距離：天候の段階的変化における衝突リスクに関するCARLAを用いた探索的研究',
             authors: ['Kamran, M.', 'Hayami, T.'],

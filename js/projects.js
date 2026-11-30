@@ -55,7 +55,10 @@
                 isNew: p.isNew
             };
         });
-        return featured.concat(data.archive);
+        // AI projects lead the grid, then everything else (original order kept within each group)
+        var ai = data.archive.filter(function (p) { return p.category === 'ai'; });
+        var rest = data.archive.filter(function (p) { return p.category !== 'ai'; });
+        return featured.concat(ai, rest);
     }
 
     function linkButtons(links) {

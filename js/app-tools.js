@@ -303,11 +303,12 @@
         },
         skills: function () {
             var groups = [
-                ['Frontend', 'React · Next.js · TypeScript · Tailwind · Three.js'],
-                ['Backend', 'Laravel · PHP · Node.js · Express · REST APIs'],
-                ['AI / Data', 'Python · Machine learning · NLP · OpenAI APIs'],
-                ['Data', 'MySQL · MongoDB · Firebase'],
-                ['CMS / Commerce', 'WordPress · WooCommerce · Shopify']
+                ['LLMs / GenAI', 'OpenAI · Claude · Gemini · Ollama · LangChain · prompt engineering'],
+                ['RAG', 'Embeddings · FAISS · Pinecone · vector databases · SQLite FTS5'],
+                ['ML / Data', 'Python · scikit-learn · TensorFlow · pandas · NumPy · Seaborn'],
+                ['AI Eng', 'FastAPI · pytest · Docker · GitHub Actions CI/CD · Streamlit'],
+                ['Full stack', 'Laravel · React · Next.js · TypeScript · Node.js'],
+                ['Data / Cloud', 'PostgreSQL · MySQL · MongoDB · Redis · Vercel']
             ];
             print(groups.map(function (g) { return row(g[0], esc(g[1])); }).join('<br>'));
         },

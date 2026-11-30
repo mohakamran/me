@@ -3170,3 +3170,6 @@ a.fct-item:hover { color: var(--accent); }
     .orb-3 { --orb-c: var(--accent-3); }
     .glass { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--surface-solid); }
 }
+
+/* AI skill groups get a soft accent edge so the AI-first focus reads at a glance */
+.skill-card-ai { border-color: color-mix(in srgb, var(--accent) 38%, var(--border)); }
