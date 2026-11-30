@@ -3222,7 +3222,7 @@ a.fct-item:hover { color: var(--accent); }
 .ap-proof > span:nth-child(2) { line-height: 1.35; }
 /* Certifications: one tidy row of five on desktop (no lone badge on a second line) */
 @media (min-width: 1100px) {
-    .cert-strip { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; width: 100%; }
+    .cert-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; width: 100%; max-width: 1000px; }
     .cert-strip > li { display: flex; }
     .cert-strip .cert-badge { width: 100%; }
 }

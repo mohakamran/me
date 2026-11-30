@@ -190,38 +190,6 @@ window.SITE_DATA = {
             links: { github: 'https://github.com/mohakamran/LearnFlow' }
         },
         {
-            id: 'churn',
-            highlights: [
-                { en: 'Five models compared on ROC-AUC, the right metric for a 73/27 class imbalance', ja: 'クラス不均衡（73:27）に適したROC-AUCで5つのモデルを比較' },
-                { en: 'Reproducible scikit-learn Pipeline with ColumnTransformer, scaling and one-hot encoding', ja: 'ColumnTransformer・標準化・One-Hotエンコーディングを組み込んだ再現性のあるscikit-learnパイプライン' },
-                { en: 'Turns predictions into retention actions, with the top five churn drivers explained', ja: '解約の主要因5つを示し、予測結果を具体的な顧客維持施策につなげる' }
-            ],
-            category: 'ai',
-            image: 'img/projects/customer-churn.webp',
-            label: { en: 'Machine learning', ja: '機械学習' },
-            title: { en: 'Customer Churn Prediction', ja: '顧客解約（チャーン）予測' },
-            summary: {
-                en: 'An end-to-end machine-learning project that predicts which telecom customers will leave, compares five models and explains the business drivers behind churn.',
-                ja: '通信会社の顧客のうち誰が解約するかを予測し、5つのモデルを比較したうえで、解約の背景にある要因まで説明するエンドツーエンドの機械学習プロジェクトです。'
-            },
-            role: { en: 'Data analysis, modelling & insights', ja: 'データ分析・モデル構築・考察' },
-            problem: {
-                en: 'Telecom companies lose 15–25% of customers a year, and winning new ones costs far more than keeping existing ones. With only about a quarter of customers churning, a model that simply predicts "stays" looks accurate but is useless.',
-                ja: '通信業界では年間15〜25%の顧客が解約し、新規獲得には既存顧客の維持よりはるかに大きなコストがかかります。解約者は全体の約4分の1しかいないため、「解約しない」とだけ予測するモデルでも正解率は高く見えますが、実際には役に立ちません。'
-            },
-            solution: {
-                en: 'Using the IBM Telco dataset (7,043 customers, 21 features), I cleaned missing charges, encoded 15 categorical features and scaled the numeric ones inside a scikit-learn Pipeline with a ColumnTransformer. Exploratory analysis surfaced the churn drivers, and Logistic Regression, Random Forest, Gradient Boosting, SVM and k-NN were trained on a stratified 80/20 split and compared on ROC-AUC, F1, precision and recall.',
-                ja: 'IBM Telcoデータセット（顧客7,043人・21特徴量）を使用し、欠損値の処理、15のカテゴリ変数のエンコード、数値の標準化をColumnTransformerを含むscikit-learnパイプラインにまとめました。探索的データ分析で解約要因を明らかにし、ロジスティック回帰・ランダムフォレスト・勾配ブースティング・SVM・k近傍法を層化した80/20の分割で学習させ、ROC-AUC・F1・適合率・再現率で比較しました。'
-            },
-            result: {
-                en: 'Gradient Boosting scored the best ROC-AUC (0.843). Month-to-month contracts, fiber-optic service, electronic-check payment, short tenure and missing security add-ons were the strongest drivers — each turned into a concrete retention recommendation.',
-                ja: '勾配ブースティングが最も高いROC-AUC（0.843）を記録しました。月単位の契約、光回線、電子小切手での支払い、契約期間の短さ、セキュリティ系オプションの未加入が主な要因で、それぞれを具体的な顧客維持施策の提案につなげました。'
-            },
-            metric: { value: '0.843', label: { en: 'ROC-AUC (Gradient Boosting)', ja: 'ROC-AUC（勾配ブースティング）' } },
-            stack: ['Python', 'scikit-learn', 'pandas', 'NumPy', 'Seaborn', 'Jupyter'],
-            links: { github: 'https://github.com/mohakamran/customer-churn-predictor' }
-        },
-        {
             id: 'gymflow',
             highlights: [
                 { en: 'Self-service signup with a fully isolated, branded workspace for every gym', ja: 'ジムごとに完全に分離された、ブランド付きワークスペースをセルフ登録で提供' },
@@ -334,12 +302,6 @@ window.SITE_DATA = {
         { image: 'img/projects/unique-links.webp', category: 'web-app', title: { en: 'Unique Links', ja: 'Unique Links' }, desc: { en: 'PHP-based website for a Pakistani web hosting company, with Linux shared-hosting plans and domain search.', ja: 'PHPで構築した、パキスタンのホスティング会社のWebサイト。Linux共用サーバーのプランとドメイン検索を掲載。' }, tags: ['PHP', 'Hosting'], live: 'https://www.unique-links.com.pk/' },
 
         /* AI & Data */
-        { image: 'img/projects/sms-spam.webp', category: 'ai', isNew: true, title: { en: 'SMS Spam Classifier', ja: 'SMSスパム分類器' }, desc: { en: 'A text-classification model that labels SMS messages as spam or ham, with text cleaning, TF-IDF features and Logistic Regression.', ja: 'テキストの前処理、TF-IDF特徴量、ロジスティック回帰でSMSを「スパム／通常」に分類するテキスト分類モデル。' }, tags: ['scikit-learn', 'NLP'], github: 'https://github.com/mohakamran/sms-text-classification' },
-        { image: 'img/projects/health-cost.webp', category: 'ai', isNew: true, title: { en: 'Healthcare Cost Prediction', ja: '医療費予測モデル' }, desc: { en: 'A neural-network regression model that predicts yearly medical expenses from age, BMI, smoking and region, with a mean absolute error under $3,500.', ja: '年齢・BMI・喫煙・地域から年間医療費を予測するニューラルネットワーク回帰モデル。平均絶対誤差は3,500ドル未満。' }, tags: ['TensorFlow', 'Regression'], github: 'https://github.com/mohakamran/health-cost-predictor' },
-        { image: 'img/projects/cats-dogs-cnn.webp', category: 'ai', isNew: true, title: { en: 'Cats vs Dogs Image Classifier', ja: '犬猫画像分類（CNN）' }, desc: { en: 'A convolutional neural network in TensorFlow/Keras that classifies cat and dog photos, using data augmentation to prevent overfitting.', ja: 'データ拡張で過学習を抑えながら、犬と猫の写真を分類するTensorFlow／Kerasの畳み込みニューラルネットワーク。' }, tags: ['TensorFlow', 'CNN'], github: 'https://github.com/mohakamran/dog-image-classifier' },
-        { image: 'img/projects/book-recommender.webp', category: 'ai', isNew: true, title: { en: 'Book Recommendation Engine', ja: '書籍レコメンドエンジン' }, desc: { en: 'A k-nearest-neighbours recommender trained on 1.1 million Book-Crossings ratings that returns the five most similar books to any title.', ja: 'Book-Crossingsの110万件の評価データで学習し、指定した本に最も近い5冊を返すk近傍法のレコメンドエンジン。' }, tags: ['scikit-learn', 'KNN'], github: 'https://github.com/mohakamran/book-recommendation' },
-        { image: 'img/projects/rps-ai.webp', category: 'ai', isNew: true, title: { en: 'Adaptive Rock-Paper-Scissors AI', ja: '適応型じゃんけんAI' }, desc: { en: 'A pattern-learning player that predicts each opponent’s next move from its move history and beats four different bots more than 60% of the time.', ja: '相手の手の履歴から次の手を予測するパターン学習型のプレイヤー。4種類のボットすべてに60%以上の勝率を記録。' }, tags: ['Python', 'pytest'], github: 'https://github.com/mohakamran/rock-paper-scissors' },
-        { image: 'img/projects/neural-nexus.webp', category: 'ai', title: { en: 'Neural Nexus', ja: 'Neural Nexus（ニューラルネット可視化）' }, desc: { en: 'An interactive neural-network visualizer: design layers with drag and drop, watch simulated training metrics and explore the network in 3D.', ja: 'ドラッグ＆ドロップで層を設計し、学習の推移をシミュレーションで確認し、ネットワークを3Dで探索できるニューラルネットワーク可視化ツール。' }, tags: ['React', 'Three.js'], github: 'https://github.com/mohakamran/neural-nexus', live: 'https://mohakamran.github.io/neural-nexus' },
         { image: 'img/projects/ai-engineering-academy.webp', category: 'ai', isNew: true, title: { en: 'AI Engineering Academy', ja: 'AI Engineering Academy' }, desc: { en: 'Day-by-day roadmap from zero to job-ready AI engineer: 294 lessons, 12 portfolio projects, 143 vetted resources, streaks and a learning journal.', ja: 'ゼロから実務レベルのAIエンジニアを目指す日別ロードマップ。294のレッスン、12のポートフォリオ課題、厳選した143の教材、連続学習記録と学習日誌。' }, tags: ['RAG & Agents', 'Vanilla JS'], github: 'https://github.com/mohakamran/ai-engineering-academy', live: 'https://mohakamran.github.io/ai-engineering-academy/' },
         { image: 'img/projects/cvinsight.webp', category: 'ai', title: { en: 'CVInsight — AI Resume Analyzer', ja: 'CVInsight（AI履歴書分析）' }, desc: { en: 'Scores résumés section by section, flags missing ATS keywords, matches them against a job description and exports a PDF report.', ja: '履歴書をセクションごとに採点し、ATSで不足しているキーワードを指摘。求人票との照合やPDFレポートの出力にも対応。' }, tags: ['Gemini', 'React'], github: 'https://github.com/mohakamran/cvinsight-ai-resume-analyzer', live: 'https://cvinsight-ai-resume-analyzer.vercel.app/' },
         { image: 'img/projects/acehire.webp', category: 'ai', title: { en: 'AceHire — AI Interviewer', ja: 'AceHire（AI面接官）' }, desc: { en: 'Simulates role-specific job interviews with adaptive difficulty and realistic follow-ups, then writes an honest hiring report.', ja: '職種別の模擬面接を、難易度の自動調整とリアルな深掘り質問で再現し、率直な採用評価レポートを作成。' }, tags: ['Gemini', 'TypeScript'], github: 'https://github.com/mohakamran/acehire' },
