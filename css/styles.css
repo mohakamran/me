@@ -1807,7 +1807,7 @@ a.cert-badge:hover, .cert-badge-main:hover { border-color: var(--accent); transf
 .story-text .sw {
     --w: 0;
     display: inline-block;
-    opacity: calc(0.32 + var(--w) * 0.68);
+    opacity: calc(0.5 + var(--w) * 0.5); /* unread words stay readable (≥3:1 contrast for large text) */
     transform: translateY(calc((1 - var(--w)) * 0.35em));
     filter: blur(calc((1 - var(--w)) * 3px));
     transition: opacity 0.25s linear, transform 0.4s var(--ease), filter 0.3s linear;
@@ -3173,3 +3173,65 @@ a.fct-item:hover { color: var(--accent); }
 
 /* AI skill groups get a soft accent edge so the AI-first focus reads at a glance */
 .skill-card-ai { border-color: color-mix(in srgb, var(--accent) 38%, var(--border)); }
+
+/* =====================================================================
+   AI engineering playbook (#approach) — five connected steps
+   ===================================================================== */
+.ap-pipeline { list-style: none; display: grid; gap: 16px; position: relative; counter-reset: ap; }
+.ap-step { position: relative; display: grid; align-content: start; gap: 10px; padding: 22px 20px 18px; border-radius: var(--radius-lg); background: var(--surface-solid); transition: transform 0.35s var(--ease), box-shadow 0.35s, border-color 0.3s; }
+.ap-step:hover { transform: translateY(-6px); box-shadow: var(--shadow-lift); border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); }
+.ap-num { position: absolute; top: 14px; right: 18px; font-family: var(--font-mono); font-size: 0.78rem; font-weight: 500; color: var(--text-subtle); letter-spacing: 0.08em; }
+.ap-icon { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; color: #fff; background: var(--grad); box-shadow: var(--shadow-glow); font-size: 1.1rem; position: relative; z-index: 1; }
+.ap-step h3 { font-size: 1.12rem; margin-top: 4px; }
+.ap-step p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; }
+.ap-proof { justify-self: start; margin-top: auto; display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 999px; border: 1px dashed color-mix(in srgb, var(--accent) 45%, var(--border)); background: transparent; color: var(--text); font-size: 0.78rem; font-weight: 700; text-align: left; transition: background 0.25s, border-color 0.25s, transform 0.3s var(--ease); }
+.ap-proof .ap-see { color: var(--accent); font-weight: 800; }
+.ap-proof i { font-size: 0.7rem; color: var(--accent); transition: transform 0.3s var(--ease); }
+.ap-proof:hover { background: var(--grad-soft); border-style: solid; }
+.ap-proof:hover i { transform: translateX(3px); }
+@media (min-width: 700px) { .ap-pipeline { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ap-step:last-child { grid-column: 1 / -1; } }
+@media (min-width: 1100px) {
+    .ap-pipeline { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+    .ap-step:last-child { grid-column: auto; }
+    /* animated connector running through the icons */
+    .ap-pipeline::before { content: ""; position: absolute; left: 6%; right: 6%; top: 45px; height: 2px; background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent) 55%, transparent) 10% 90%, transparent); -webkit-mask: repeating-linear-gradient(90deg, #000 0 10px, transparent 10px 18px); mask: repeating-linear-gradient(90deg, #000 0 10px, transparent 10px 18px); animation: apFlow 1.6s linear infinite; }
+}
+@keyframes apFlow { to { -webkit-mask-position: 18px 0; mask-position: 18px 0; } }
+@media (prefers-reduced-motion: reduce) { .ap-pipeline::before { animation: none; } }
+
+/* =====================================================================
+   Writing (#writing) — LinkedIn notes
+   ===================================================================== */
+.wr-grid { display: grid; gap: 16px; }
+@media (min-width: 700px) { .wr-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .wr-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.wr-card { display: flex; flex-direction: column; gap: 10px; padding: 22px; border-radius: var(--radius-lg); background: var(--surface-solid); transition: transform 0.35s var(--ease), box-shadow 0.35s, border-color 0.3s; }
+.wr-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lift); border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); }
+.wr-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.wr-icon { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; background: var(--grad-soft); color: var(--accent); }
+.wr-tag { font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-subtle); }
+.wr-card h3 { font-size: 1.08rem; line-height: 1.35; }
+.wr-card p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; flex: 1; }
+.wr-link { display: inline-flex; align-items: center; gap: 8px; font-size: 0.84rem; font-weight: 800; color: var(--accent); }
+.wr-link i { transition: transform 0.3s var(--ease); }
+.wr-card:hover .wr-link i { transform: translateX(3px); }
+#writing .center-cta { margin-top: 28px; }
+/* proof link: label on its own line so narrow columns stay tidy */
+.ap-proof { width: 100%; display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 8px; row-gap: 2px; padding: 9px 12px; border-radius: 12px; }
+.ap-proof .ap-see { grid-column: 1 / -1; font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.ap-proof > span:nth-child(2) { line-height: 1.35; }
+/* Certifications: one tidy row of five on desktop (no lone badge on a second line) */
+@media (min-width: 1100px) {
+    .cert-strip { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; width: 100%; }
+    .cert-strip > li { display: flex; }
+    .cert-strip .cert-badge { width: 100%; }
+}
+
+/* Phones: skip the per-word blur filter while scrolling the story (it repaints dozens of layers per frame) */
+@media (max-width: 899px), (pointer: coarse) { .story-text .sw { filter: none; } }
+/* Phones: writing cards become a swipeable row instead of a long stack */
+@media (max-width: 699px) {
+    .wr-grid { grid-auto-flow: column; grid-auto-columns: 82%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 4px 2px 12px; margin: 0 -2px; overscroll-behavior-x: contain; }
+    .wr-grid::-webkit-scrollbar { display: none; }
+    .wr-card { scroll-snap-align: start; }
+}
