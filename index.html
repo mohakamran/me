@@ -517,6 +517,7 @@
                 <div class="orb orb-2"></div>
                 <div class="orb orb-3"></div>
                 <div class="dot-grid"></div>
+                <div class="sparks"><span class="spark" style="--x:8%;--y:22%;--d:0s;--s:1"></span><span class="spark" style="--x:46%;--y:12%;--d:1.2s;--s:.7"></span><span class="spark" style="--x:62%;--y:78%;--d:2.1s;--s:.9"></span><span class="spark" style="--x:88%;--y:30%;--d:.6s;--s:1.1"></span><span class="spark" style="--x:24%;--y:70%;--d:1.7s;--s:.8"></span><span class="spark" style="--x:74%;--y:8%;--d:2.6s;--s:.6"></span><span class="spark" style="--x:36%;--y:44%;--d:3.1s;--s:.7"></span></div>
                 <div class="hero-spot"></div>
                 <canvas id="hero-canvas"></canvas>
             </div>
@@ -592,6 +593,10 @@
                     </div>
                     <div class="float-card fc-3 glass" aria-hidden="true">
                         <i class="fa-brands fa-laravel"></i><i class="fa-brands fa-react"></i><i class="fa-brands fa-node-js"></i><i class="fa-brands fa-python"></i>
+                    </div>
+                    <div class="float-card hc-chat glass" aria-hidden="true">
+                        <p class="hc-q"><span class="hc-who" data-i18n="hero.chatYou">You</span><span data-i18n="hero.chatQ">Summarise this contract — with sources</span></p>
+                        <div class="hc-a"><span class="hc-ai"><i class="fa-solid fa-wand-magic-sparkles"></i></span><span class="hc-lines"><i></i><i></i><i></i></span><span class="hc-dots"><i></i><i></i><i></i></span><span class="hc-cite">p.12</span></div>
                     </div>
                 </div>
             </div>
@@ -1240,13 +1245,14 @@
 
         <!-- ============ 10. CONTACT ============ -->
         <section id="contact" class="section" data-watermark="CONTACT" aria-labelledby="contact-title">
+            <div class="contact-sky" aria-hidden="true"><span class="pp pp-1"><svg viewBox="0 0 24 24"><path d="M2 11.5 21.5 3 15 21l-3.6-7.4L2 11.5Z"/><path class="pl-fold" d="M11.4 13.6 21.5 3"/></svg></span><span class="pp pp-2"><svg viewBox="0 0 24 24"><path d="M2 11.5 21.5 3 15 21l-3.6-7.4L2 11.5Z"/><path class="pl-fold" d="M11.4 13.6 21.5 3"/></svg></span><span class="pp pp-3"><svg viewBox="0 0 24 24"><path d="M2 11.5 21.5 3 15 21l-3.6-7.4L2 11.5Z"/><path class="pl-fold" d="M11.4 13.6 21.5 3"/></svg></span></div>
             <div class="container contact-grid">
                 <div class="contact-info reveal">
                     <span class="eyebrow" data-i18n="contact.eyebrow">Contact</span>
                     <h2 id="contact-title" data-i18n-html="contact.title">Let's build <span class="grad-text">something great</span></h2>
                     <p class="section-sub" data-i18n="contact.sub">Hiring for an AI engineering or full stack role, or have an AI project in mind? Send a message in English or simple Japanese — I usually reply within 24 hours.</p>
 
-                    <ul class="contact-list">
+                    <ul class="contact-list hue-cycle">
                         <li class="glass">
                             <span class="contact-icon" aria-hidden="true"><i class="fa-solid fa-circle-check"></i></span>
                             <div><strong data-i18n="contact.availability">Availability</strong><span data-i18n="contact.availabilityVal">Open to full-time roles in Japan and remote freelance work</span></div>
@@ -1277,6 +1283,7 @@
 
                 <div class="contact-form-wrap glass reveal">
                     <h3 class="form-title" data-i18n="form.title">Send a message</h3>
+                    <p class="form-typing"><span class="typing-dots" aria-hidden="true"><i></i><i></i><i></i></span><span data-i18n="form.typing">Usually replies within 24 hours</span></p>
                     <!-- Field names (from_name, from_email, subject, message) are used by the EmailJS template — do not rename -->
                     <form id="contact-form" class="contact-form" novalidate>
                         <div class="field-row">

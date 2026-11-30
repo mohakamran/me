@@ -13,6 +13,9 @@
 
     var dict = {
         en: {
+            'form.typing': "Usually replies within 24 hours",
+            'hero.chatYou': "You",
+            'hero.chatQ': "Summarise this contract — with sources",
             'jr.s6.d': "Building LLM applications, RAG systems and AI automation — and open to AI engineering roles across Japan.",
             'jr.s6.p': "LLM apps · RAG · automation",
             'jr.s6.t': "AI Engineer",
@@ -492,6 +495,9 @@
         },
 
         ja: {
+            'form.typing': "通常24時間以内に返信します",
+            'hero.chatYou': "あなた",
+            'hero.chatQ': "この契約書を出典付きで要約して",
             'jr.s6.d': "LLMアプリ・RAGシステム・AI自動化を開発中。日本全国でのAIエンジニア職を探しています。",
             'jr.s6.p': "LLMアプリ・RAG・自動化",
             'jr.s6.t': "AIエンジニア",

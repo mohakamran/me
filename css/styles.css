@@ -3490,3 +3490,87 @@ a.fct-item:hover { color: var(--accent); }
 .sk-btn { display: inherit; align-items: inherit; gap: inherit; padding: 0; margin: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-align: left; cursor: pointer; }
 .sk-btn:focus-visible { outline: none; }
 .skill-tiles li.sk-link:focus-within { border-color: var(--c, var(--accent)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c, var(--accent)) 35%, transparent); }
+
+/* =====================================================================
+   Hero extras: AI chat card, sparkles, waving hand, CTA shine
+   ===================================================================== */
+.hero-kicker::after { content: "👋"; display: inline-block; margin-left: 0.3em; transform-origin: 70% 80%; animation: heroWave 2.6s ease-in-out 1.2s infinite; }
+@keyframes heroWave { 0%, 60%, 100% { transform: rotate(0); } 10%, 30% { transform: rotate(16deg); } 20%, 40% { transform: rotate(-10deg); } 50% { transform: rotate(8deg); } }
+
+.sparks { position: absolute; inset: 0; }
+.spark { position: absolute; left: var(--x); top: var(--y); width: 14px; height: 14px; transform: scale(var(--s)); opacity: 0;
+    background: conic-gradient(from 0deg, transparent 0 40%, var(--accent-2) 45% 55%, transparent 60%), conic-gradient(from 90deg, transparent 0 40%, var(--accent-3) 45% 55%, transparent 60%);
+    -webkit-mask: radial-gradient(circle, #000 0 22%, transparent 60%); mask: radial-gradient(circle, #000 0 22%, transparent 60%);
+    animation: sparkTwinkle 3.6s ease-in-out var(--d) infinite; }
+.spark::before, .spark::after { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; margin-left: -1px; border-radius: 2px; background: linear-gradient(transparent, var(--accent-2), transparent); }
+.spark::after { transform: rotate(90deg); background: linear-gradient(transparent, var(--accent-3), transparent); }
+@keyframes sparkTwinkle { 0%, 100% { opacity: 0; transform: scale(calc(var(--s) * 0.4)) rotate(0); } 50% { opacity: 0.9; transform: scale(var(--s)) rotate(45deg); } }
+
+.hero-ctas .btn-primary { position: relative; overflow: hidden; isolation: isolate; }
+.hero-ctas .btn-primary::after { content: ""; position: absolute; inset: -20% auto -20% -60%; width: 40%; transform: skewX(-20deg); background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent); animation: ctaShine 4.5s ease-in-out 2s infinite; z-index: -1; pointer-events: none; }
+@keyframes ctaShine { 0%, 70% { left: -60%; } 100% { left: 130%; } }
+.hero-ctas .btn-primary { animation: ctaGlow 4.5s ease-in-out 2s infinite; }
+@keyframes ctaGlow { 0%, 70%, 100% { box-shadow: var(--shadow-glow); } 85% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 18%, transparent), var(--shadow-glow); } }
+
+/* AI chat card floating by the portrait (tablet/desktop) */
+.hc-chat { display: grid; gap: 8px; width: 240px; padding: 12px 14px; top: 27%; right: -16%; animation-delay: -3s; font-size: 0.78rem; z-index: 3; }
+.hc-chat span { max-width: none; }
+.hc-q { display: flex; align-items: baseline; gap: 6px; line-height: 1.35; color: var(--text); font-weight: 600; }
+.hc-who { flex: none; font-family: var(--font-mono); font-size: 0.66rem; font-weight: 500; padding: 2px 6px; border-radius: 6px; background: var(--bg-alt); color: var(--text-muted); }
+.hc-a { position: relative; display: grid; grid-template-columns: 26px 1fr; gap: 8px; align-items: start; }
+.hc-ai { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; background: var(--grad); color: #fff; font-size: 0.72rem; }
+.hc-lines { display: grid; gap: 5px; padding-top: 3px; }
+.hc-lines i { display: block; height: 6px; border-radius: 3px; background: color-mix(in srgb, var(--text) 18%, transparent); transform-origin: left; animation: hcStream 6s ease-out infinite; }
+.hc-lines i:nth-child(2) { width: 86%; animation-delay: 0.35s; } .hc-lines i:nth-child(3) { width: 58%; animation-delay: 0.7s; }
+.hc-dots { position: absolute; left: 36px; top: 6px; display: flex; gap: 4px; animation: hcDots 6s steps(1) infinite; }
+.hc-dots i, .typing-dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); animation: dotBounce 1s ease-in-out infinite; }
+.hc-dots i:nth-child(2), .typing-dots i:nth-child(2) { animation-delay: 0.15s; } .hc-dots i:nth-child(3), .typing-dots i:nth-child(3) { animation-delay: 0.3s; }
+.hc-cite { position: absolute; right: 0; bottom: -4px; font-family: var(--font-mono); font-size: 0.62rem; font-weight: 700; padding: 2px 7px; border-radius: 999px; color: #fff; background: var(--accent); transform: scale(0); animation: hcCite 6s var(--ease-spring) infinite; }
+@keyframes hcStream { 0%, 22% { transform: scaleX(0); } 50%, 100% { transform: scaleX(1); } }
+@keyframes hcDots { 0% { opacity: 1; } 22%, 100% { opacity: 0; } }
+@keyframes hcCite { 0%, 55% { transform: scale(0); } 62% { transform: scale(1.2); } 68%, 92% { transform: scale(1); } 100% { transform: scale(0); } }
+@keyframes dotBounce { 0%, 100% { transform: translateY(0); opacity: 0.5; } 40% { transform: translateY(-4px); opacity: 1; } }
+@media (max-width: 1199px) { .hc-chat { right: -6%; top: 30%; width: 210px; } }
+@media (max-width: 899px), (pointer: coarse) { .hc-chat { display: none; } }
+
+/* =====================================================================
+   Contact extras: paper planes, coloured info cards, form effects
+   ===================================================================== */
+.contact-sky { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.pp { position: absolute; left: 0; top: 0; width: 42px; height: 42px; opacity: 0; offset-rotate: auto; }
+.pp svg { width: 100%; height: 100%; transform: rotate(45deg); }
+.pp path { fill: color-mix(in srgb, var(--pc) 22%, var(--surface-solid)); stroke: var(--pc); stroke-width: 1.3; stroke-linejoin: round; }
+.pp .pl-fold { fill: none; }
+.pp-1 { --pc: var(--hue-2); offset-path: path('M -80 520 C 260 360, 520 620, 900 300 S 1500 120, 1900 260'); animation: ppFly 16s linear infinite; }
+.pp-2 { --pc: var(--hue-4); width: 32px; height: 32px; offset-path: path('M -80 160 C 300 60, 600 260, 1000 140 S 1600 40, 1900 120'); animation: ppFly 21s linear 5s infinite; }
+.pp-3 { --pc: var(--hue-1); width: 28px; height: 28px; offset-path: path('M -80 900 C 400 760, 700 980, 1100 760 S 1700 640, 1900 700'); animation: ppFly 24s linear 10s infinite; }
+@keyframes ppFly { 0% { offset-distance: 0%; opacity: 0; } 4% { opacity: 0.85; } 90% { opacity: 0.85; } 100% { offset-distance: 100%; opacity: 0; } }
+@media (max-width: 699px) { .pp-3 { display: none; } }
+
+.contact-list .contact-icon, .contact-list li:first-child .contact-icon { background: color-mix(in srgb, var(--h) 15%, transparent); color: var(--hi); transition: transform 0.5s var(--ease-spring); }
+.contact-list li { border-left: 3px solid var(--h); }
+.contact-list li:hover .contact-icon { transform: rotate(-10deg) scale(1.12); }
+.contact-list li:first-child .contact-icon { animation: availPulse 2.4s ease-in-out infinite; }
+@keyframes availPulse { 0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--h) 45%, transparent); } 60% { box-shadow: 0 0 0 9px transparent; } }
+
+.form-title { margin-bottom: 6px; }
+.form-typing { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; font-size: 0.84rem; color: var(--text-muted); }
+.typing-dots { display: inline-flex; gap: 4px; padding: 7px 9px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.contact-form-wrap { position: relative; overflow: hidden; }
+.contact-form-wrap::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: linear-gradient(90deg, var(--hue-1), var(--hue-2), var(--hue-5), var(--hue-3), var(--hue-4), var(--hue-1)); background-size: 200% 100%; animation: barFlow 6s linear infinite; }
+@keyframes barFlow { to { background-position: 200% 0; } }
+.contact-form input:focus, .contact-form textarea:focus { box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 16%, transparent), 0 10px 24px -14px var(--accent); transition: box-shadow 0.3s; }
+.submit-btn { position: relative; overflow: hidden; isolation: isolate; }
+.submit-btn::after { content: ""; position: absolute; inset: -20% auto -20% -60%; width: 35%; transform: skewX(-20deg); background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent); animation: ctaShine 5s ease-in-out 3s infinite; z-index: -1; pointer-events: none; }
+.submit-btn[data-state="idle"]:hover .submit-icon { animation: planeOff 0.9s var(--ease) both; }
+@keyframes planeOff { 0% { transform: none; } 45% { transform: translate(18px, -14px) rotate(-12deg); opacity: 0; } 46% { transform: translate(-18px, 14px); opacity: 0; } 100% { transform: none; opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-kicker::after, .spark, .hero-ctas .btn-primary, .hero-ctas .btn-primary::after, .hc-lines i, .hc-dots, .hc-dots i, .hc-cite, .pp, .typing-dots i,
+    .contact-list li:first-child .contact-icon, .contact-form-wrap::before, .submit-btn::after { animation: none !important; }
+    .hc-cite { transform: none; } .hc-dots { opacity: 0; } .pp { display: none; }
+}
+/* submit button states (more specific than the generic icon rule, which made the ✓ show while idle) */
+.submit-btn i.submit-check { display: none; }
+.submit-btn[data-state="success"] i.submit-check { display: inline-block; }
+.submit-btn[data-state="success"] i.submit-icon, .submit-btn[data-state="loading"] i.submit-icon { display: none; }
