@@ -618,23 +618,6 @@
             </div>
         </div>
 
-        <!-- ============ STORY (pinned, scroll-scrubbed) ============ -->
-        <section id="story" class="story" aria-labelledby="story-kicker" data-counters-manual>
-            <div class="story-sticky">
-                <div class="story-bg" aria-hidden="true"><span class="story-orb"></span><span class="story-orb story-orb-2"></span></div>
-                <div class="container story-inner">
-                    <span class="eyebrow" id="story-kicker" data-i18n="story.kicker">In a nutshell</span>
-                    <p class="story-text" id="story-text">I turn ideas into production software.</p>
-                    <ul class="story-counters">
-                        <li class="count-card glass"><span class="count-num"><span class="counter" data-count="5">5</span><span class="count-suffix" data-i18n="stats.yearsSuffix">+</span></span><span class="count-label" data-i18n="story.c1">years building production systems</span></li>
-                        <li class="count-card glass"><span class="count-num"><span class="counter" data-count="50">50</span><span class="count-suffix" data-i18n="stats.projectsSuffix">+</span></span><span class="count-label" data-i18n="story.c2">projects delivered</span></li>
-                        <li class="count-card glass"><span class="count-num"><span class="counter" data-count="15">15</span><span class="count-suffix" data-i18n="stats.appsSuffix">+</span></span><span class="count-label" data-i18n="story.c3">apps running in production</span></li>
-                        <li class="count-card glass"><span class="count-num"><span class="counter" data-count="3">3</span></span><span class="count-label" data-i18n="story.c4">first-author research papers</span></li>
-                    </ul>
-                    <p class="story-hint" aria-hidden="true"><i class="fa-solid fa-computer-mouse"></i><span data-i18n="story.hint">Keep scrolling</span></p>
-                </div>
-            </div>
-        </section>
 
         <!-- ============ 2. ABOUT ============ -->
         <section id="about" class="section" data-watermark="ABOUT" aria-labelledby="about-title">
@@ -658,8 +641,10 @@
                     <div class="about-body">
                         <div class="about-text reveal">
                             <p data-i18n="about.p1">I'm a full stack engineer with 5+ years of experience, and AI engineering is where I'm focusing now. Over the past year I've been building LLM applications, RAG systems and automations — and learning the engineering that makes them reliable: citing sources, validating outputs, safety checks and automated tests.</p>
-                            <p data-i18n="about.p2">For nearly four years I was a Full Stack Engineer at Reblate Solutions, shipping 15+ production web apps — including a company CRM that improved team efficiency by 70%. Since August 2024 I've worked independently, building web apps and adding AI features for startups and small businesses.</p>
+                            <button type="button" class="about-more" aria-expanded="false" aria-controls="about-more-text"><span data-i18n="about.more">Read more</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+                            <div class="about-rest" id="about-more-text"><p data-i18n="about.p2">For nearly four years I was a Full Stack Engineer at Reblate Solutions, shipping 15+ production web apps — including a company CRM that improved team efficiency by 70%. Since August 2024 I've worked independently, building web apps and adding AI features for startups and small businesses.</p>
                             <p data-i18n="about.p3">I earned my M.Sc. in Applied Information Systems from the University of Kitakyushu as a MEXT scholar (September 2026), with data-driven research in Python and the CARLA driving simulator and three first-author papers. I work in English at a business level, and I speak and understand Japanese at JLPT N4 level — and I'm actively improving it.</p>
+                            </div>
                         </div>
 
                         <ul class="stats reveal-stagger hue-cycle">

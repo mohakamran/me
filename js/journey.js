@@ -99,3 +99,33 @@
     }
     document.addEventListener('DOMContentLoaded', init);
 })();
+
+/* ==========================================================================
+   Small UX helpers
+   - About: "Read more" on phones (the extra paragraphs are always visible on desktop)
+   - Back to top: also clears #section from the address bar, so a copied link
+     opens at the top of the page
+   ========================================================================== */
+(function () {
+    'use strict';
+    var t = function (k) { return window.I18N ? window.I18N.t(k) : k; };
+    document.addEventListener('DOMContentLoaded', function () {
+        var more = document.querySelector('.about-more');
+        if (more) {
+            var label = more.querySelector('span');
+            more.addEventListener('click', function () {
+                var open = more.getAttribute('aria-expanded') !== 'true';
+                more.setAttribute('aria-expanded', String(open));
+                more.closest('.about-text').classList.toggle('expanded', open);
+                label.textContent = t(open ? 'about.less' : 'about.more');
+                label.setAttribute('data-i18n', open ? 'about.less' : 'about.more');
+            });
+        }
+        document.addEventListener('click', function (e) {
+            if (!e.target.closest('.to-top, .back-top, a[href="#home"]')) return;
+            setTimeout(function () {
+                if (location.hash && history.replaceState) history.replaceState(null, '', location.pathname + location.search);
+            }, 50);
+        });
+    });
+})();

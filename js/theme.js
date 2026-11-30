@@ -113,7 +113,7 @@
                 hint.hidden = false;
                 dock.classList.add('nudge');
                 requestAnimationFrame(function () { hint.classList.add('show'); });
-                hideTimer = setTimeout(function () { hint.classList.remove('show'); dock.classList.remove('nudge'); setTimeout(function () { hint.hidden = true; }, 300); }, 14000);
+                hideTimer = setTimeout(function () { hint.classList.remove('show'); dock.classList.remove('nudge'); setTimeout(function () { hint.hidden = true; }, 300); }, window.innerWidth < 700 ? 7000 : 14000);
             };
             hintTimer = setTimeout(function () {
                 // never stack on top of the first-visit language picker: wait until a language is chosen

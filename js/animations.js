@@ -58,12 +58,23 @@
 
     /* Shared scroll lock for modals, lightbox and the mobile drawer */
     var lockCount = 0;
-    window.ScrollLock = function (on) {
-        lockCount = Math.max(0, lockCount + (on ? 1 : -1));
-        var locked = lockCount > 0;
+    function applyLock(locked) {
         document.body.classList.toggle('no-scroll', locked);
         if (lenis) { if (locked) lenis.stop(); else lenis.start(); }
+    }
+    window.ScrollLock = function (on) {
+        lockCount = Math.max(0, lockCount + (on ? 1 : -1));
+        applyLock(lockCount > 0);
     };
+    // Self-healing: whenever any dialog closes (Esc, back gesture, close button or code),
+    // unlock the page unless something is genuinely still open. A missed unlock used to
+    // leave the page unable to scroll.
+    document.addEventListener('close', function () {
+        setTimeout(function () {
+            var stillOpen = document.querySelector('dialog[open]:not(.lang-pick)') || document.querySelector('.drawer.open');
+            if (!stillOpen && lockCount > 0) { lockCount = 0; applyLock(false); }
+        }, 0);
+    }, true);
 
     /* ---------- Header + mobile drawer ---------- */
     function initNav() {

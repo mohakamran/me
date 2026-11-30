@@ -39,9 +39,11 @@
     }
 
     function copyEmail() {
-        var done = function () { toast(t('toast.emailCopied')); };
-        if (navigator.clipboard) navigator.clipboard.writeText(EMAIL).then(done, done);
-        else done();
+        var ok = function () { toast(t('toast.emailCopied')); };
+        var fail = function () { toast(t('toast.copyFail')); };
+        if (window.CopyText) window.CopyText(EMAIL).then(ok, fail);
+        else if (navigator.clipboard) navigator.clipboard.writeText(EMAIL).then(ok, fail);
+        else fail();
     }
 
     function openCase(id) {
