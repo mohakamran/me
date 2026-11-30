@@ -45,6 +45,9 @@
         (function () {
             var d = document.documentElement, l;
             try { l = localStorage.getItem('preferred-language'); localStorage.removeItem('theme'); } catch (e) {}
+            // ?lang=en / ?lang=ja in a shared link sets (and remembers) the language
+            var q = (location.search.match(/[?&]lang=(en|ja|jp)\b/i) || [])[1];
+            if (q) { l = q.toLowerCase() === 'jp' ? 'ja' : q.toLowerCase(); try { localStorage.setItem('preferred-language', l); } catch (e) {} }
             if (l === 'jp') l = 'ja';
             if (l !== 'en' && l !== 'ja') l = /^ja\b/i.test(navigator.language || '') ? 'ja' : 'en';
             d.setAttribute('data-theme', 'light');
@@ -1505,10 +1508,33 @@
     </dialog>
 
     <!-- Scripts (order matters: data → i18n → rest). All deferred, no framework. -->
+    <!-- First-visit language picker (js/lang-pick.js). Bilingual on purpose: shown before a language is chosen. -->
+    <dialog class="lang-pick" id="lang-pick" aria-labelledby="lp-title" aria-describedby="lp-note">
+        <div class="lp-card">
+            <span class="lp-glow" aria-hidden="true"></span>
+            <p class="lp-hello" aria-hidden="true"><span>Welcome</span><span>ようこそ</span></p>
+            <h2 id="lp-title">Choose your language <span lang="ja">言語を選択してください</span></h2>
+            <div class="lp-options">
+                <button type="button" class="lp-opt" data-lp="en" lang="en">
+                    <span class="lp-badge" aria-hidden="true">EN</span>
+                    <span class="lp-txt"><strong>English</strong><small>View the site in English</small></span>
+                    <span class="lp-rec">Suggested</span>
+                </button>
+                <button type="button" class="lp-opt" data-lp="ja" lang="ja">
+                    <span class="lp-badge" aria-hidden="true">日本</span>
+                    <span class="lp-txt"><strong>日本語</strong><small>日本語で表示する</small></span>
+                    <span class="lp-rec">おすすめ</span>
+                </button>
+            </div>
+            <p class="lp-note" id="lp-note">You can switch anytime with <b>EN / 日本語</b> in the menu. <span lang="ja">メニューの「EN／日本語」でいつでも切り替えられます。</span></p>
+        </div>
+    </dialog>
+
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
     <script src="js/data.js" defer></script>
     <script src="js/i18n.js" defer></script>
+    <script src="js/lang-pick.js" defer></script>
     <script src="js/theme.js" defer></script>
     <script src="js/animations.js" defer></script>
     <script src="js/counters.js" defer></script>
