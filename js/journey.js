@@ -59,3 +59,43 @@
     }
     document.addEventListener('DOMContentLoaded', init);
 })();
+
+/* ==========================================================================
+   Experience: role tabs (list on the left, details on the right)
+   Click / arrow keys / Home / End switch roles. Panels share one grid cell,
+   so switching never makes the page jump.
+   ========================================================================== */
+(function () {
+    'use strict';
+    function init() {
+        var list = document.querySelector('.xp-tabs');
+        if (!list) return;
+        var tabs = Array.prototype.slice.call(list.querySelectorAll('.xp-tab'));
+        function select(i, focus) {
+            tabs.forEach(function (t, k) {
+                var on = k === i;
+                t.setAttribute('aria-selected', String(on));
+                t.tabIndex = on ? 0 : -1;
+                var panel = document.getElementById(t.getAttribute('aria-controls'));
+                if (panel) {
+                    panel.classList.toggle('xp-off', !on);
+                    panel.inert = !on;
+                    if (on) panel.removeAttribute('aria-hidden'); else panel.setAttribute('aria-hidden', 'true');
+                    if (on) { panel.classList.remove('xp-in'); void panel.offsetWidth; panel.classList.add('xp-in'); }
+                }
+            });
+            if (focus) tabs[i].focus();
+        }
+        tabs.forEach(function (t, i) {
+            t.addEventListener('click', function () { select(i, false); });
+            t.addEventListener('keydown', function (e) {
+                var k = e.key, n = tabs.length;
+                if (k === 'ArrowDown' || k === 'ArrowRight') { e.preventDefault(); select((i + 1) % n, true); }
+                else if (k === 'ArrowUp' || k === 'ArrowLeft') { e.preventDefault(); select((i - 1 + n) % n, true); }
+                else if (k === 'Home') { e.preventDefault(); select(0, true); }
+                else if (k === 'End') { e.preventDefault(); select(n - 1, true); }
+            });
+        });
+    }
+    document.addEventListener('DOMContentLoaded', init);
+})();
