@@ -108,12 +108,20 @@
         try { already = localStorage.getItem('themeHintSeen') === '1'; } catch (e) {}
         if (hint && !already) {
             // Timed from when the page content is ready (not full load, which is slow on phones)
-            hintTimer = setTimeout(function () {
+            var showHint = function () {
                 if (!panel.hidden) return;
                 hint.hidden = false;
                 dock.classList.add('nudge');
                 requestAnimationFrame(function () { hint.classList.add('show'); });
                 hideTimer = setTimeout(function () { hint.classList.remove('show'); dock.classList.remove('nudge'); setTimeout(function () { hint.hidden = true; }, 300); }, 14000);
+            };
+            hintTimer = setTimeout(function () {
+                // never stack on top of the first-visit language picker: wait until a language is chosen
+                var noLang = false;
+                try { noLang = !localStorage.getItem('preferred-language'); } catch (e) {}
+                if (document.documentElement.classList.contains('lang-pick-open') || (noLang && document.getElementById('lang-pick'))) {
+                    document.addEventListener('langpicked', function () { hintTimer = setTimeout(showHint, 2500); }, { once: true });
+                } else showHint();
             }, 4000);
             hint.querySelector('.dock-hint-close').addEventListener('click', seen);
         }
