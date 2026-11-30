@@ -3235,3 +3235,125 @@ a.fct-item:hover { color: var(--accent); }
     .wr-grid::-webkit-scrollbar { display: none; }
     .wr-card { scroll-snap-align: start; }
 }
+
+/* =====================================================================
+   AI pipeline diagram (#pb-diagram) — animated SVG built by js/playbook.js
+   ===================================================================== */
+.pb-diagram { margin: 6px auto 26px; padding: clamp(10px, 2vw, 22px); border-radius: var(--radius-lg); background: var(--surface-solid); border: 1px solid var(--border); box-shadow: var(--shadow); }
+.pb-diagram[data-orient="v"] { max-width: 420px; }
+.pb-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.pb-wire { fill: none; stroke: color-mix(in srgb, var(--accent) 22%, transparent); stroke-width: 8; stroke-linecap: round; }
+.pb-wire-dash { fill: none; stroke: var(--accent); stroke-width: 2; stroke-dasharray: 6 10; opacity: 0.7; animation: pbDash 1.2s linear infinite; }
+@keyframes pbDash { to { stroke-dashoffset: -16; } }
+.pb-dot { fill: var(--accent); }
+.pb-halo { fill: var(--accent); opacity: 0.25; }
+.pb-bad .pb-dot { fill: #ef4444; }
+.pb-bad .pb-halo { fill: #ef4444; }
+.pb-box { fill: var(--surface-solid); stroke: var(--border); stroke-width: 1.5; animation: pbGlow 2s ease-out infinite; animation-delay: var(--d, 0s); }
+@keyframes pbGlow { 0% { stroke: var(--accent); stroke-width: 3; } 35%, 100% { stroke: var(--border); stroke-width: 1.5; } }
+.pb-node-guard .pb-box { stroke-dasharray: 0; }
+.pb-ico-bg { fill: url(#pb-grad); }
+.pb-ico { fill: #fff; }
+.pb-t { font-family: var(--font-display); font-weight: 800; font-size: 21px; fill: var(--text); }
+.pb-s { font-family: var(--font-mono); font-size: 12.5px; fill: var(--text-muted); }
+.pb-n { font-family: var(--font-mono); font-size: 11px; fill: var(--text-subtle); }
+.pb-block-bg { fill: #ef4444; animation: pbBlock 6s ease-in-out infinite; animation-delay: 1s; transform-box: fill-box; transform-origin: center; }
+.pb-block-x { fill: #fff; }
+.pb-block-t { font-family: var(--font-mono); font-size: 12px; font-weight: 500; fill: #ef4444; }
+@keyframes pbBlock { 0%, 55% { transform: scale(1); } 62% { transform: scale(1.35); } 70%, 100% { transform: scale(1); } }
+.pb-tests-bg { fill: color-mix(in srgb, var(--accent) 9%, var(--surface-solid)); stroke: color-mix(in srgb, var(--accent) 35%, var(--border)); stroke-width: 1.2; }
+.pb-tests-scan { fill: url(#pb-grad); opacity: 0; animation: pbScan 6s ease-in-out infinite; }
+@keyframes pbScan { 0%, 70% { opacity: 0; } 82% { opacity: 0.14; } 100% { opacity: 0; } }
+.pb-ico-test { fill: var(--accent); }
+.pb-tests-t { font-family: var(--font-display); font-weight: 700; font-size: 16px; fill: var(--text); }
+.pb-tests-s { font-family: var(--font-mono); font-size: 12px; fill: var(--text-muted); }
+.pb-tick-line { stroke: var(--border); stroke-width: 1.5; stroke-dasharray: 3 4; }
+.pb-tick circle { fill: var(--success, #10b981); }
+.pb-tick-c { fill: #fff; }
+.pb-tick { transform-box: fill-box; transform-origin: center; animation: pbTick 6s ease-out infinite; animation-delay: calc(var(--i) * 0.18s + 3.6s); }
+@keyframes pbTick { 0% { transform: scale(0.4); opacity: 0.25; } 8% { transform: scale(1.15); opacity: 1; } 14%, 100% { transform: scale(1); opacity: 1; } }
+.pb-diagram[data-orient="v"] .pb-t { font-size: 20px; }
+.pb-diagram[data-orient="v"] .pb-s { font-size: 13px; }
+@media (prefers-reduced-motion: reduce) { .pb-wire-dash, .pb-box, .pb-block-bg, .pb-tests-scan, .pb-tick { animation: none; } }
+
+/* The five steps become compact chips under the diagram (descriptions stay for screen readers / SEO) */
+.ap-step { padding: 16px 16px 14px; gap: 8px; }
+.ap-step .ap-icon { display: none; }
+.ap-step p { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.ap-step h3 { margin-top: 0; font-size: 1.02rem; padding-right: 26px; }
+.ap-num { top: 16px; }
+@media (min-width: 1100px) { .ap-pipeline::before { display: none; } }
+
+/* =====================================================================
+   Service card illustrations (inline SVG, CSS-animated)
+   ===================================================================== */
+.svc-art { display: block; width: 100%; height: auto; margin: -4px 0 6px; border-radius: 14px; background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 9%, transparent), transparent 70%); }
+.sa-card { fill: var(--surface-solid); stroke: var(--border); stroke-width: 1.3; }
+.sa-front { filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.08)); }
+.sa-line { fill: color-mix(in srgb, var(--text) 18%, transparent); }
+.sa-line-s { fill: none; stroke: color-mix(in srgb, var(--text) 18%, transparent); stroke-width: 5; stroke-linecap: round; }
+.sa-hl { fill: color-mix(in srgb, var(--accent) 70%, transparent); animation: saHl 3.2s ease-in-out infinite; }
+.sa-soft { fill: color-mix(in srgb, var(--accent) 8%, var(--surface-solid)); }
+.sa-me { fill: color-mix(in srgb, var(--accent) 55%, transparent); }
+.sa-sep { stroke: var(--border); stroke-width: 1.3; }
+.sa-path { fill: none; stroke: color-mix(in srgb, var(--accent) 40%, transparent); stroke-width: 2; stroke-dasharray: 5 7; animation: pbDash 1.2s linear infinite; }
+.sa-stroke { fill: none; stroke: color-mix(in srgb, var(--text) 30%, transparent); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.sa-dot { fill: var(--accent); filter: drop-shadow(0 0 4px var(--accent)); }
+.sa-grad { fill: var(--accent); }
+.sa-white { fill: #fff; }
+.sa-chip { fill: var(--accent); }
+.sa-chip-t { font-family: var(--font-mono); font-size: 9px; font-weight: 500; fill: #fff; }
+.sa-lbl { font-family: var(--font-mono); font-size: 10.5px; font-weight: 500; fill: var(--text-muted); }
+.sa-red { fill: #f87171; } .sa-amber { fill: #fbbf24; } .sa-green { fill: #34d399; }
+.sa-caret { fill: var(--accent); animation: saBlink 1s steps(1) infinite; }
+.sa-ok-bg { fill: var(--success, #10b981); }
+.sa-ok-c { fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.sa-ok { transform-box: fill-box; transform-origin: center; animation: saPop 3.6s ease-out infinite; }
+.sa-spark { transform-box: fill-box; transform-origin: center; animation: saSpin 3.6s ease-in-out infinite; }
+.sa-move-x { offset-path: path('M100 52 H170'); animation: saMove 2.4s ease-in-out infinite; }
+.sa-move-auto { offset-path: path('M50 60 H230'); animation: saMove 3.6s ease-in-out infinite; }
+.sa-move-down { offset-path: path('M40 22 V98'); animation: saMove 2.6s ease-in-out infinite; }
+.sa-move-up { offset-path: path('M240 98 V22'); animation: saMove 2.6s ease-in-out infinite 1.3s; }
+.sa-type, .sa-stream { transform-box: fill-box; transform-origin: left center; animation: saType 3.2s ease-out infinite; }
+.sa-t2, .sa-s2 { animation-delay: 0.35s; } .sa-t3 { animation-delay: 0.7s; }
+.sa-layer { animation: saLayer 2.6s ease-in-out infinite; } .sa-layer:nth-child(2) { animation-delay: 0.4s; } .sa-layer:nth-child(3) { animation-delay: 0.8s; }
+@keyframes saMove { 0% { offset-distance: 0%; opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { offset-distance: 100%; opacity: 0; } }
+@keyframes saType { 0%, 15% { transform: scaleX(0); } 45%, 100% { transform: scaleX(1); } }
+@keyframes saHl { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+@keyframes saBlink { 50% { opacity: 0; } }
+@keyframes saPop { 0%, 60% { transform: scale(0); } 70% { transform: scale(1.2); } 78%, 100% { transform: scale(1); } }
+@keyframes saSpin { 0%, 30% { transform: rotate(0) scale(1); } 50% { transform: rotate(90deg) scale(1.15); } 70%, 100% { transform: rotate(90deg) scale(1); } }
+@keyframes saLayer { 0%, 100% { opacity: 1; } 50% { opacity: 0.72; } }
+.service-card:hover .svc-art { background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%); }
+@media (prefers-reduced-motion: reduce) { .svc-art * { animation: none !important; } .sa-dot { display: none; } }
+
+/* "How we'd work together" — five steps with an animated progress line */
+.proc { margin-top: 40px; text-align: center; }
+.proc-title { font-size: 1.05rem; font-family: var(--font-mono); font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
+:lang(ja) .proc-title { font-family: var(--font-body); letter-spacing: 0.04em; font-weight: 700; }
+.proc-steps { list-style: none; position: relative; margin-top: 22px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+.proc-steps::before, .proc-steps::after { content: ""; position: absolute; left: 10%; right: 10%; top: 27px; height: 3px; border-radius: 3px; background: var(--border); }
+.proc-steps::after { background: var(--grad); transform-origin: left; animation: procFill 6s ease-in-out infinite; }
+.proc-steps li { position: relative; z-index: 1; display: grid; justify-items: center; gap: 4px; }
+.proc-dot { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--surface-solid); border: 2px solid var(--border); color: var(--text-muted); font-size: 1.15rem; margin-bottom: 6px; animation: procDot 6s ease-in-out infinite; animation-delay: calc(var(--i) * 1.05s); }
+.proc-steps strong { font-size: 0.95rem; }
+.proc-steps small { font-size: 0.78rem; color: var(--text-subtle); }
+@keyframes procFill { 0% { transform: scaleX(0); opacity: 1; } 85% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
+@keyframes procDot { 0%, 100% { border-color: var(--border); color: var(--text-muted); background: var(--surface-solid); } 8%, 70% { border-color: transparent; color: #fff; background: var(--accent); box-shadow: var(--shadow-glow); } }
+@media (max-width: 699px) {
+    .proc-steps { grid-template-columns: 1fr; gap: 14px; justify-items: start; text-align: left; padding-left: 4px; }
+    .proc-steps::before, .proc-steps::after { left: 31px; right: auto; top: 10px; bottom: 10px; width: 3px; height: auto; }
+    .proc-steps::after { transform-origin: top; animation-name: procFillV; }
+    .proc-steps li { grid-template-columns: 56px 1fr; grid-template-rows: auto auto; column-gap: 14px; justify-items: start; align-items: center; }
+    .proc-dot { grid-row: 1 / 3; margin: 0; }
+    .proc-steps strong { align-self: end; } .proc-steps small { align-self: start; }
+}
+@keyframes procFillV { 0% { transform: scaleY(0); opacity: 1; } 85% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .proc-steps::after { animation: none; } .proc-dot { animation: none; } }
+/* Phones: playbook chips become a swipeable row under the diagram */
+@media (max-width: 699px) {
+    .ap-pipeline { grid-auto-flow: column; grid-auto-columns: 78%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 4px 2px 12px; overscroll-behavior-x: contain; }
+    .ap-pipeline::-webkit-scrollbar { display: none; }
+    .ap-step { scroll-snap-align: start; }
+    .ap-step:last-child { grid-column: auto; }
+}

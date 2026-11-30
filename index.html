@@ -890,6 +890,7 @@
                     <h2 id="approach-title" data-i18n-html="approach.title">My AI engineering <span class="grad-text">playbook</span></h2>
                     <p class="section-sub" data-i18n="approach.sub">A model is the easy part. These five habits are what turn an LLM into a product people can trust — each one is in code you can read on GitHub.</p>
                 </header>
+                <div class="pb-diagram reveal" id="pb-diagram" aria-live="off"></div>
                 <ol class="ap-pipeline reveal-stagger">
                     <li class="ap-step glass" style="--i:0">
                         <span class="ap-num" aria-hidden="true">01</span>
@@ -1009,29 +1010,66 @@
                 </header>
                 <div class="services-grid reveal-stagger">
                     <article class="service-card glass tilt" data-tilt-max="7">
-                        <span class="service-icon" aria-hidden="true"><i class="fa-solid fa-brain"></i></span>
+                        <svg class="svc-art" viewBox="0 0 280 120" aria-hidden="true" focusable="false">
+                            <g class="sa-docs"><rect x="18" y="26" width="54" height="70" rx="8" class="sa-card"/><rect x="28" y="18" width="54" height="70" rx="8" class="sa-card"/><rect x="38" y="10" width="54" height="70" rx="8" class="sa-card sa-front"/>
+                            <rect x="47" y="24" width="34" height="5" rx="2.5" class="sa-line"/><rect x="47" y="35" width="28" height="5" rx="2.5" class="sa-line"/><rect x="47" y="46" width="36" height="5" rx="2.5" class="sa-hl"/><rect x="47" y="57" width="24" height="5" rx="2.5" class="sa-line"/></g>
+                            <path d="M100 52 H170" class="sa-path"/><circle r="4.5" class="sa-dot sa-move-x"/>
+                            <g class="sa-bubble"><rect x="176" y="20" width="92" height="64" rx="14" class="sa-card sa-front"/><path d="M190 84 l-8 14 l20 -14z" class="sa-card sa-front"/>
+                            <rect x="188" y="33" width="56" height="5" rx="2.5" class="sa-line sa-type sa-t1"/><rect x="188" y="45" width="68" height="5" rx="2.5" class="sa-line sa-type sa-t2"/><rect x="188" y="57" width="40" height="5" rx="2.5" class="sa-line sa-type sa-t3"/>
+                            <rect x="232" y="62" width="28" height="14" rx="7" class="sa-chip"/><text x="246" y="72.5" text-anchor="middle" class="sa-chip-t">p.12</text></g>
+                        </svg>
                         <h3 data-i18n="services.s1.title">LLM apps &amp; RAG</h3>
                         <p data-i18n="services.s1.desc">AI assistants and document Q&amp;A built on LLMs and retrieval-augmented generation — with citations, guardrails and tests, using OpenAI, LangChain and vector databases.</p>
                         <a href="#contact" class="service-link" data-service="services.s1.title"><span data-i18n="services.cta">Discuss a project</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                     </article>
                     <article class="service-card glass tilt" data-tilt-max="7">
-                        <span class="service-icon" aria-hidden="true"><i class="fa-solid fa-robot"></i></span>
+                        <svg class="svc-art" viewBox="0 0 280 120" aria-hidden="true" focusable="false">
+                            <path d="M50 60 H230" class="sa-path"/>
+                            <g><rect x="22" y="38" width="56" height="44" rx="10" class="sa-card sa-front"/><path d="M28 46 l22 16 l22 -16" class="sa-stroke"/></g>
+                            <g class="sa-ai"><circle cx="140" cy="60" r="26" class="sa-grad"/><path d="M140 44 l4 11 l11 4 l-11 4 l-4 11 l-4 -11 l-11 -4 l11 -4z" class="sa-white sa-spark"/></g>
+                            <g><rect x="200" y="36" width="58" height="48" rx="10" class="sa-card sa-front"/><circle cx="229" cy="54" r="8" class="sa-line"/><path d="M215 76 a14 10 0 0 1 28 0" class="sa-line-s"/>
+                            <g class="sa-ok"><circle cx="252" cy="38" r="11" class="sa-ok-bg"/><path d="M247 38 l4 4 l7 -8" class="sa-ok-c"/></g></g>
+                            <circle r="4.5" class="sa-dot sa-move-auto"/>
+                        </svg>
                         <h3 data-i18n="services.s2.title">AI automation</h3>
                         <p data-i18n="services.s2.desc">Workflows where AI drafts and humans approve: customer enquiries, document processing and reports — with clear rules for what the model may never promise.</p>
                         <a href="#contact" class="service-link" data-service="services.s2.title"><span data-i18n="services.cta">Discuss a project</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                     </article>
                     <article class="service-card glass tilt" data-tilt-max="7">
-                        <span class="service-icon" aria-hidden="true"><i class="fa-solid fa-chart-line"></i></span>
+                        <svg class="svc-art" viewBox="0 0 280 120" aria-hidden="true" focusable="false">
+                            <rect x="20" y="8" width="240" height="104" rx="12" class="sa-card sa-front"/><path d="M20 26 H260" class="sa-sep"/>
+                            <circle cx="33" cy="17" r="3.5" class="sa-red"/><circle cx="45" cy="17" r="3.5" class="sa-amber"/><circle cx="57" cy="17" r="3.5" class="sa-green"/>
+                            <rect x="30" y="36" width="56" height="66" rx="8" class="sa-soft"/><rect x="38" y="46" width="40" height="5" rx="2.5" class="sa-line"/><rect x="38" y="58" width="32" height="5" rx="2.5" class="sa-line"/><rect x="38" y="70" width="36" height="5" rx="2.5" class="sa-line"/>
+                            <rect x="150" y="36" width="96" height="18" rx="9" class="sa-me"/>
+                            <rect x="98" y="62" width="120" height="34" rx="10" class="sa-soft"/><rect x="108" y="70" width="96" height="5" rx="2.5" class="sa-line sa-stream sa-s1"/><rect x="108" y="82" width="70" height="5" rx="2.5" class="sa-line sa-stream sa-s2"/>
+                            <rect x="182" y="80" width="2.5" height="9" class="sa-caret"/>
+                        </svg>
                         <h3 data-i18n="services.s3.title">AI-powered web apps</h3>
                         <p data-i18n="services.s3.desc">Chat assistants, document tools and AI features inside real products — streaming responses, usage limits and a clean UI, built with FastAPI and React.</p>
                         <a href="#contact" class="service-link" data-service="services.s3.title"><span data-i18n="services.cta">Discuss a project</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                     </article>
                     <article class="service-card glass tilt" data-tilt-max="7">
-                        <span class="service-icon" aria-hidden="true"><i class="fa-solid fa-laptop-code"></i></span>
+                        <svg class="svc-art" viewBox="0 0 280 120" aria-hidden="true" focusable="false">
+                            <g class="sa-layer"><rect x="60" y="8" width="160" height="28" rx="9" class="sa-card sa-front"/><text x="140" y="27" text-anchor="middle" class="sa-lbl">UI · React / Next.js</text></g>
+                            <g class="sa-layer"><rect x="60" y="46" width="160" height="28" rx="9" class="sa-card sa-front"/><text x="140" y="65" text-anchor="middle" class="sa-lbl">API · FastAPI / Laravel</text></g>
+                            <g class="sa-layer"><rect x="60" y="84" width="160" height="28" rx="9" class="sa-card sa-front"/><text x="140" y="103" text-anchor="middle" class="sa-lbl">DB · PostgreSQL</text></g>
+                            <path d="M40 22 V98" class="sa-path"/><path d="M240 22 V98" class="sa-path"/>
+                            <circle r="4.5" class="sa-dot sa-move-down"/><circle r="4.5" class="sa-dot sa-move-up"/>
+                        </svg>
                         <h3 data-i18n="services.s4.title">Full stack web development</h3>
                         <p data-i18n="services.s4.desc">Production web apps with Laravel, React, Next.js and Node.js — from data model and APIs to a polished, responsive UI, including Shopify and WordPress builds.</p>
                         <a href="#contact" class="service-link" data-service="services.s4.title"><span data-i18n="services.cta">Discuss a project</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                     </article>
+                </div>
+                <div class="proc reveal">
+                    <h3 class="proc-title" data-i18n="proc.title">How we'd work together</h3>
+                    <ol class="proc-steps">
+                        <li style="--i:0"><span class="proc-dot" aria-hidden="true"><i class="fa-solid fa-comments"></i></span><strong data-i18n="proc.p1">Intro call</strong><small data-i18n="proc.p1s">Your goal &amp; data</small></li>
+                        <li style="--i:1"><span class="proc-dot" aria-hidden="true"><i class="fa-solid fa-list-ul"></i></span><strong data-i18n="proc.p2">Scope &amp; plan</strong><small data-i18n="proc.p2s">Clear milestones</small></li>
+                        <li style="--i:2"><span class="proc-dot" aria-hidden="true"><i class="fa-solid fa-code"></i></span><strong data-i18n="proc.p3">Build</strong><small data-i18n="proc.p3s">Demos as I go</small></li>
+                        <li style="--i:3"><span class="proc-dot" aria-hidden="true"><i class="fa-solid fa-vial"></i></span><strong data-i18n="proc.p4">Test &amp; review</strong><small data-i18n="proc.p4s">Automated tests</small></li>
+                        <li style="--i:4"><span class="proc-dot" aria-hidden="true"><i class="fa-solid fa-rocket"></i></span><strong data-i18n="proc.p5">Launch &amp; support</strong><small data-i18n="proc.p5s">Deploy, then improve</small></li>
+                    </ol>
                 </div>
             </div>
         </section>
@@ -1448,6 +1486,7 @@
     <script src="js/interactions.js" defer></script>
     <script src="js/app-tools.js" defer></script>
     <script src="js/projects.js" defer></script>
+    <script src="js/playbook.js" defer></script>
     <script src="js/publications.js" defer></script>
     <script src="js/gallery.js" defer></script>
     <script src="js/skills-globe.js" defer></script>
