@@ -3716,3 +3716,19 @@ a.fct-item:hover { color: var(--accent); }
 .career-bar, .timeline { max-width: 900px; margin-left: auto; margin-right: auto; }
 /* publication stats: the counter inherited a small size, so the numbers looked tiny */
 .pub-stats strong span { font-size: inherit; }
+
+/* Publication cards: identical structure so all three line up (buttons pinned to the bottom) */
+.pub-list .pub-card { display: flex; flex-direction: column; }
+.pub-list .pub-card .pub-body { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+.pub-card .pub-meta { flex-wrap: nowrap; min-height: 26px; }
+.pub-card .pub-meta .chip:not(.chip-accent) { display: none; }          /* topic chip: keep the row to status + first author */
+.pub-card .pub-meta .chip-accent { font-weight: 800; }
+.pub-card h3 { min-height: calc(1.38em * 3); }
+.pub-card .pub-authors { min-height: 1.5em; }
+.pub-card .pub-venue { min-height: calc(1.45em * 2); align-items: flex-start; }
+.pub-card .pub-where { min-height: 1.4em; }
+.pub-card .pub-actions { margin-top: auto; padding-top: 8px; display: flex; flex-wrap: nowrap; justify-content: space-between; gap: 8px; }
+.pub-card .pub-actions .btn { flex: 1; justify-content: center; white-space: nowrap; }
+.pub-card .pub-cite { flex: none; }
+.pub-card .pub-where { display: grid; gap: 3px; min-height: 0; }
+.pub-card .pub-where > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
