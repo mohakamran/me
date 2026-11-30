@@ -15,7 +15,7 @@
         var tiles = document.querySelectorAll('.skill-tiles li');
         var items = Array.prototype.map.call(tiles, function (li) {
             // lastChild is the name text node; the icon / letter badge comes before it
-            return { label: li.lastChild.textContent.trim(), color: li.style.getPropertyValue('--c') || 'var(--accent)' };
+            return { label: li.getAttribute('data-skill') || li.lastChild.textContent.trim(), color: li.style.getPropertyValue('--c') || 'var(--accent)' };
         });
         if (!items.length) return;
 
