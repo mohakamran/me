@@ -347,7 +347,9 @@
     }
 
     // Only the cards on screen are in the DOM (keeps the page light on phones); filters rebuild the grid
-    function archiveLimit() { return window.innerWidth >= 1200 ? 8 : window.innerWidth >= 900 ? 6 : 4; }
+    // media queries don't force a layout pass (reading innerWidth during start-up did)
+    var mqXL = window.matchMedia('(min-width: 1200px)'), mqL = window.matchMedia('(min-width: 900px)');
+    function archiveLimit() { return mqXL.matches ? 8 : mqL.matches ? 6 : 4; }
 
     function applyFilters(animate) {
         var grid = document.getElementById('archive-grid');

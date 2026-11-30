@@ -130,8 +130,9 @@
         var list = [];
         var sections = [
             ['home', 'cmdk.home', 'fa-house'], ['about', 'nav.about', 'fa-user'], ['experience', 'nav.experience', 'fa-briefcase'],
-            ['publications', 'nav.publications', 'fa-book-open'], ['skills', 'nav.skills', 'fa-layer-group'], ['approach', 'nav.approach', 'fa-gears'], ['work', 'nav.work', 'fa-star'],
-            ['projects', 'cmdk.allProjects', 'fa-grip'], ['services', 'nav.services', 'fa-wand-magic-sparkles'], ['gallery', 'nav.life', 'fa-images'], ['writing', 'writing.eyebrow', 'fa-file-lines'],
+            ['work', 'nav.work', 'fa-star'], ['projects', 'cmdk.allProjects', 'fa-grip'], ['skills', 'nav.skills', 'fa-layer-group'],
+            ['approach', 'nav.approach', 'fa-gears'], ['services', 'nav.services', 'fa-wand-magic-sparkles'], ['writing', 'writing.eyebrow', 'fa-file-lines'],
+            ['gallery', 'nav.life', 'fa-images'], ['faq', 'nav.faq', 'fa-circle-check'], ['publications', 'nav.publications', 'fa-book-open'],
             ['contact', 'nav.contact', 'fa-envelope']
         ];
         sections.forEach(function (s) {
