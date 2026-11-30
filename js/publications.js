@@ -9,7 +9,7 @@
     'use strict';
 
     var pubs = (window.SITE_DATA && window.SITE_DATA.publications) || [];
-    var STATUS_ICON = { accepted: 'fa-circle-check', published: 'fa-book-bookmark' };
+    var STATUS_ICON = { accepted: 'fa-circle-check', presented: 'fa-circle-check', published: 'fa-book-bookmark' };
 
     function esc(str) {
         return String(str).replace(/[&<>"']/g, function (c) {
@@ -50,6 +50,7 @@
         var names = a.length > 1 ? a.slice(0, -1).join(', ') + ', & ' + a[a.length - 1] : a[0];
         var base = names + ' (' + p.year + '). ' + p.title + '. ';
         if (p.status === 'accepted') return base + 'Accepted for presentation at ' + p.venue.en + ', ' + p.place.en + '.';
+        if (p.status === 'presented') return base + 'Presented at ' + p.venue.en + ', ' + p.place.en + '. Proceedings forthcoming (Springer, Smart Innovation, Systems and Technologies).';
         return base + 'In ' + p.venue.en + (p.paperId ? ' (Paper ' + p.paperId + ')' : '') + '.' + (p.doi ? ' https://doi.org/' + p.doi : '');
     }
 

@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<!--
+  Source for japan-kamran-cv.pdf (page 1: Japanese 職務経歴書, page 2: English resume).
+  Rebuild the PDF from the repo root with headless Chrome:
+    "<chrome>" --headless --no-pdf-header-footer --print-to-pdf=japan-kamran-cv.pdf docs/cv/japan-kamran-cv.html
+  docs/ is excluded from the Vercel deploy (.vercelignore), so only the PDF is published.
+-->
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ムハンマド・カムラン 職務経歴書 / Muhammad Kamran Resume</title>
+<meta name="author" content="Muhammad Kamran">
+<meta name="keywords" content="AI Engineer, LLM, RAG, Generative AI, AI Automation, LangChain, FAISS, Pinecone, Vector Databases, OpenAI API, Prompt Engineering, Machine Learning, scikit-learn, TensorFlow, Python, FastAPI, pytest, Docker, CI/CD, Laravel, React, Next.js, TypeScript, PostgreSQL, AIエンジニア, 生成AI, 機械学習, 職務経歴書">
+<style>
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Helvetica Neue", Arial, sans-serif; color: #1f2937; font-size: 8pt; line-height: 1.38; }
+.page { width: 210mm; height: 297mm; padding: 10mm 12mm 8mm; position: relative; overflow: hidden; page-break-after: always; }
+.page:last-child { page-break-after: auto; }
+.accent { position: absolute; top: 0; left: 0; right: 0; height: 4mm; background: linear-gradient(90deg, #059669, #10b981 55%, #34d399); }
+header { display: grid; grid-template-columns: 1fr auto; gap: 4mm; align-items: end; padding-top: 1mm; }
+h1 { font-size: 19pt; font-weight: 800; letter-spacing: -.01em; color: #0f172a; line-height: 1.1; }
+.role { margin-top: 1mm; font-size: 10.2pt; font-weight: 700; color: #047857; }
+.tagline { margin-top: .4mm; font-size: 8pt; color: #475569; }
+.contact { text-align: right; font-size: 7.6pt; color: #334155; line-height: 1.55; }
+.contact a { color: #047857; text-decoration: none; }
+.meta { margin-top: 2mm; font-size: 7.6pt; color: #334155; padding: 1.6mm 2.4mm; background: #f1f5f9; border-radius: 1.6mm; }
+.kpis { margin-top: 2mm; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2mm; }
+.kpi { border: .3mm solid #d1fae5; background: #ecfdf5; border-radius: 1.8mm; padding: 1.3mm 2mm; }
+.kpi b { display: block; font-size: 11pt; font-weight: 800; color: #047857; line-height: 1.15; }
+.kpi span { font-size: 6.9pt; color: #334155; }
+h2 { margin-top: 2.6mm; font-size: 9.2pt; font-weight: 800; color: #0f172a; padding-bottom: .9mm; border-bottom: .45mm solid #10b981; letter-spacing: .02em; }
+p.summary { margin-top: 1.2mm; }
+.job { margin-top: 1.4mm; }
+.job-head { display: grid; grid-template-columns: 1fr auto; gap: 3mm; align-items: baseline; }
+.job-head strong { font-size: 8.6pt; color: #0f172a; }
+.job-head .org { color: #475569; font-weight: 600; }
+.job-head time { font-size: 7.5pt; color: #475569; white-space: nowrap; }
+.job .sub { font-size: 7.4pt; color: #64748b; }
+ul { margin-top: .5mm; padding-left: 4mm; }
+li { margin-top: .2mm; }
+li::marker { color: #10b981; }
+table.skills { margin-top: 1mm; width: 100%; border-collapse: collapse; }
+table.skills th { width: 29mm; text-align: left; vertical-align: top; font-weight: 700; color: #047857; padding: .45mm 2mm .45mm 0; font-size: 7.8pt; }
+table.skills td { padding: .45mm 0; border-bottom: .2mm solid #e2e8f0; font-size: 7.8pt; }
+table.skills tr.sep th, table.skills tr.sep td { border-top: .35mm solid #cbd5e1; }
+.tag { display: inline-block; font-size: 6.9pt; font-weight: 700; color: #fff; background: #059669; border-radius: 1mm; padding: .1mm 1.3mm; margin-right: 1.2mm; vertical-align: .3mm; }
+.tag.se { background: #64748b; }
+.proj { margin-top: 1.1mm; line-height: 1.33; }
+.proj strong { color: #0f172a; }
+.proj .stack { font-size: 7pt; color: #475569; }
+.proj .stack a { color: #047857; text-decoration: none; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 5mm; }
+.pr li { margin-top: .3mm; }
+.end { position: absolute; right: 13mm; bottom: 8mm; font-size: 8pt; color: #64748b; }
+.en { font-family: "Helvetica Neue", Arial, "Hiragino Sans", sans-serif; font-size: 8pt; }
+.en h1 { font-size: 20pt; }
+</style>
+</head>
+<body>
+
+<!-- =========================== Page 1: 職務経歴書 =========================== -->
+<section class="page">
+  <div class="accent"></div>
+  <header>
+    <div>
+      <h1>ムハンマド・カムラン</h1>
+      <p class="role">AIエンジニア（LLM・RAG・AI自動化）／フルスタック開発</p>
+      <p class="tagline">LLMアプリ・RAGシステム・機械学習 ／ テストと運用まで含めたAI開発 ／ 5年以上のフルスタック開発経験</p>
+    </div>
+    <div class="contact">
+      福岡県北九州市 ｜ 070-8583-4361<br>
+      <a href="mailto:mohammadkamran1515@gmail.com">mohammadkamran1515@gmail.com</a><br>
+      <a href="https://kamranweb.vercel.app">kamranweb.vercel.app</a> ｜ <a href="https://github.com/mohakamran">github.com/mohakamran</a><br>
+      <a href="https://www.linkedin.com/in/mokamran">linkedin.com/in/mokamran</a>
+    </div>
+  </header>
+  <p class="meta">語学：英語（ビジネスレベル）・日本語（JLPT N4相当） ｜ 在留資格：留学（内定後に就労ビザへ変更予定）</p>
+
+  <div class="kpis">
+    <div class="kpi"><b>AI・ML 15件以上</b><span>LLM・RAG・機械学習の開発実績</span></div>
+    <div class="kpi"><b>開発経験 5年以上</b><span>正社員3年8か月＋独立2年以上</span></div>
+    <div class="kpi"><b>テスト 340件以上</b><span>AIアプリ3件（モックLLMで検証）</span></div>
+    <div class="kpi"><b>筆頭論文 3本</b><span>全件発表済み・IEEE Xplore掲載含む</span></div>
+  </div>
+
+  <h2>■ 職務要約</h2>
+  <p class="summary">LLMアプリケーション、RAGシステム、AIによる業務自動化を開発するAIエンジニアです。出典を示す検索、Pydanticで検証する構造化出力、モデル呼び出し前の安全チェック、モックLLMによる自動テストなど、「モデルの周りのエンジニアリング」を重視し、AI機能を検証可能で安全かつ運用コストに見合う形で提供します。土台は5年以上のフルスタック開発経験で、ソフトウェア開発会社で15件以上の本番アプリをリリース。2024年8月からはフリーランスとして、世界各国の顧客のプロダクトにLLM機能と機械学習モデルを導入しています。</p>
+
+  <h2>■ 職務経歴</h2>
+  <div class="job">
+    <div class="job-head"><strong>フリーランス フルスタック＆AIエンジニア</strong><time>2024年8月 – 現在（2年以上）</time></div>
+    <p class="sub">世界各国のスタートアップ・中小企業向け（リモート）｜ 全案件で設計・開発を単独担当</p>
+    <ul>
+      <li>AIアシスタント、業務文書を対象としたRAG、構造化出力のパイプライン、問い合わせ対応のAI自動化をクライアント製品に導入</li>
+      <li>解約予測・テキスト分類などの機械学習モデルをPython（scikit-learn・TensorFlow）で開発し、FastAPIやダッシュボードで提供</li>
+      <li>Next.js／React・Laravel・Node.jsでプロダクト全体を開発し、pytestとGitHub ActionsでテストとCI/CDを自動化</li>
+    </ul>
+  </div>
+  <div class="job">
+    <div class="job-head"><strong>Reblate Solutions（パキスタン） <span class="org">フルスタックエンジニア（正社員）</span></strong><time>2021年1月 – 2024年8月</time></div>
+    <ul>
+      <li>Laravel・React・MySQLで15件以上の本番Webアプリを開発（業務システム・EC）</li>
+      <li>社内CRMで顧客データと業績管理を一元化し、チームの業務効率を70%改善</li>
+    </ul>
+  </div>
+  <div class="job">
+    <div class="job-head"><strong>フリーランス Web開発者（学部在学中）</strong><time>2020年まで</time></div>
+    <ul><li>海外を含むクライアント向けにWebサイト・Webアプリの開発を受託</li></ul>
+  </div>
+
+  <h2>■ テクニカルスキル</h2>
+  <table class="skills">
+    <tr><th>LLM・生成AI</th><td>OpenAI API, Claude / Gemini API, Ollama（ローカルLLM）, プロンプトエンジニアリング, 構造化出力（Pydantic）, LangChain</td></tr>
+    <tr><th>RAG・ベクトル検索</th><td>RAG, Embeddings, FAISS, Pinecone, ベクトルデータベース, SQLite FTS5（引用付き検索）</td></tr>
+    <tr><th>機械学習・データ</th><td>Python, scikit-learn, TensorFlow / Keras, pandas, NumPy, Seaborn, 統計分析</td></tr>
+    <tr><th>AIエンジニアリング</th><td>FastAPI, pytest, テスト自動化, Docker, GitHub Actions（CI/CD）, Streamlit</td></tr>
+    <tr class="sep"><th>フルスタック</th><td>Laravel / PHP（5年以上）, React（5年以上）, Next.js, TypeScript, Node.js, REST API</td></tr>
+    <tr><th>DB・インフラ</th><td>PostgreSQL, MySQL（5年以上）, MongoDB, Redis, Git, Vercel, Linux / Nginx</td></tr>
+  </table>
+
+  <h2>■ 主な開発実績（GitHub公開）</h2>
+  <div class="two">
+    <div class="proj"><span class="tag">AI</span><strong>Scholaria</strong>：完全ローカルのAI研究アシスタント。ページ番号付き引用のRAG、統計はPythonで計算しLLMは解説のみ（テスト64件）
+      <div class="stack">Ollama, FastAPI, Streamlit, SQLite FTS5 ｜ <a href="https://github.com/mohakamran/scholaria">GitHub: scholaria</a></div></div>
+    <div class="proj"><span class="tag">AI</span><strong>Personal Doctor AI</strong>：AIヘルスケア。AI呼び出し前に緊急症状を検知する安全レイヤー、ストリーミング回答（テスト69件）
+      <div class="stack">React 19, FastAPI, OpenAI Responses API ｜ <a href="https://github.com/mohakamran/personal-doctor-ai">GitHub: personal-doctor-ai</a></div></div>
+    <div class="proj"><span class="tag">AI</span><strong>Japanese AI Tutor</strong>：AI日本語教師。全出力をPydanticで検証、採点はコードで実施（テスト208件）
+      <div class="stack">Python, Streamlit, OpenAI, Pydantic v2 ｜ <a href="https://github.com/mohakamran/japanese-ai-tutor">GitHub: japanese-ai-tutor</a></div></div>
+    <div class="proj"><span class="tag">ML</span><strong>顧客解約予測</strong>：5モデルをROC-AUCで比較し、勾配ブースティングで0.843。解約要因を施策に変換
+      <div class="stack">scikit-learn, pandas, Seaborn ｜ <a href="https://github.com/mohakamran/customer-churn-predictor">GitHub: customer-churn-predictor</a></div></div>
+    <div class="proj"><span class="tag">AI</span><strong>JobAI Japan</strong>：英文CVから履歴書・職務経歴書を自動生成、求人マッチ度を算出
+      <div class="stack">React, TypeScript, Gemini API ｜ <a href="https://github.com/mohakamran/jobai-japan">GitHub: jobai-japan</a></div></div>
+    <div class="proj"><span class="tag se">SaaS</span><strong>GymFlow</strong>：ジム向けマルチテナントSaaS。データ分離、権限管理、QRチェックイン、請求（テスト85件）
+      <div class="stack">Laravel 13, PostgreSQL / MySQL ｜ <a href="https://github.com/mohakamran/gymflow">GitHub: gymflow</a></div></div>
+  </div>
+
+  <h2>■ 学歴・研究</h2>
+  <div class="job" style="margin-top:1.4mm">
+    <div class="job-head"><strong>北九州市立大学大学院 応用情報システム 修士課程 修了（MEXT国費留学生）</strong><time>2024年10月 – 2026年9月</time></div>
+    <p>研究：Python・CARLAによるドライバー行動分析 ｜ 筆頭著者論文3本（すべて発表済み）：ICCITX 2026（IEEE Xplore掲載）、SICE 2026（横浜）、VTCA 2026（宮崎大学、2026年11月27日発表・Springer論文集に収録予定）</p>
+  </div>
+  <div class="job" style="margin-top:1mm">
+    <div class="job-head"><strong>グジラート大学（パキスタン） 情報技術 学士課程 卒業</strong><time>2016年9月 – 2020年11月</time></div>
+  </div>
+
+  <h2>■ 自己PR</h2>
+  <ul class="pr">
+    <li><b>信頼できるAIをつくる力：</b>引用・検証・安全チェック・自動テストを組み込み、LLMを「実際に使える」サービスにします。</li>
+    <li><b>プロダクト全体を届ける力：</b>5年以上のフルスタック経験で、AIを含むアプリを要件定義から本番運用まで一人で担えます。</li>
+    <li><b>日本で長く貢献：</b>国費留学生として日本で研究に取り組みました。日本のチームの一員として長く貢献したいと考えています。</li>
+  </ul>
+  <p class="end">以上</p>
+</section>
+
+<!-- =========================== Page 2: English resume =========================== -->
+<section class="page en" lang="en">
+  <div class="accent"></div>
+  <header>
+    <div>
+      <h1>Muhammad Kamran</h1>
+      <p class="role">AI Engineer (LLMs · RAG · AI Automation) · Full Stack</p>
+      <p class="tagline">LLM apps, RAG systems and machine learning, tested and shipped to production, on 5+ years of full stack engineering</p>
+    </div>
+    <div class="contact">
+      Kitakyushu, Fukuoka, Japan | +81 70-8583-4361<br>
+      <a href="mailto:mohammadkamran1515@gmail.com">mohammadkamran1515@gmail.com</a><br>
+      <a href="https://kamranweb.vercel.app">kamranweb.vercel.app</a> | <a href="https://github.com/mohakamran">github.com/mohakamran</a><br>
+      <a href="https://www.linkedin.com/in/mokamran">linkedin.com/in/mokamran</a>
+    </div>
+  </header>
+  <p class="meta">Languages: English (business), Japanese (JLPT N4 level) | Visa: Student (to change to a work visa upon offer)</p>
+
+  <div class="kpis">
+    <div class="kpi"><b>15+ AI &amp; ML</b><span>LLM, RAG and machine-learning projects</span></div>
+    <div class="kpi"><b>5+ years</b><span>3y 8m full-time + 2y+ freelance</span></div>
+    <div class="kpi"><b>340+ tests</b><span>across 3 AI apps, with mocked LLMs</span></div>
+    <div class="kpi"><b>3 papers</b><span>first author, all presented (incl. IEEE Xplore)</span></div>
+  </div>
+
+  <h2>SUMMARY</h2>
+  <p class="summary">AI Engineer who builds LLM applications, RAG systems and AI automation. I focus on the engineering around the model: retrieval that cites its sources, structured outputs validated with Pydantic, safety checks that run before any model call, and automated tests with mocked models, so AI features are checkable, safe and affordable to run. This rests on 5+ years of full stack engineering: 15+ production apps shipped at a software company, and since August 2024 LLM features and machine-learning models delivered to clients worldwide.</p>
+
+  <h2>WORK EXPERIENCE</h2>
+  <div class="job">
+    <div class="job-head"><strong>Freelance Full Stack &amp; AI Engineer</strong><time>Aug 2024 – Present (2+ yrs)</time></div>
+    <p class="sub">Startups and small businesses worldwide (remote) | Sole designer and developer on every project</p>
+    <ul>
+      <li>Build LLM features into client products: AI assistants, RAG over business documents, structured-output pipelines and AI automation for customer enquiries</li>
+      <li>Develop machine-learning models in Python (scikit-learn, TensorFlow), such as churn prediction and text classification, served through FastAPI and dashboards</li>
+      <li>Ship the whole product around the AI with Next.js / React, Laravel and Node.js, with pytest suites and CI/CD on GitHub Actions</li>
+    </ul>
+  </div>
+  <div class="job">
+    <div class="job-head"><strong>Reblate Solutions (Pakistan) <span class="org">Full Stack Engineer (Full-time)</span></strong><time>Jan 2021 – Aug 2024</time></div>
+    <ul>
+      <li>Developed 15+ production web apps with Laravel, React and MySQL (business systems, e-commerce)</li>
+      <li>Built a company CRM centralizing customer and performance data: team efficiency up 70%</li>
+    </ul>
+  </div>
+  <div class="job">
+    <div class="job-head"><strong>Freelance Web Developer (during university)</strong><time>Until 2020</time></div>
+    <ul><li>Built websites and web apps for clients, including international clients</li></ul>
+  </div>
+
+  <h2>TECHNICAL SKILLS</h2>
+  <table class="skills">
+    <tr><th>LLMs &amp; GenAI</th><td>OpenAI API, Claude / Gemini APIs, Ollama (local LLMs), prompt engineering, structured outputs (Pydantic), LangChain</td></tr>
+    <tr><th>RAG &amp; Vector Search</th><td>RAG, embeddings, FAISS, Pinecone, vector databases, SQLite FTS5 (cited retrieval)</td></tr>
+    <tr><th>ML &amp; Data</th><td>Python, scikit-learn, TensorFlow / Keras, pandas, NumPy, Seaborn, statistical analysis</td></tr>
+    <tr><th>AI Engineering</th><td>FastAPI, pytest, test automation, Docker, GitHub Actions (CI/CD), Streamlit</td></tr>
+    <tr class="sep"><th>Full Stack</th><td>Laravel / PHP (5+ yrs), React (5+ yrs), Next.js, TypeScript, Node.js, REST APIs</td></tr>
+    <tr><th>Data &amp; Infra</th><td>PostgreSQL, MySQL (5+ yrs), MongoDB, Redis, Git, Vercel, Linux / Nginx</td></tr>
+  </table>
+
+  <h2>KEY PROJECTS (ON GITHUB)</h2>
+  <div class="two">
+    <div class="proj"><span class="tag">AI</span><strong>Scholaria</strong>: fully local AI research assistant. Page-cited RAG; statistics computed in Python, the LLM only explains (64 tests)
+      <div class="stack">Ollama, FastAPI, Streamlit, SQLite FTS5 | <a href="https://github.com/mohakamran/scholaria">GitHub: scholaria</a></div></div>
+    <div class="proj"><span class="tag">AI</span><strong>Personal Doctor AI</strong>: health companion with a safety layer that catches emergencies before any AI call; streaming answers (69 tests)
+      <div class="stack">React 19, FastAPI, OpenAI Responses API | <a href="https://github.com/mohakamran/personal-doctor-ai">GitHub: personal-doctor-ai</a></div></div>
+    <div class="proj"><span class="tag">AI</span><strong>Japanese AI Tutor</strong>: every model output validated with Pydantic; quiz scoring done in code, not by the LLM (208 tests)
+      <div class="stack">Python, Streamlit, OpenAI, Pydantic v2 | <a href="https://github.com/mohakamran/japanese-ai-tutor">GitHub: japanese-ai-tutor</a></div></div>
+    <div class="proj"><span class="tag">ML</span><strong>Customer Churn Prediction</strong>: five models compared on ROC-AUC; Gradient Boosting best at 0.843, drivers turned into retention actions
+      <div class="stack">scikit-learn, pandas, Seaborn | <a href="https://github.com/mohakamran/customer-churn-predictor">GitHub: customer-churn-predictor</a></div></div>
+    <div class="proj"><span class="tag">AI</span><strong>JobAI Japan</strong>: turns an English CV into a Japanese Rirekisho and Shokumu Keirekisho; job match scores
+      <div class="stack">React, TypeScript, Gemini API | <a href="https://github.com/mohakamran/jobai-japan">GitHub: jobai-japan</a></div></div>
+    <div class="proj"><span class="tag se">SaaS</span><strong>GymFlow</strong>: multi-tenant gym SaaS with data isolation, roles, QR check-in and billing (85 tests)
+      <div class="stack">Laravel 13, PostgreSQL / MySQL | <a href="https://github.com/mohakamran/gymflow">GitHub: gymflow</a></div></div>
+  </div>
+
+  <h2>EDUCATION &amp; RESEARCH</h2>
+  <div class="job" style="margin-top:1.4mm">
+    <div class="job-head"><strong>M.Sc. Applied Information Systems, University of Kitakyushu (MEXT Scholar)</strong><time>Oct 2024 – Sep 2026</time></div>
+    <p>Research: driver behavior analysis with Python and CARLA | 3 first-author papers, all presented: ICCITX 2026 (IEEE Xplore), SICE 2026 (Yokohama), VTCA 2026 (University of Miyazaki, presented 27 Nov 2026; Springer proceedings forthcoming)</p>
+  </div>
+  <div class="job" style="margin-top:1mm">
+    <div class="job-head"><strong>B.Sc. Information Technology, University of Gujrat (Pakistan)</strong><time>Sep 2016 – Nov 2020</time></div>
+  </div>
+
+  <h2>WHY ME</h2>
+  <ul class="pr">
+    <li><b>AI you can trust:</b> I build citations, validation, safety checks and automated tests into LLM features so they work as real services.</li>
+    <li><b>The whole product:</b> 5+ years of full stack work means I can take an AI app from requirements to production on my own.</li>
+    <li><b>Long-term commitment to Japan:</b> I studied in Japan as a government scholar and want to grow with a Japanese team.</li>
+  </ul>
+</section>
+
+</body>
+</html>
