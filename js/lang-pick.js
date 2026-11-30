@@ -4,8 +4,8 @@
      (the EN / 日本語 toggle and ?lang= links save one too)
    - The choice is saved in localStorage ('preferred-language'), so reloads and
      later visits never show it again
-   - Closing it without choosing (Esc / click outside) keeps the current
-     language and also counts as a choice
+   - A choice is required: Esc and clicks outside only nudge the card
+     (the suggested language is pre-focused, so Enter picks it)
    - Not shown to search-engine crawlers, or when storage is blocked (it could
      not be remembered, so it would reappear on every visit)
    ========================================================================== */
@@ -45,10 +45,18 @@
         var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
         opts.forEach(function (b) { b.addEventListener('click', function () { finish(b.getAttribute('data-lp')); }); });
-        // Esc: keep the current language
-        dlg.addEventListener('cancel', function (e) { e.preventDefault(); finish(current); });
-        // click on the backdrop: same as Esc
-        dlg.addEventListener('click', function (e) { if (e.target === dlg) finish(current); });
+        // A choice is required: Esc and clicks outside don't close it (the suggested option is
+        // already focused, so Enter or one click finishes). A gentle shake shows it needs an answer.
+        function nudge() {
+            // keep focus on an option so Enter still works after a click outside
+            if (!dlg.contains(document.activeElement) || !document.activeElement.classList.contains('lp-opt')) {
+                (dlg.querySelector('.lp-opt.is-rec') || opts[0]).focus({ preventScroll: true });
+            }
+            if (reduce) return;
+            dlg.classList.remove('lp-shake'); void dlg.offsetWidth; dlg.classList.add('lp-shake');
+        }
+        dlg.addEventListener('cancel', function (e) { e.preventDefault(); nudge(); });
+        dlg.addEventListener('click', function (e) { if (e.target === dlg) nudge(); });
         // arrow keys move between the two options
         dlg.addEventListener('keydown', function (e) {
             if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight' && e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return;

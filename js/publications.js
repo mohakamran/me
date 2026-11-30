@@ -44,6 +44,40 @@
         return joined + ' (' + year + ')';
     }
 
+
+    /* Small animated illustration per paper topic (decorative) */
+    var ART = {
+        drive: '<svg viewBox="0 0 220 150" class="pa-svg">' +
+            '<rect x="0" y="0" width="220" height="150" rx="14" class="pa-sky"/>' +
+            '<g class="pa-sun"><circle cx="176" cy="34" r="13"/></g>' +
+            '<g class="pa-cloud"><ellipse cx="160" cy="36" rx="26" ry="11"/><ellipse cx="146" cy="30" rx="14" ry="11"/><ellipse cx="174" cy="28" rx="13" ry="10"/></g>' +
+            '<g class="pa-rain">' + [24, 48, 72, 96, 120, 144, 168, 192].map(function (x, i) { return '<line x1="' + x + '" y1="10" x2="' + (x - 5) + '" y2="22" style="--i:' + i + '"/>'; }).join('') + '</g>' +
+            '<path d="M84 64 L136 64 L210 150 L10 150 Z" class="pa-road"/>' +
+            '<path d="M110 66 V150" class="pa-lane"/>' +
+            '<g class="pa-car pa-lead"><rect x="98" y="78" width="24" height="14" rx="4"/></g>' +
+            '<g class="pa-car pa-follow"><rect x="92" y="112" width="36" height="20" rx="5"/></g>' +
+            '<path d="M140 92 V112" class="pa-gap"/><text x="146" y="106" class="pa-txt">gap</text>' +
+            '</svg>',
+        speech: '<svg viewBox="0 0 220 150" class="pa-svg">' +
+            '<rect x="0" y="0" width="220" height="150" rx="14" class="pa-panel"/>' +
+            '<text x="16" y="28" class="pa-big">/ai/</text>' +
+            '<g class="pa-wave">' + Array.apply(null, Array(26)).map(function (_, i) { var h = 8 + Math.round(Math.abs(Math.sin(i * 0.7)) * 26); return '<rect x="' + (16 + i * 7.4) + '" y="' + (62 - h / 2) + '" width="4" height="' + h + '" rx="2" style="--i:' + i + '"/>'; }).join('') + '</g>' +
+            '<path d="M16 132 C 60 128, 90 100, 120 104 S 180 118, 204 112" class="pa-f pa-f1"/>' +
+            '<path d="M16 118 C 60 110, 90 92, 130 90 S 180 96, 204 92" class="pa-f pa-f2"/>' +
+            '<text x="16" y="146" class="pa-txt">F1 · F2</text>' +
+            '</svg>',
+        viz: '<svg viewBox="0 0 220 150" class="pa-svg">' +
+            '<rect x="0" y="0" width="220" height="150" rx="14" class="pa-panel"/>' +
+            '<g class="pa-grid">' + [40, 70, 100, 130].map(function (y) { return '<line x1="26" y1="' + y + '" x2="204" y2="' + y + '"/>'; }).join('') + [60, 100, 140, 180].map(function (x) { return '<line x1="' + x + '" y1="16" x2="' + x + '" y2="134"/>'; }).join('') + '</g>' +
+            '<path d="M26 16 V134 H204" class="pa-axis"/>' +
+            '<g class="pa-pts pa-c1">' + [[60, 44], [70, 52], [56, 58], [76, 40]].map(function (p) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="4"/>'; }).join('') + '</g>' +
+            '<g class="pa-pts pa-c2">' + [[150, 100], [162, 92], [144, 110], [168, 106]].map(function (p) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="4"/>'; }).join('') + '</g>' +
+            '<path id="pa-traj" d="M64 48 C 90 60, 110 90, 156 102" class="pa-traj"/>' +
+            '<circle r="6" class="pa-dot"><animateMotion dur="3.2s" repeatCount="indefinite" path="M64 48 C 90 60, 110 90, 156 102"/></circle>' +
+            '<text x="30" y="146" class="pa-txt">tongue position over time</text>' +
+            '</svg>'
+    };
+
     /* APA-style citation (always English — the papers are in English) */
     function citation(p) {
         var a = p.authors;
@@ -97,6 +131,7 @@
                         (p.note ? '<p class="pub-note">' + esc(pick(p.note)) + '</p>' : '') +
                         '<div class="pub-actions">' + action + '</div>' +
                     '</article>' +
+                    (p.art && ART[p.art] ? '<div class="pub-art" aria-hidden="true">' + ART[p.art] + '</div>' : '') +
                 '</li>';
         }).join('');
         document.dispatchEvent(new CustomEvent('contentrendered', { detail: { scope: list } }));
