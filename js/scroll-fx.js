@@ -4,8 +4,6 @@
    - Sections: content blocks rise out of a 3D tilt as they enter the screen
      and settle flat, scrubbed directly by scroll position
    - Watermarks: huge outlined words behind each section slide sideways
-   - Story: a pinned panel lights up its sentence word by word as you
-     scroll, then rolls its counters
    - Marquee: speeds up, reverses and skews with scroll velocity
    - Back-to-top: bottom-left button with a scroll-progress ring
    One rAF-throttled loop drives everything; it only touches elements that
@@ -20,38 +18,10 @@
 
     var vh = window.innerHeight, vw = window.innerWidth;
     var tilts = [], watermarks = [], visible = new Set();
-    var hero, heroInner, story, storyWords = [], storyCountersOn = false;
+    var hero, heroInner;
     var marqueeTrack, marqueeAnim, velocity = 0, lastY = window.scrollY;
     var toTop, ring, ringLen = 0;
     var ticking = false;
-
-    /* ---------- Story text: split into words (Intl.Segmenter handles Japanese) ---------- */
-    function renderStory() {
-        var el = document.getElementById('story-text');
-        if (!el) return;
-        var raw = window.I18N.t('story.text');           // *word* marks highlighted phrases
-        var lang = document.documentElement.lang;
-        var parts = raw.split(/(\*[^*]+\*)/).filter(Boolean);
-        var html = '';
-        parts.forEach(function (part) {
-            var hl = part.charAt(0) === '*';
-            var text = hl ? part.slice(1, -1) : part;
-            var words;
-            if (window.Intl && Intl.Segmenter) {
-                words = Array.from(new Intl.Segmenter(lang, { granularity: 'word' }).segment(text), function (s) { return s.segment; });
-            } else {
-                words = lang === 'ja' ? text.split('') : text.split(/(\s+)/);
-            }
-            words.forEach(function (w) {
-                if (/^\s+$/.test(w)) { html += ' '; return; }
-                html += '<span class="sw' + (hl ? ' sw-hl' : '') + '">' + w.replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }) + '</span>';
-            });
-        });
-        el.innerHTML = html;
-        el.setAttribute('aria-label', raw.replace(/\*/g, ''));
-        storyWords = Array.prototype.slice.call(el.querySelectorAll('.sw'));
-        if (reduceMotion) storyWords.forEach(function (w) { w.style.setProperty('--w', 1); });
-    }
 
     /* ---------- Watermarks: big outlined word behind each section ---------- */
     function addWatermarks() {
@@ -131,25 +101,6 @@
             });
         }
 
-        // Story: pinned panel — words light up one by one, then counters roll
-        if (story && storyWords.length && !reduceMotion) {
-            var sr = story.getBoundingClientRect();
-            var span = sr.height - vh;
-            var sp = span > 0 ? clamp(-sr.top / span, 0, 1) : 1;
-            story.style.setProperty('--sp', sp.toFixed(4));
-            var lit = sp * 1.25 * storyWords.length;       // finish lighting at ~80% of the scroll
-            storyWords.forEach(function (w, i) {
-                var v = clamp(lit - i, 0, 1);
-                if (w._v !== v) { w._v = v; w.style.setProperty('--w', v.toFixed(3)); }
-            });
-            var on = sp > 0.72;
-            if (on !== storyCountersOn) {
-                storyCountersOn = on;
-                story.classList.toggle('counters-on', on);
-                if (on && window.Counters) story.querySelectorAll('.counter').forEach(window.Counters.roll);
-            }
-        }
-
         // Back-to-top: show after the hero, fill the ring with overall progress
         if (toTop) {
             toTop.classList.toggle('show', y > vh * 0.8);
@@ -174,11 +125,9 @@
     function init() {
         hero = document.getElementById('home');
         heroInner = hero && hero.querySelector('.hero-inner');
-        story = document.getElementById('story');
         marqueeTrack = document.querySelector('.marquee-track');
         if (marqueeTrack && marqueeTrack.getAnimations) marqueeAnim = marqueeTrack.getAnimations()[0];
 
-        renderStory();
         initToTop();
         if (!reduceMotion) addWatermarks();
 
@@ -204,7 +153,7 @@
     }
 
     document.addEventListener('DOMContentLoaded', init);
-    document.addEventListener('langchange', function () { renderStory(); requestTick(); });
+    document.addEventListener('langchange', requestTick);
 })();
 
 /* Performance: pause decorative CSS animations in sections that are off-screen */

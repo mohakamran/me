@@ -3,7 +3,6 @@
    - Header: highlight pill slides to the hovered / active nav link
    - Hero: typing line of what I build, cursor spotlight, floating cards
      drift with the mouse, flip-card portrait with a details side
-   - Experience: career-bar segments highlight + jump to their timeline card
    - Skills: hovering a skill lights it up on the 3D globe; clicking a globe
      tag flashes its skill tile
    - Projects: clicking a screenshot opens the case study / live site
@@ -168,22 +167,6 @@
         });
     }
 
-    /* ---------- Experience: career bar ↔ timeline cards ---------- */
-    function initCareerLinks() {
-        var items = document.querySelectorAll('.timeline .tl-item');
-        document.querySelectorAll('.career-bar .seg[data-tl]').forEach(function (seg) {
-            var item = items[parseInt(seg.getAttribute('data-tl'), 10)];
-            if (!item) return;
-            seg.addEventListener('pointerenter', function () { item.classList.add('linked'); seg.classList.add('hot'); });
-            seg.addEventListener('pointerleave', function () { item.classList.remove('linked'); seg.classList.remove('hot'); });
-            seg.addEventListener('click', function () {
-                scrollToEl(item);
-                item.classList.add('flash');
-                setTimeout(function () { item.classList.remove('flash'); }, 1400);
-            });
-        });
-    }
-
     /* ---------- Skills: tiles ↔ 3D globe tags ---------- */
     function initSkillLinks() {
         var globe = document.getElementById('skill-globe');
@@ -280,7 +263,6 @@
         initTyped();
         initHeroPointer();
         initFlip();
-        initCareerLinks();
         initSkillLinks();
         initProjectMedia();
         initCounter();

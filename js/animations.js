@@ -132,8 +132,8 @@
         // Active link highlighting (the hero clears it; "All projects" counts as Projects)
         var links = document.querySelectorAll('.nav-links a, .drawer-links a');
         // Every section is watched so the highlight never lingers on the previous one
-        var watch = ['home', 'story', 'about', 'experience', 'work', 'projects', 'skills', 'approach', 'services', 'certifications', 'writing', 'gallery', 'faq', 'publications', 'contact'];
-        var alias = { story: 'about', approach: 'skills', projects: 'work', certifications: 'services', writing: '_none', faq: '_none' };
+        var watch = ['home', 'about', 'experience', 'work', 'projects', 'skills', 'approach', 'services', 'faq', 'certifications', 'gallery', 'publications', 'contact'];
+        var alias = { approach: 'skills', projects: 'work', certifications: 'faq' };
         if ('IntersectionObserver' in window) {
             var io = new IntersectionObserver(function (entries) {
                 entries.forEach(function (entry) {
