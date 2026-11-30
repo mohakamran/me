@@ -305,7 +305,7 @@
             var groups = [
                 ['LLMs / GenAI', 'OpenAI · Claude · Gemini · Ollama · LangChain · prompt engineering'],
                 ['RAG', 'Embeddings · FAISS · Pinecone · vector databases · SQLite FTS5'],
-                ['ML / Data', 'Python · scikit-learn · TensorFlow · pandas · NumPy · Seaborn'],
+                ['AI features', 'Chat assistants · streaming (SSE) · guardrails · PDF parsing · AI automation'],
                 ['AI Eng', 'FastAPI · pytest · Docker · GitHub Actions CI/CD · Streamlit'],
                 ['Full stack', 'Laravel · React · Next.js · TypeScript · Node.js'],
                 ['Data / Cloud', 'PostgreSQL · MySQL · MongoDB · Redis · Vercel']
