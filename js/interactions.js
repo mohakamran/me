@@ -37,16 +37,23 @@
     window.Toast = toast;
 
     /* ---------- Copy to clipboard: any [data-copy] button ---------- */
-    function copyText(text) {
-        if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+    function legacyCopy(text) {
         return new Promise(function (resolve, reject) {
             var ta = document.createElement('textarea');
-            ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
-            document.body.appendChild(ta); ta.select();
+            ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.opacity = '0';
+            document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);   // iOS needs the explicit range
             try { document.execCommand('copy') ? resolve() : reject(); } catch (e) { reject(e); }
             document.body.removeChild(ta);
         });
     }
+    // Modern clipboard first; if it is missing or refused (some in-app / older mobile browsers), fall back
+    function copyText(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+            return navigator.clipboard.writeText(text).catch(function () { return legacyCopy(text); });
+        }
+        return legacyCopy(text);
+    }
+    window.CopyText = copyText;   // shared with the command palette / terminal
     function initCopy() {
         document.addEventListener('click', function (e) {
             var btn = e.target.closest('[data-copy]');

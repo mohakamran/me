@@ -13,6 +13,8 @@
 
     var dict = {
         en: {
+            'about.less': "Show less",
+            'about.more': "Read more",
             'xp.now': "Now",
             'xp.coOrg': "Reblate Solutions",
             'xp.flOrg': "Independent · remote clients",
@@ -501,6 +503,8 @@
         },
 
         ja: {
+            'about.less': "閉じる",
+            'about.more': "続きを読む",
             'xp.now': "現在",
             'xp.coOrg': "Reblate Solutions",
             'xp.flOrg': "個人・リモートのクライアント",

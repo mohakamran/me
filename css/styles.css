@@ -3762,3 +3762,24 @@ a.fct-item:hover { color: var(--accent); }
     .xp-tab { scroll-snap-align: start; }
     .xp-tab:hover { transform: none; }
 }
+
+/* =====================================================================
+   UX fixes (QA pass)
+   ===================================================================== */
+/* About: phones show the first paragraph, the rest behind "Read more" */
+.about-more { display: none; }
+@media (max-width: 699px) {
+    .about-more { display: inline-flex; align-items: center; gap: 8px; margin: 4px 0 2px; padding: 10px 16px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-solid); color: var(--accent); font-weight: 800; font-size: 0.88rem; }
+    .about-more i { font-size: 0.7rem; transition: transform 0.3s var(--ease); transform: rotate(90deg); }
+    .about-more[aria-expanded="true"] i { transform: rotate(-90deg); }
+    .about-rest { display: none; }
+    .about-text.expanded .about-rest { display: grid; gap: inherit; animation: pbIn 0.35s var(--ease) both; }
+    .about-text.expanded .about-more { order: 9; }
+}
+.about-rest { display: contents; }
+@media (max-width: 699px) { .about-text:not(.expanded) .about-rest { display: none; } .about-text.expanded .about-rest { display: contents; } }
+/* Hero on phones: drop developer gimmicks (terminal, search hint) so the photo and CTAs come first */
+@media (max-width: 699px) { .hero-ctas .term-btn, .kbd-hint { display: none; } }
+/* Skill chips: the button fills the whole chip (bigger tap target) */
+.skill-tiles li.sk-link { padding: 0; }
+.skill-tiles li.sk-link .sk-btn { padding: 7px 12px 7px 8px; min-height: 36px; width: 100%; }
