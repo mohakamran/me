@@ -1,6 +1,6 @@
 # Muhammad Kamran — AI Engineer (LLMs, RAG, AI Automation) · Full Stack (Japan)
 
-> Muhammad Kamran is an AI Engineer in Japan who builds LLM applications, RAG systems and AI automation with Python, FastAPI, OpenAI, LangChain and vector databases (FAISS, Pinecone), and machine-learning models with scikit-learn and TensorFlow. This AI work is backed by 5+ years of professional full stack engineering with Laravel, React and Next.js. He works in English and Japanese and is open to AI engineering roles in Japan and remote freelance AI projects.
+> Muhammad Kamran is an AI Engineer in Japan who builds LLM applications, RAG systems and AI automation with Python, FastAPI, OpenAI, LangChain and vector databases (FAISS, Pinecone), and machine-learning models with scikit-learn and TensorFlow. This AI work is backed by 5+ years of professional full stack engineering with Laravel, React and Next.js. He works in business-level English, speaks and understands Japanese at JLPT N4 level (and is improving), and is open to AI engineering roles anywhere in Japan, including Tokyo, and to remote freelance AI projects.
 
 Website: https://kamranweb.vercel.app/
 GitHub: https://github.com/mohakamran
@@ -10,7 +10,8 @@ Email: mohammadkamran1515@gmail.com
 ## Key facts
 - Role: AI Engineer (LLM applications, RAG, AI automation, machine learning) and Full Stack Engineer
 - Location: Kitakyushu, Fukuoka, Japan (JST, UTC+9)
-- Languages: English and Japanese
+- Languages: English (business level); Japanese (JLPT N4 level — speaks and understands, actively improving)
+- Residence & visa: lives in Kitakyushu; student visa valid until November 2029, can change to a work visa on receiving an offer; open to roles in Tokyo and across Japan
 - Education: M.Sc. Applied Information Systems, University of Kitakyushu (September 2026), MEXT scholar; B.Sc. IT, University of Gujrat
 - Experience: ~4 years as Full Stack Engineer at Reblate Solutions (15+ production apps, CRM that improved workflow efficiency by 70%); freelance Full Stack & AI Engineer since August 2024
 - Research: three first-author papers, all presented — ICCITX 2026 (IEEE Xplore), SICE 2026 (Yokohama) and VTCA 2026 (University of Miyazaki, presented 27 November 2026; Springer proceedings forthcoming)
