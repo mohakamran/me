@@ -424,11 +424,11 @@
                 <span class="nav-indicator" aria-hidden="true"></span>
                 <a href="#about" data-i18n="nav.about">About</a>
                 <a href="#experience" data-i18n="nav.experience">Experience</a>
-                <a href="#publications" data-i18n="nav.publications">Publications</a>
-                <a href="#skills" data-i18n="nav.skills">Skills</a>
                 <a href="#work" data-i18n="nav.work">Projects</a>
+                <a href="#skills" data-i18n="nav.skills">Skills</a>
                 <a href="#services" data-i18n="nav.services">Services</a>
                 <a href="#gallery" data-i18n="nav.life">Life in Japan</a>
+                <a href="#publications" data-i18n="nav.publications">Publications</a>
             </nav>
 
             <div class="nav-actions">
@@ -470,11 +470,11 @@
         <nav class="drawer-links" aria-label="Mobile">
             <a href="#about"><span class="dl-num">01</span><span data-i18n="nav.about">About</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
             <a href="#experience"><span class="dl-num">02</span><span data-i18n="nav.experience">Experience</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-            <a href="#publications"><span class="dl-num">03</span><span data-i18n="nav.publications">Publications</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            <a href="#work"><span class="dl-num">03</span><span data-i18n="nav.work">Projects</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
             <a href="#skills"><span class="dl-num">04</span><span data-i18n="nav.skills">Skills</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-            <a href="#work"><span class="dl-num">05</span><span data-i18n="nav.work">Projects</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-            <a href="#services"><span class="dl-num">06</span><span data-i18n="nav.services">Services</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-            <a href="#gallery"><span class="dl-num">07</span><span data-i18n="nav.life">Life in Japan</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            <a href="#services"><span class="dl-num">05</span><span data-i18n="nav.services">Services</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            <a href="#gallery"><span class="dl-num">06</span><span data-i18n="nav.life">Life in Japan</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            <a href="#publications"><span class="dl-num">07</span><span data-i18n="nav.publications">Publications</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
             <a href="#contact"><span class="dl-num">08</span><span data-i18n="nav.contact">Contact Me</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
         </nav>
         <div class="drawer-settings">
@@ -797,29 +797,78 @@
             </div>
         </section>
 
-        <!-- ============ 3b. PUBLICATIONS ============ -->
-        <section id="publications" class="section" data-watermark="RESEARCH" aria-labelledby="pubs-title">
+        <!-- ============ 5. FEATURED PROJECTS ============ -->
+        <section id="work" class="section" data-watermark="WORK" aria-labelledby="work-title">
             <div class="container">
                 <header class="fx-3d section-head reveal">
-                    <span class="eyebrow" data-i18n="pubs.eyebrow">Research</span>
-                    <h2 id="pubs-title" data-i18n-html="pubs.title">Publications &amp; <span class="grad-text">conference papers</span></h2>
-                    <p class="section-sub" data-i18n="pubs.sub">First-author research from my M.Sc. at the University of Kitakyushu — driving simulation, speech acoustics and data visualization.</p>
+                    <span class="eyebrow" data-i18n="work.eyebrow">Featured work</span>
+                    <h2 id="work-title" data-i18n-html="work.title">Selected <span class="grad-text">case studies</span></h2>
+                    <p class="section-sub" data-i18n="work.sub">Mostly AI: private RAG assistants and LLM apps — plus the SaaS platforms that show the engineering behind them. Pick a project to preview it, then open the full story.</p>
                 </header>
+                <!-- Case study showcase: pick a project on the left, preview on the right (js/projects.js) -->
+                <div class="ship-log reveal" aria-label="Recently shipped projects" data-i18n-attr="aria-label:work.shipAria">
+                    <span class="ship-label"><span class="pulse-dot" aria-hidden="true"></span><span data-i18n="work.shipped">Recently shipped</span></span>
+                    <div class="ship-viewport"><ul class="ship-track" id="ship-track"></ul></div>
+                </div>
+                <div class="cs-filter reveal" id="cs-filter" role="group" aria-label="Filter case studies" data-i18n-attr="aria-label:work.filterAria"></div>
+                <div class="cs reveal" id="case-showcase">
+                    <div class="cs-tabs" role="tablist" aria-label="Case studies" data-i18n-attr="aria-label:work.tabsAria" id="cs-tabs"></div>
+                    <div class="cs-stage" role="tabpanel" id="cs-stage" aria-live="polite"></div>
+                </div>
+                <noscript><p class="section-sub"><a href="https://github.com/mohakamran">github.com/mohakamran</a></p></noscript>
+            </div>
+        </section>
 
-                <ul class="pub-stats reveal-stagger">
-                    <li class="glass"><strong><span class="counter" data-count="3">3</span></strong><span data-i18n="pubs.statPapers">first-author papers</span></li>
-                    <li class="glass"><strong><span class="counter" data-count="3">3</span></strong><span data-i18n="pubs.statConf">conferences: ICCITX (IEEE), SICE FES, VTCA</span></li>
-                    <li class="glass"><strong><span class="counter" data-count="3">3</span></strong><span data-i18n="pubs.statPublished">presented · 2 already published, 1 in Springer proceedings</span></li>
-                </ul>
-
-                <ol class="pub-list reveal-stagger" id="pub-list">
-                    <!-- Rendered by js/publications.js from js/data.js -->
-                </ol>
+        <!-- ============ 6. ALL PROJECTS ============ -->
+        <section id="projects" class="section section-alt" data-watermark="PROJECTS" aria-labelledby="projects-title">
+            <div class="container">
+                <header class="fx-3d section-head reveal">
+                    <span class="eyebrow" data-i18n="archive.eyebrow">All projects</span>
+                    <h2 id="projects-title" data-i18n-html="archive.title">Everything I've <span class="grad-text">built</span></h2>
+                    <p class="section-sub" data-i18n="archive.sub">Search, filter by type, or show only projects with a live demo.</p>
+                </header>
+                <div class="toolbar reveal">
+                    <label class="search">
+                        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                        <span class="sr-only" data-i18n="archive.searchLabel">Search projects</span>
+                        <input type="search" id="project-search" autocomplete="off" placeholder="Search by name or tech (e.g. React, Laravel)…" data-i18n-attr="placeholder:archive.searchPh">
+                        <button type="button" class="search-clear" aria-label="Clear search" data-i18n-attr="aria-label:archive.clear" hidden><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+                    </label>
+                    <label class="switch">
+                        <input type="checkbox" id="live-only">
+                        <span class="switch-track" aria-hidden="true"><span></span></span>
+                        <span data-i18n="archive.liveOnly">Live demo only</span>
+                    </label>
+                </div>
+                <div class="filters reveal" role="group" aria-label="Filter projects" data-i18n-attr="aria-label:archive.filterAria">
+                    <button type="button" class="filter-btn" data-filter="all" aria-pressed="true"><span data-i18n="archive.all">All</span><span class="count"></span></button>
+                    <button type="button" class="filter-btn" data-filter="web-app" aria-pressed="false"><span data-i18n="archive.web">Web apps</span><span class="count"></span></button>
+                    <button type="button" class="filter-btn" data-filter="ai" aria-pressed="false"><span data-i18n="archive.ai">AI &amp; LLM</span><span class="count"></span></button>
+                    <button type="button" class="filter-btn" data-filter="wordpress" aria-pressed="false"><span data-i18n="archive.wordpress">WordPress</span><span class="count"></span></button>
+                    <button type="button" class="filter-btn" data-filter="javascript" aria-pressed="false"><span data-i18n="archive.javascript">JavaScript</span><span class="count"></span></button>
+                </div>
+                <p class="result-line" id="result-line" aria-live="polite"></p>
+                <div class="archive-grid reveal-stagger" id="archive-grid">
+                    <!-- Rendered by js/projects.js -->
+                </div>
+                <div class="archive-more" id="archive-more-wrap" hidden>
+                    <button type="button" class="btn btn-ghost magnetic" id="archive-more" aria-controls="archive-grid" aria-expanded="false"><span></span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+                </div>
+                <div class="empty-state" id="empty-state" hidden>
+                    <i class="fa-regular fa-folder-open" aria-hidden="true"></i>
+                    <p data-i18n="archive.empty">No projects match your filters.</p>
+                    <button type="button" class="btn btn-ghost btn-sm" id="reset-filters"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i><span data-i18n="archive.reset">Reset filters</span></button>
+                </div>
+                <div class="center-cta reveal">
+                    <a href="https://github.com/mohakamran" target="_blank" rel="noopener" class="btn btn-ghost magnetic">
+                        <i class="fa-brands fa-github" aria-hidden="true"></i><span data-i18n="archive.github">More on GitHub</span>
+                    </a>
+                </div>
             </div>
         </section>
 
         <!-- ============ 4. SKILLS ============ -->
-        <section id="skills" class="section section-alt" data-watermark="SKILLS" aria-labelledby="skills-title">
+        <section id="skills" class="section" data-watermark="SKILLS" aria-labelledby="skills-title">
             <div class="container">
                 <header class="fx-3d section-head reveal">
                     <span class="eyebrow" data-i18n="skills.eyebrow">Skills</span>
@@ -915,7 +964,7 @@
         </section>
 
         <!-- ============ AI ENGINEERING PLAYBOOK ============ -->
-        <section id="approach" class="section" data-watermark="PLAYBOOK" aria-labelledby="approach-title">
+        <section id="approach" class="section section-alt" data-watermark="PLAYBOOK" aria-labelledby="approach-title">
             <div class="container">
                 <header class="fx-3d section-head reveal">
                     <span class="eyebrow" data-i18n="approach.eyebrow">How I build AI</span>
@@ -963,78 +1012,8 @@
             </div>
         </section>
 
-        <!-- ============ 5. FEATURED PROJECTS ============ -->
-        <section id="work" class="section section-alt" data-watermark="WORK" aria-labelledby="work-title">
-            <div class="container">
-                <header class="fx-3d section-head reveal">
-                    <span class="eyebrow" data-i18n="work.eyebrow">Featured work</span>
-                    <h2 id="work-title" data-i18n-html="work.title">Selected <span class="grad-text">case studies</span></h2>
-                    <p class="section-sub" data-i18n="work.sub">Mostly AI: private RAG assistants and LLM apps — plus the SaaS platforms that show the engineering behind them. Pick a project to preview it, then open the full story.</p>
-                </header>
-                <!-- Case study showcase: pick a project on the left, preview on the right (js/projects.js) -->
-                <div class="ship-log reveal" aria-label="Recently shipped projects" data-i18n-attr="aria-label:work.shipAria">
-                    <span class="ship-label"><span class="pulse-dot" aria-hidden="true"></span><span data-i18n="work.shipped">Recently shipped</span></span>
-                    <div class="ship-viewport"><ul class="ship-track" id="ship-track"></ul></div>
-                </div>
-                <div class="cs-filter reveal" id="cs-filter" role="group" aria-label="Filter case studies" data-i18n-attr="aria-label:work.filterAria"></div>
-                <div class="cs reveal" id="case-showcase">
-                    <div class="cs-tabs" role="tablist" aria-label="Case studies" data-i18n-attr="aria-label:work.tabsAria" id="cs-tabs"></div>
-                    <div class="cs-stage" role="tabpanel" id="cs-stage" aria-live="polite"></div>
-                </div>
-                <noscript><p class="section-sub"><a href="https://github.com/mohakamran">github.com/mohakamran</a></p></noscript>
-            </div>
-        </section>
-
-        <!-- ============ 6. ALL PROJECTS ============ -->
-        <section id="projects" class="section" data-watermark="PROJECTS" aria-labelledby="projects-title">
-            <div class="container">
-                <header class="fx-3d section-head reveal">
-                    <span class="eyebrow" data-i18n="archive.eyebrow">All projects</span>
-                    <h2 id="projects-title" data-i18n-html="archive.title">Everything I've <span class="grad-text">built</span></h2>
-                    <p class="section-sub" data-i18n="archive.sub">Search, filter by type, or show only projects with a live demo.</p>
-                </header>
-                <div class="toolbar reveal">
-                    <label class="search">
-                        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-                        <span class="sr-only" data-i18n="archive.searchLabel">Search projects</span>
-                        <input type="search" id="project-search" autocomplete="off" placeholder="Search by name or tech (e.g. React, Laravel)…" data-i18n-attr="placeholder:archive.searchPh">
-                        <button type="button" class="search-clear" aria-label="Clear search" data-i18n-attr="aria-label:archive.clear" hidden><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
-                    </label>
-                    <label class="switch">
-                        <input type="checkbox" id="live-only">
-                        <span class="switch-track" aria-hidden="true"><span></span></span>
-                        <span data-i18n="archive.liveOnly">Live demo only</span>
-                    </label>
-                </div>
-                <div class="filters reveal" role="group" aria-label="Filter projects" data-i18n-attr="aria-label:archive.filterAria">
-                    <button type="button" class="filter-btn" data-filter="all" aria-pressed="true"><span data-i18n="archive.all">All</span><span class="count"></span></button>
-                    <button type="button" class="filter-btn" data-filter="web-app" aria-pressed="false"><span data-i18n="archive.web">Web apps</span><span class="count"></span></button>
-                    <button type="button" class="filter-btn" data-filter="ai" aria-pressed="false"><span data-i18n="archive.ai">AI &amp; LLM</span><span class="count"></span></button>
-                    <button type="button" class="filter-btn" data-filter="wordpress" aria-pressed="false"><span data-i18n="archive.wordpress">WordPress</span><span class="count"></span></button>
-                    <button type="button" class="filter-btn" data-filter="javascript" aria-pressed="false"><span data-i18n="archive.javascript">JavaScript</span><span class="count"></span></button>
-                </div>
-                <p class="result-line" id="result-line" aria-live="polite"></p>
-                <div class="archive-grid reveal-stagger" id="archive-grid">
-                    <!-- Rendered by js/projects.js -->
-                </div>
-                <div class="archive-more" id="archive-more-wrap" hidden>
-                    <button type="button" class="btn btn-ghost magnetic" id="archive-more" aria-controls="archive-grid" aria-expanded="false"><span></span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
-                </div>
-                <div class="empty-state" id="empty-state" hidden>
-                    <i class="fa-regular fa-folder-open" aria-hidden="true"></i>
-                    <p data-i18n="archive.empty">No projects match your filters.</p>
-                    <button type="button" class="btn btn-ghost btn-sm" id="reset-filters"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i><span data-i18n="archive.reset">Reset filters</span></button>
-                </div>
-                <div class="center-cta reveal">
-                    <a href="https://github.com/mohakamran" target="_blank" rel="noopener" class="btn btn-ghost magnetic">
-                        <i class="fa-brands fa-github" aria-hidden="true"></i><span data-i18n="archive.github">More on GitHub</span>
-                    </a>
-                </div>
-            </div>
-        </section>
-
         <!-- ============ 7. SERVICES ============ -->
-        <section id="services" class="section section-alt" data-watermark="SERVICES" aria-labelledby="services-title">
+        <section id="services" class="section" data-watermark="SERVICES" aria-labelledby="services-title">
             <div class="container">
                 <header class="fx-3d section-head reveal">
                     <span class="eyebrow" data-i18n="services.eyebrow">Services</span>
@@ -1121,30 +1100,8 @@
             </div>
         </section>
 
-        <!-- ============ 9. LIFE IN JAPAN — 3D SLIDER ============ -->
-        <section id="gallery" class="section section-alt" data-watermark="JAPAN" aria-labelledby="gallery-title">
-            <div class="container">
-                <header class="fx-3d section-head reveal">
-                    <span class="eyebrow" data-i18n="gallery.eyebrow">Life in Japan</span>
-                    <h2 id="gallery-title" data-i18n-html="gallery.title">Beyond the <span class="grad-text">keyboard</span></h2>
-                    <p class="section-sub" data-i18n="gallery.sub">Graduation, conferences, cherry blossoms, a trip to Taiwan and good company — recent moments from life in Japan.</p>
-                </header>
-            </div>
-            <div class="coverflow reveal" id="coverflow" role="region" aria-roledescription="carousel" aria-label="Life in Japan photo slider" data-i18n-attr="aria-label:gallery.aria" tabindex="0">
-                <div class="cf-stage" id="cf-stage">
-                    <!-- Slides rendered by js/gallery.js -->
-                </div>
-                <div class="cf-controls">
-                    <button type="button" class="icon-btn cf-btn" data-cf="prev" aria-label="Previous photo" data-i18n-attr="aria-label:a11y.prev"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button>
-                    <p class="cf-caption" id="cf-caption" aria-live="polite"></p>
-                    <button type="button" class="icon-btn cf-btn" data-cf="next" aria-label="Next photo" data-i18n-attr="aria-label:a11y.next"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
-                </div>
-                <div class="cf-progress" aria-hidden="true"><span id="cf-progress-bar"></span></div>
-            </div>
-        </section>
-
         <!-- ============ WRITING (LinkedIn notes) ============ -->
-        <section id="writing" class="section" data-watermark="NOTES" aria-labelledby="writing-title">
+        <section id="writing" class="section section-alt" data-watermark="NOTES" aria-labelledby="writing-title">
             <div class="container">
                 <header class="fx-3d section-head reveal">
                     <span class="eyebrow" data-i18n="writing.eyebrow">Writing</span>
@@ -1192,6 +1149,28 @@
                 <div class="center-cta reveal">
                     <a href="https://www.linkedin.com/in/mokamran/" target="_blank" rel="noopener" class="btn btn-ghost magnetic"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i><span data-i18n="writing.more">Follow on LinkedIn</span></a>
                 </div>
+            </div>
+        </section>
+
+        <!-- ============ 9. LIFE IN JAPAN — 3D SLIDER ============ -->
+        <section id="gallery" class="section" data-watermark="JAPAN" aria-labelledby="gallery-title">
+            <div class="container">
+                <header class="fx-3d section-head reveal">
+                    <span class="eyebrow" data-i18n="gallery.eyebrow">Life in Japan</span>
+                    <h2 id="gallery-title" data-i18n-html="gallery.title">Beyond the <span class="grad-text">keyboard</span></h2>
+                    <p class="section-sub" data-i18n="gallery.sub">Graduation, conferences, cherry blossoms, a trip to Taiwan and good company — recent moments from life in Japan.</p>
+                </header>
+            </div>
+            <div class="coverflow reveal" id="coverflow" role="region" aria-roledescription="carousel" aria-label="Life in Japan photo slider" data-i18n-attr="aria-label:gallery.aria" tabindex="0">
+                <div class="cf-stage" id="cf-stage">
+                    <!-- Slides rendered by js/gallery.js -->
+                </div>
+                <div class="cf-controls">
+                    <button type="button" class="icon-btn cf-btn" data-cf="prev" aria-label="Previous photo" data-i18n-attr="aria-label:a11y.prev"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button>
+                    <p class="cf-caption" id="cf-caption" aria-live="polite"></p>
+                    <button type="button" class="icon-btn cf-btn" data-cf="next" aria-label="Next photo" data-i18n-attr="aria-label:a11y.next"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+                </div>
+                <div class="cf-progress" aria-hidden="true"><span id="cf-progress-bar"></span></div>
             </div>
         </section>
 
@@ -1246,8 +1225,29 @@
             </div>
         </section>
 
+        <!-- ============ 3b. PUBLICATIONS ============ -->
+        <section id="publications" class="section" data-watermark="RESEARCH" aria-labelledby="pubs-title">
+            <div class="container">
+                <header class="fx-3d section-head reveal">
+                    <span class="eyebrow" data-i18n="pubs.eyebrow">Research</span>
+                    <h2 id="pubs-title" data-i18n-html="pubs.title">Publications &amp; <span class="grad-text">conference papers</span></h2>
+                    <p class="section-sub" data-i18n="pubs.sub">First-author research from my M.Sc. at the University of Kitakyushu — driving simulation, speech acoustics and data visualization.</p>
+                </header>
+
+                <ul class="pub-stats reveal-stagger">
+                    <li class="glass"><strong><span class="counter" data-count="3">3</span></strong><span data-i18n="pubs.statPapers">first-author papers</span></li>
+                    <li class="glass"><strong><span class="counter" data-count="3">3</span></strong><span data-i18n="pubs.statConf">conferences: ICCITX (IEEE), SICE FES, VTCA</span></li>
+                    <li class="glass"><strong><span class="counter" data-count="3">3</span></strong><span data-i18n="pubs.statPublished">presented · 2 already published, 1 in Springer proceedings</span></li>
+                </ul>
+
+                <ol class="pub-list reveal-stagger" id="pub-list">
+                    <!-- Rendered by js/publications.js from js/data.js -->
+                </ol>
+            </div>
+        </section>
+
         <!-- ============ 10. CONTACT ============ -->
-        <section id="contact" class="section" data-watermark="CONTACT" aria-labelledby="contact-title">
+        <section id="contact" class="section section-alt" data-watermark="CONTACT" aria-labelledby="contact-title">
             <div class="contact-sky" aria-hidden="true"><span class="pp pp-1"><svg viewBox="0 0 24 24"><path d="M2 11.5 21.5 3 15 21l-3.6-7.4L2 11.5Z"/><path class="pl-fold" d="M11.4 13.6 21.5 3"/></svg></span><span class="pp pp-2"><svg viewBox="0 0 24 24"><path d="M2 11.5 21.5 3 15 21l-3.6-7.4L2 11.5Z"/><path class="pl-fold" d="M11.4 13.6 21.5 3"/></svg></span><span class="pp pp-3"><svg viewBox="0 0 24 24"><path d="M2 11.5 21.5 3 15 21l-3.6-7.4L2 11.5Z"/><path class="pl-fold" d="M11.4 13.6 21.5 3"/></svg></span></div>
             <div class="container contact-grid">
                 <div class="contact-info reveal">
@@ -1334,6 +1334,7 @@
                 </div>
             </div>
         </section>
+
     </main>
 
     <!-- ============ 11. FOOTER ============ -->
@@ -1376,10 +1377,10 @@
                     <h2 class="footer-heading" data-i18n="footer.explore">Explore</h2>
                     <a href="#about"><span data-i18n="nav.about">About</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                     <a href="#experience"><span data-i18n="nav.experience">Experience</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-                    <a href="#publications"><span data-i18n="nav.publications">Publications</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-                    <a href="#skills"><span data-i18n="nav.skills">Skills</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                     <a href="#work"><span data-i18n="nav.work">Projects</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                    <a href="#skills"><span data-i18n="nav.skills">Skills</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                     <a href="#services"><span data-i18n="nav.services">Services</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                    <a href="#publications"><span data-i18n="nav.publications">Publications</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                 </nav>
                 <div class="footer-links">
                     <h2 class="footer-heading" data-i18n="footer.work">Featured work</h2>

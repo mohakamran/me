@@ -3672,3 +3672,47 @@ a.fct-item:hover { color: var(--accent); }
 @keyframes kenBurns { from { transform: scale(1.02) translate(0, 0); } to { transform: scale(1.12) translate(-3%, -2%); } }
 /* Japanese wordmark (カムラン): heavier Japanese display font, slightly smaller so 4 wide glyphs fit like 6 Latin letters */
 :lang(ja) .footer-wordmark { font-family: 'Zen Kaku Gothic New', var(--font-display); font-weight: 900; letter-spacing: 0.02em; font-size: clamp(4rem, 18vw, 16rem); }
+
+/* =====================================================================
+   Publications: compact cards (three across on desktop, swipe row on phones)
+   Long details (abstract, proceedings note, paper IDs, original title) stay
+   in the page for search engines and screen readers but are visually hidden.
+   ===================================================================== */
+.pub-list, .pub-stats { max-width: 1140px; }
+.pub-list { gap: 16px; }
+@media (min-width: 1000px) { .pub-list { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; } }
+.pub-list .pub-card, .pub-list .pub-card:nth-child(n) { grid-template-columns: 1fr; gap: 12px; padding: 14px 14px 16px; align-content: start; }
+.pub-card .pub-art { order: -1; grid-column: auto; margin: 0; border-radius: 14px; overflow: hidden; }
+.pub-card .pa-svg { width: 100%; max-width: none; height: 128px; }
+.pub-card .pub-num { position: absolute; top: 22px; left: 22px; z-index: 2; width: 30px; height: 30px; font-size: 0.85rem; }
+.pub-card .pub-body { gap: 8px; }
+.pub-card .pub-meta { gap: 6px; }
+.pub-card .pub-meta .chip { font-size: 0.68rem; padding: 3px 8px; }
+.pub-card .pub-status { font-size: 0.72rem; }
+.pub-card h3 { font-size: 1rem; line-height: 1.38; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.pub-card .pub-authors { font-size: 0.8rem; }
+.pub-card .pub-venue { font-size: 0.8rem; line-height: 1.45; }
+.pub-card .pub-venue span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.pub-card .pub-where { font-size: 0.78rem; gap: 4px 12px; }
+.pub-card .pub-desc, .pub-card .pub-note, .pub-card .pub-ids, .pub-card .pub-title-orig, .pub-card .pub-doi {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.pub-card .pub-actions { margin-top: auto; gap: 8px; }
+.pub-card .pub-actions .btn { min-height: 38px; padding: 0 14px; font-size: 0.8rem; }
+.pub-card .pub-actions .btn-ghost:nth-of-type(2) { display: none; }
+.pub-card .pub-cite { font-size: 0.78rem; padding: 7px 10px; }
+.pub-card article.pub-body { display: flex; flex-direction: column; height: 100%; }
+@media (max-width: 999px) {
+    .pub-list { grid-auto-flow: column; grid-auto-columns: 84%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 4px 2px 12px; overscroll-behavior-x: contain; max-width: none; }
+    .pub-list::-webkit-scrollbar { display: none; }
+    .pub-list .pub-card { scroll-snap-align: start; }
+}
+@media (min-width: 700px) { .pub-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* Keep large cards from stretching edge to edge on wide screens */
+.journey { max-width: 1040px; margin-left: auto; margin-right: auto; }
+.footer-cta-card { max-width: 1120px; margin-left: auto; margin-right: auto; }
+.pb-diagram { max-width: 1160px; }
+.proc { max-width: 1040px; margin-left: auto; margin-right: auto; }
+.career-bar, .timeline { max-width: 900px; margin-left: auto; margin-right: auto; }
+/* publication stats: the counter inherited a small size, so the numbers looked tiny */
+.pub-stats strong span { font-size: inherit; }
