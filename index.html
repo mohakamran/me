@@ -654,7 +654,7 @@
                             <p data-i18n="about.p3">I earned my M.Sc. in Applied Information Systems from the University of Kitakyushu as a MEXT scholar (September 2026), with data-driven research in Python and the CARLA driving simulator and three first-author papers. I work in English at a business level, and I speak and understand Japanese at JLPT N4 level — and I'm actively improving it.</p>
                         </div>
 
-                        <ul class="stats reveal-stagger">
+                        <ul class="stats reveal-stagger hue-cycle">
                             <li class="stat glass tilt" data-tilt-max="8">
                                 <span class="stat-num"><span class="counter" data-count="5">5</span><span class="stat-suffix" data-i18n="stats.yearsSuffix">+</span></span>
                                 <span class="stat-label" data-i18n="stats.years">Years of professional experience</span>
@@ -679,6 +679,29 @@
                             <div><dt data-i18n="facts.education">Education</dt><dd data-i18n="facts.educationVal">M.Sc. Applied Information Systems, University of Kitakyushu (2026) · B.Sc. IT, University of Gujrat (2020)</dd></div>
                             <div><dt data-i18n="facts.focus">Focus</dt><dd data-i18n="facts.focusVal">LLM apps &amp; RAG · AI automation · AI-powered web apps · Full stack engineering</dd></div>
                         </dl>
+                    </div>
+                </div>
+
+                <div class="journey reveal" id="journey">
+                    <h3 class="jr-title"><i class="fa-solid fa-route" aria-hidden="true"></i><span data-i18n="jr.title">My journey</span></h3>
+                    <div class="jr-scroll">
+                        <ol class="jr-track hue-cycle" style="--p:0">
+                        <li style="--i:0"><button type="button" class="jr-stop" data-jr="0" aria-pressed="true"><span class="jr-ico" aria-hidden="true"><i class="fa-solid fa-graduation-cap"></i></span><span class="jr-y" data-i18n="jr.s1.y">2016</span><span class="jr-t" data-i18n="jr.s1.t">B.Sc. IT</span><span class="jr-p" data-i18n="jr.s1.p">University of Gujrat, Pakistan</span></button></li>
+                        <li style="--i:1"><button type="button" class="jr-stop" data-jr="1" aria-pressed="false"><span class="jr-ico" aria-hidden="true"><i class="fa-solid fa-laptop-code"></i></span><span class="jr-y" data-i18n="jr.s2.y">2020</span><span class="jr-t" data-i18n="jr.s2.t">Freelance developer</span><span class="jr-p" data-i18n="jr.s2.p">Remote, international clients</span></button></li>
+                        <li style="--i:2"><button type="button" class="jr-stop" data-jr="2" aria-pressed="false"><span class="jr-ico" aria-hidden="true"><i class="fa-solid fa-building"></i></span><span class="jr-y" data-i18n="jr.s3.y">2021</span><span class="jr-t" data-i18n="jr.s3.t">Full Stack Engineer</span><span class="jr-p" data-i18n="jr.s3.p">Reblate Solutions</span></button></li>
+                        <li style="--i:3"><button type="button" class="jr-stop" data-jr="3" aria-pressed="false"><span class="jr-ico" aria-hidden="true"><i class="fa-solid fa-plane"></i></span><span class="jr-y" data-i18n="jr.s4.y">2024</span><span class="jr-t" data-i18n="jr.s4.t">MEXT scholar in Japan</span><span class="jr-p" data-i18n="jr.s4.p">Kitakyushu, Fukuoka</span></button></li>
+                        <li style="--i:4"><button type="button" class="jr-stop" data-jr="4" aria-pressed="false"><span class="jr-ico" aria-hidden="true"><i class="fa-solid fa-award"></i></span><span class="jr-y" data-i18n="jr.s5.y">2026</span><span class="jr-t" data-i18n="jr.s5.t">M.Sc. + 3 papers</span><span class="jr-p" data-i18n="jr.s5.p">University of Kitakyushu</span></button></li>
+                        <li style="--i:5"><button type="button" class="jr-stop" data-jr="5" aria-pressed="false"><span class="jr-ico" aria-hidden="true"><i class="fa-solid fa-rocket"></i></span><span class="jr-y" data-i18n="jr.s6.y">Now</span><span class="jr-t" data-i18n="jr.s6.t">AI Engineer</span><span class="jr-p" data-i18n="jr.s6.p">LLM apps · RAG · automation</span></button></li>
+                        </ol>
+                        <span class="jr-plane" aria-hidden="true"><i class="fa-solid fa-plane"></i></span>
+                    </div>
+                    <div class="jr-detail" aria-live="polite">
+                        <p data-jr-d="0" data-i18n="jr.s1.d">Started a B.Sc. in Information Technology and built my first websites for clients alongside my studies.</p>
+                        <p data-jr-d="1" hidden data-i18n="jr.s2.d">Delivered websites and web apps for clients at home and abroad, and graduated in November 2020.</p>
+                        <p data-jr-d="2" hidden data-i18n="jr.s3.d">Shipped 15+ production web apps in 3 years 8 months, including a company CRM that improved team efficiency by 70%.</p>
+                        <p data-jr-d="3" hidden data-i18n="jr.s4.d">Moved to Japan on a Japanese Government (MEXT) scholarship and started freelance full stack and AI work.</p>
+                        <p data-jr-d="4" hidden data-i18n="jr.s5.d">Graduated in Applied Information Systems with three first-author papers, all presented — at ICCITX (IEEE Xplore), SICE and VTCA.</p>
+                        <p data-jr-d="5" hidden data-i18n="jr.s6.d">Building LLM applications, RAG systems and AI automation — and open to AI engineering roles across Japan.</p>
                     </div>
                 </div>
             </div>
@@ -794,6 +817,7 @@
                     <span class="eyebrow" data-i18n="skills.eyebrow">Skills</span>
                     <h2 id="skills-title" data-i18n-html="skills.title">AI first, <span class="grad-text">engineered to ship</span></h2>
                     <p class="section-sub" data-i18n="skills.sub">Most of my work today is building LLM applications: retrieval, structured outputs, guardrails and the testing that makes them reliable. The full stack skills below are how they reach users.</p>
+                    <p class="sk-tip"><i class="fa-solid fa-hand-pointer" aria-hidden="true"></i><span data-i18n="skills.tapHint">Tip: click a skill to see where I used it</span></p>
                 </header>
 
                 <div class="skills-layout">
@@ -803,7 +827,7 @@
                         <p class="globe-hint"><i class="fa-solid fa-hand-pointer"></i><span data-i18n="skills.globeHint">Drag to spin</span></p>
                     </div>
 
-                    <div class="skills-grid reveal-stagger">
+                    <div class="skills-grid reveal-stagger hue-cycle">
                         <article class="skill-card glass tilt skill-card-ai" data-tilt-max="6">
                             <header><span class="skill-icon" aria-hidden="true"><i class="fa-solid fa-brain"></i></span><div><h3 data-i18n="skills.llm">LLMs &amp; Generative AI</h3><p data-i18n="skills.llmDesc">Prompts, tools &amp; structured outputs</p></div></header>
                             <ul class="skill-tiles">
@@ -891,7 +915,7 @@
                     <p class="section-sub" data-i18n="approach.sub">A model is the easy part. These five habits are what turn an LLM into a product people can trust — each one is in code you can read on GitHub.</p>
                 </header>
                 <div class="pb-diagram reveal" id="pb-diagram" aria-live="off"></div>
-                <ol class="ap-pipeline reveal-stagger">
+                <ol class="ap-pipeline reveal-stagger hue-cycle">
                     <li class="ap-step glass" style="--i:0">
                         <span class="ap-num" aria-hidden="true">01</span>
                         <span class="ap-icon" aria-hidden="true"><i class="fa-solid fa-book-open"></i></span>
@@ -1008,7 +1032,7 @@
                     <span class="eyebrow" data-i18n="services.eyebrow">Services</span>
                     <h2 id="services-title" data-i18n-html="services.title">How I can <span class="grad-text">help</span></h2>
                 </header>
-                <div class="services-grid reveal-stagger">
+                <div class="services-grid reveal-stagger hue-cycle">
                     <article class="service-card glass tilt" data-tilt-max="7">
                         <svg class="svc-art" viewBox="0 0 280 120" aria-hidden="true" focusable="false">
                             <g class="sa-docs"><rect x="18" y="26" width="54" height="70" rx="8" class="sa-card"/><rect x="28" y="18" width="54" height="70" rx="8" class="sa-card"/><rect x="38" y="10" width="54" height="70" rx="8" class="sa-card sa-front"/>
@@ -1063,7 +1087,7 @@
                 </div>
                 <div class="proc reveal">
                     <h3 class="proc-title" data-i18n="proc.title">How we'd work together</h3>
-                    <ol class="proc-steps">
+                    <ol class="proc-steps hue-cycle">
                         <li style="--i:0"><span class="proc-dot" aria-hidden="true"><i class="fa-solid fa-comments"></i></span><strong data-i18n="proc.p1">Intro call</strong><small data-i18n="proc.p1s">Your goal &amp; data</small></li>
                         <li style="--i:1"><span class="proc-dot" aria-hidden="true"><i class="fa-solid fa-list-ul"></i></span><strong data-i18n="proc.p2">Scope &amp; plan</strong><small data-i18n="proc.p2s">Clear milestones</small></li>
                         <li style="--i:2"><span class="proc-dot" aria-hidden="true"><i class="fa-solid fa-code"></i></span><strong data-i18n="proc.p3">Build</strong><small data-i18n="proc.p3s">Demos as I go</small></li>
@@ -1079,7 +1103,7 @@
             <div class="container">
                 <div class="certs reveal">
                     <h2 id="certs-title" class="certs-title" data-i18n="certs.title">Education &amp; certifications</h2>
-                    <ul class="cert-strip">
+                    <ul class="cert-strip hue-cycle">
                         <li><span class="cert-badge cert-badge-main"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i><span><strong data-i18n="certs.msc">M.Sc. Applied Information Systems</strong><small data-i18n="certs.mscBy">University of Kitakyushu · 2026</small></span></span></li>
                         <li><span class="cert-badge"><i class="fa-solid fa-award" aria-hidden="true"></i><span><strong data-i18n="certs.mext">MEXT Scholarship</strong><small data-i18n="certs.mextBy">Japanese Government</small></span></span></li>
                         <li><a class="cert-badge" href="https://www.freecodecamp.org/certification/mohammad_kamran/data-analysis-with-python-v7" target="_blank" rel="noopener"><i class="fa-solid fa-chart-column" aria-hidden="true"></i><span><strong>Data Analysis with Python</strong><small>freeCodeCamp</small></span></a></li>
@@ -1119,7 +1143,7 @@
                     <h2 id="writing-title" data-i18n-html="writing.title">Notes on <span class="grad-text">building with AI</span></h2>
                     <p class="section-sub" data-i18n="writing.sub">Short posts from LinkedIn on what actually works when you put LLMs into products.</p>
                 </header>
-                <div class="wr-grid reveal-stagger">
+                <div class="wr-grid reveal-stagger hue-cycle">
                     <article class="wr-card glass">
                         <div class="wr-top"><span class="wr-icon" aria-hidden="true"><i class="fa-solid fa-graduation-cap"></i></span><span class="wr-tag">#LLM · #EdTech</span></div>
                         <h3 data-i18n="writing.p1.title">The LLM never grades its own homework</h3>
@@ -1487,6 +1511,8 @@
     <script src="js/app-tools.js" defer></script>
     <script src="js/projects.js" defer></script>
     <script src="js/playbook.js" defer></script>
+    <script src="js/skill-projects.js" defer></script>
+    <script src="js/journey.js" defer></script>
     <script src="js/publications.js" defer></script>
     <script src="js/gallery.js" defer></script>
     <script src="js/skills-globe.js" defer></script>

@@ -64,7 +64,7 @@
             // when a packet reaches this node (for the glow), as a fraction of the cycle
             var frac = vertical ? (p.y - 6) / (L.nodes[5].y + 60 - 6) : (p.x - 20) / (L.W - 40);
             var delay = ((frac * CYCLE) % (CYCLE / 3)).toFixed(2);
-            out.push('<g class="pb-node' + (i === GUARD ? ' pb-node-guard' : '') + '" style="--d:' + delay + 's">');
+            out.push('<g class="pb-node' + (i === GUARD ? ' pb-node-guard' : '') + (i === sel ? ' pb-sel' : '') + '" style="--d:' + delay + 's" data-i="' + i + '" role="button" tabindex="0" aria-pressed="' + (i === sel) + '" aria-label="' + esc(t(k + '.t') + ': ' + t(k + '.d')) + '">');
             out.push('<rect class="pb-box" x="' + (p.x - b.w / 2) + '" y="' + (p.y - b.h / 2) + '" width="' + b.w + '" height="' + b.h + '" rx="20"/>');
             if (!vertical) {
                 out.push('<circle class="pb-ico-bg" cx="' + p.x + '" cy="' + (p.y - 26) + '" r="24"/>' + icon(name, p.x, p.y - 26, 22));
@@ -120,7 +120,41 @@
             });
         }
         out.push('</g></svg>');
+        out.push('<div class="pb-detail" aria-live="polite"></div>');
         el.innerHTML = out.join('');
+        paintDetail(el);
+    }
+
+    var CASES = ['scholaria', 'scholaria', 'personal-doctor-ai', 'japanese-ai-tutor', 'personal-doctor-ai', 'scholaria'];
+    var NAMES = ['Scholaria', 'Scholaria', 'Personal Doctor AI', 'Japanese AI Tutor', 'Personal Doctor AI', 'Scholaria'];
+    var sel = 0, userPicked = false, timer = null;
+
+    function paintDetail(el) {
+        var d = el.querySelector('.pb-detail');
+        if (!d) return;
+        var k = 'pb.n' + (sel + 1);
+        d.style.setProperty('--h', 'var(--hue-' + (sel + 1) + ')');
+        d.innerHTML = '<span class="pb-d-num">0' + (sel + 1) + '</span>' +
+            '<div class="pb-d-body"><strong>' + esc(t(k + '.t')) + ' <small>' + esc(t(k + '.s')) + '</small></strong><p>' + esc(t(k + '.d')) + '</p></div>' +
+            '<button type="button" class="pb-d-case" data-case="' + CASES[sel] + '"><span>' + esc(t('approach.see')) + '</span> ' + esc(NAMES[sel]) + ' <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>' +
+            '<span class="pb-d-hint">' + esc(t('pb.hint')) + '</span>';
+        d.classList.remove('pb-d-in'); void d.offsetWidth; d.classList.add('pb-d-in');
+        el.querySelectorAll('.pb-node').forEach(function (n) {
+            var on = +n.getAttribute('data-i') === sel;
+            n.classList.toggle('pb-sel', on);
+            n.setAttribute('aria-pressed', String(on));
+        });
+    }
+
+    function select(el, i, byUser) {
+        sel = (i + NODES.length) % NODES.length;
+        if (byUser) { userPicked = true; stopAuto(); }
+        paintDetail(el);
+    }
+    function stopAuto() { if (timer) { clearInterval(timer); timer = null; } }
+    function startAuto(el) {
+        if (reduce || userPicked || timer) return;
+        timer = setInterval(function () { select(el, sel + 1, false); }, 3800);
     }
 
     function init() {
@@ -133,14 +167,29 @@
             if (now !== orient) { orient = now; render(el); }
         }, { passive: true });
         document.addEventListener('langchange', function () { render(el); });
+        // pick a step by click / tap / keyboard
+        el.addEventListener('click', function (e) {
+            var n = e.target.closest('.pb-node');
+            if (n) select(el, +n.getAttribute('data-i'), true);
+        });
+        el.addEventListener('keydown', function (e) {
+            var n = e.target.closest('.pb-node');
+            if (!n) return;
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(el, +n.getAttribute('data-i'), true); }
+            if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); select(el, sel + 1, true); focusSel(el); }
+            if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); select(el, sel - 1, true); focusSel(el); }
+        });
+        el.addEventListener('pointerenter', function () { stopAuto(); });
+        el.addEventListener('pointerleave', function () { startAuto(el); });
         // pause the SMIL clock while off-screen (saves battery and CPU)
         if ('IntersectionObserver' in window) {
             new IntersectionObserver(function (entries) {
                 var svg = el.querySelector('svg');
                 if (!svg || !svg.pauseAnimations) return;
-                if (entries[0].isIntersecting) svg.unpauseAnimations(); else svg.pauseAnimations();
+                if (entries[0].isIntersecting) { svg.unpauseAnimations(); startAuto(el); } else { svg.pauseAnimations(); stopAuto(); }
             }, { rootMargin: '100px' }).observe(el);
         }
     }
+    function focusSel(el) { var n = el.querySelector('.pb-node[data-i="' + sel + '"]'); if (n) n.focus(); }
     document.addEventListener('DOMContentLoaded', init);
 })();

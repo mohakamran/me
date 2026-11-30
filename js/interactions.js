@@ -181,7 +181,7 @@
     function initSkillLinks() {
         var globe = document.getElementById('skill-globe');
         if (!globe) return;
-        function nameOf(li) { return li.lastChild.textContent.trim(); }
+        function nameOf(li) { return li.getAttribute('data-skill') || li.lastChild.textContent.trim(); }
         function tagFor(name) {
             return Array.prototype.find.call(globe.querySelectorAll('.globe-tag'), function (g) { return g.textContent === name; });
         }
