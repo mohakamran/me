@@ -1,6 +1,6 @@
-# Muhammad Kamran — AI Engineer (LLMs, RAG, AI Automation) · Full Stack (Japan)
+# Muhammad Kamran — Full Stack & AI Engineer (Japan)
 
-> Muhammad Kamran is an AI Engineer in Japan who builds LLM applications, RAG systems and AI automation with Python, FastAPI, OpenAI, LangChain and vector databases (FAISS, Pinecone). This AI work is backed by 5+ years of professional full stack engineering with Laravel, React and Next.js. He works in business-level English, speaks and understands Japanese at JLPT N4 level (and is improving), and is open to AI engineering roles anywhere in Japan, including Tokyo, and to remote freelance AI projects.
+> Muhammad Kamran is a full stack engineer in Japan with 5+ years of professional experience (Laravel, React, Next.js, Python). He now focuses on AI engineering — building LLM applications, RAG systems and AI automation with Python, FastAPI and the OpenAI API — and is growing these skills through hands-on projects. He works in business-level English, speaks and understands Japanese at JLPT N4 level (and is improving), and is open to roles anywhere in Japan, including Tokyo, and to remote freelance projects.
 
 Website: https://kamranweb.vercel.app/
 GitHub: https://github.com/mohakamran
@@ -8,7 +8,7 @@ LinkedIn: https://www.linkedin.com/in/mokamran/
 Email: mohammadkamran1515@gmail.com
 
 ## Key facts
-- Role: AI Engineer (LLM applications, RAG, AI automation, AI-powered web apps) and Full Stack Engineer
+- Role: Full Stack Engineer (5+ years) focusing on AI engineering (LLM applications, RAG, AI automation)
 - Location: Kitakyushu, Fukuoka, Japan (JST, UTC+9)
 - Languages: English (business level); Japanese (JLPT N4 level — speaks and understands, actively improving)
 - Residence & visa: lives in Kitakyushu; student visa valid until November 2029, can change to a work visa on receiving an offer; open to roles in Tokyo and across Japan

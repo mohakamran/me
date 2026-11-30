@@ -28,24 +28,24 @@
 
     function layout(vertical) {
         if (!vertical) {
-            var W = 1200, H = 356, y = 124, x0 = 110, step = 196, wy = y - 60;   // flow runs along the top edge of the boxes
+            var W = 1200, H = 318, y = 112, x0 = 110, step = 196, wy = y - 52;   // flow runs along the top edge of the boxes
             return {
                 W: W, H: H, vertical: false, wire: wy,
                 nodes: NODES.map(function (n, i) { return { x: x0 + i * step, y: y }; }),
-                box: { w: 168, h: 120 },
+                box: { w: 150, h: 104 },
                 flow: 'M20 ' + wy + ' H' + (W - 20),
                 blocked: 'M20 ' + wy + ' H' + (x0 + GUARD * step - 20),
-                tests: { x: 20, y: 276, w: W - 40, h: 58 }
+                tests: { x: 20, y: 240, w: W - 40, h: 54 }
             };
         }
-        var VW = 360, gap = 140, top = 70, wx = 46;                         // flow runs along the left edge of the boxes
+        var VW = 360, gap = 116, top = 60, wx = 46;                         // flow runs along the left edge of the boxes
         return {
-            W: VW, H: top + gap * 5 + 190, vertical: true, wire: wx,
+            W: VW, H: top + gap * 5 + 160, vertical: true, wire: wx,
             nodes: NODES.map(function (n, i) { return { x: 182, y: top + i * gap }; }),
-            box: { w: 272, h: 104 },
+            box: { w: 272, h: 84 },
             flow: 'M' + wx + ' 6 V' + (top + gap * 5 + 60),
             blocked: 'M' + wx + ' 6 V' + (top + GUARD * gap),
-            tests: { x: 16, y: top + gap * 5 + 80, w: VW - 32, h: 76 }
+            tests: { x: 16, y: top + gap * 5 + 80, w: VW - 32, h: 60 }
         };
     }
 
@@ -67,16 +67,13 @@
             out.push('<g class="pb-node' + (i === GUARD ? ' pb-node-guard' : '') + (i === sel ? ' pb-sel' : '') + '" style="--d:' + delay + 's" data-i="' + i + '" role="button" tabindex="0" aria-pressed="' + (i === sel) + '" aria-label="' + esc(t(k + '.t') + ': ' + t(k + '.d')) + '">');
             out.push('<rect class="pb-box" x="' + (p.x - b.w / 2) + '" y="' + (p.y - b.h / 2) + '" width="' + b.w + '" height="' + b.h + '" rx="20"/>');
             if (!vertical) {
-                out.push('<circle class="pb-ico-bg" cx="' + p.x + '" cy="' + (p.y - 26) + '" r="24"/>' + icon(name, p.x, p.y - 26, 22));
-                out.push('<text class="pb-t" x="' + p.x + '" y="' + (p.y + 22) + '" text-anchor="middle">' + esc(t(k + '.t')) + '</text>');
-                out.push('<text class="pb-s" x="' + p.x + '" y="' + (p.y + 44) + '" text-anchor="middle">' + esc(t(k + '.s')) + '</text>');
+                out.push('<circle class="pb-ico-bg" cx="' + p.x + '" cy="' + (p.y - 16) + '" r="24"/>' + icon(name, p.x, p.y - 16, 22));
+                out.push('<text class="pb-t" x="' + p.x + '" y="' + (p.y + 34) + '" text-anchor="middle">' + esc(t(k + '.t')) + '</text>');
             } else {
                 var lx = p.x - b.w / 2;
                 out.push('<circle class="pb-ico-bg" cx="' + (lx + 44) + '" cy="' + p.y + '" r="26"/>' + icon(name, lx + 44, p.y, 24));
-                out.push('<text class="pb-t" x="' + (lx + 86) + '" y="' + (p.y - 4) + '">' + esc(t(k + '.t')) + '</text>');
-                out.push('<text class="pb-s" x="' + (lx + 86) + '" y="' + (p.y + 20) + '">' + esc(t(k + '.s')) + '</text>');
+                out.push('<text class="pb-t" x="' + (lx + 86) + '" y="' + (p.y + 7) + '">' + esc(t(k + '.t')) + '</text>');
             }
-            out.push('<text class="pb-n" x="' + (p.x + b.w / 2 - 14) + '" y="' + (p.y - b.h / 2 + 22) + '" text-anchor="end">0' + (i + 1) + '</text>');
             out.push('</g>');
         });
 
@@ -96,8 +93,7 @@
         // "blocked" callout at the guard
         var g = L.nodes[GUARD];
         var bx = vertical ? g.x + b.w / 2 - 8 : g.x - b.w / 2 + 8, by = vertical ? g.y - b.h / 2 - 2 : L.wire - 26;
-        out.push('<g class="pb-block">' + '<circle class="pb-block-bg" cx="' + bx + '" cy="' + by + '" r="15"/>' + icon('xmark', bx, by, 14, 'pb-block-x') +
-                 '<text class="pb-block-t" x="' + (vertical ? bx - 22 : bx + 22) + '" y="' + (by + 5) + '" text-anchor="' + (vertical ? 'end' : 'start') + '">' + esc(t('pb.blocked')) + '</text></g>');
+        out.push('<g class="pb-block"><title>' + esc(t('pb.blocked')) + '</title><circle class="pb-block-bg" cx="' + bx + '" cy="' + by + '" r="15"/>' + icon('xmark', bx, by, 14, 'pb-block-x') + '</g>');
 
         // test bar with a check under every node
         var T = L.tests;
@@ -112,9 +108,7 @@
             out.push('<text class="pb-tests-t" x="' + (L.W / 2) + '" y="' + (T.y + T.h / 2 + 14) + '" text-anchor="middle">' + esc(t('pb.tests')) + '</text>');
         } else {
             out.push(icon('vial', T.x + 32, T.y + T.h / 2, 24, 'pb-ico pb-ico-test'));
-            var words = t('pb.tests').split(' · ');
-            out.push('<text class="pb-tests-t" x="' + (T.x + 62) + '" y="' + (T.y + 32) + '">' + esc(words[0]) + '</text>');
-            out.push('<text class="pb-tests-s" x="' + (T.x + 62) + '" y="' + (T.y + 54) + '">' + esc(words.slice(1).join(' · ')) + '</text>');
+            out.push('<text class="pb-tests-t" x="' + (T.x + 62) + '" y="' + (T.y + T.h / 2 + 6) + '">' + esc(t('pb.tests')) + '</text>');
             L.nodes.forEach(function (p, i) {
                 out.push('<g class="pb-tick" style="--i:' + i + '"><circle cx="' + (p.x + b.w / 2 - 2) + '" cy="' + (p.y + b.h / 2 - 4) + '" r="10"/>' + icon('check', p.x + b.w / 2 - 2, p.y + b.h / 2 - 4, 10, 'pb-tick-c') + '</g>');
             });
@@ -135,7 +129,7 @@
         var k = 'pb.n' + (sel + 1);
         d.style.setProperty('--h', 'var(--hue-' + (sel + 1) + ')');
         d.innerHTML = '<span class="pb-d-num">0' + (sel + 1) + '</span>' +
-            '<div class="pb-d-body"><strong>' + esc(t(k + '.t')) + ' <small>' + esc(t(k + '.s')) + '</small></strong><p>' + esc(t(k + '.d')) + '</p></div>' +
+            '<div class="pb-d-body"><strong>' + esc(t(k + '.t')) + '</strong><p>' + esc(t(k + '.d')) + '</p></div>' +
             '<button type="button" class="pb-d-case" data-case="' + CASES[sel] + '"><span>' + esc(t('approach.see')) + '</span> ' + esc(NAMES[sel]) + ' <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>' +
             '<span class="pb-d-hint">' + esc(t('pb.hint')) + '</span>';
         d.classList.remove('pb-d-in'); void d.offsetWidth; d.classList.add('pb-d-in');
