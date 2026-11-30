@@ -13,6 +13,8 @@
 
     var dict = {
         en: {
+            'footer.name': "Muhammad Kamran.",
+            'footer.wordmark': "KAMRAN",
             'form.typing': "Usually replies within 24 hours",
             'hero.chatYou': "You",
             'hero.chatQ': "Summarise this contract — with sources",
@@ -335,7 +337,7 @@
 
             'footer.tagline': "AI engineer building LLM apps, RAG systems and AI automation on a full stack foundation — from Japan.",
             'footer.connect': 'Get in touch',
-            'footer.rights': 'All rights reserved.',
+            'footer.rights': "All rights reserved.",
             'hero.metaGrad': 'M.Sc., University of Kitakyushu',
             'skills.globeHint': 'Drag to spin',
             'skills.frontendDesc': 'Fast, responsive interfaces',
@@ -485,7 +487,6 @@
             'footer.explore': 'Explore',
             'footer.work': 'Featured work',
             'footer.allProjects': 'All projects',
-            'footer.built': 'Designed & built with HTML, CSS, JavaScript & Three.js',
             'pubs.linkSite': 'Conference website',
             'pubs.linkProgram': 'Conference program',
             'pubs.paperId': 'Paper ID',
@@ -495,6 +496,8 @@
         },
 
         ja: {
+            'footer.name': "ムハンマド・カムラン",
+            'footer.wordmark': "カムラン",
             'form.typing': "通常24時間以内に返信します",
             'hero.chatYou': "あなた",
             'hero.chatQ': "この契約書を出典付きで要約して",
@@ -817,7 +820,7 @@
 
             'footer.tagline': "フルスタックの土台の上に、LLMアプリ・RAG・AI自動化をつくるAIエンジニア。日本から。",
             'footer.connect': 'お問い合わせ',
-            'footer.rights': 'All rights reserved.',
+            'footer.rights': "無断転載を禁じます。",
             'hero.metaGrad': '北九州市立大学大学院 修了',
             'skills.globeHint': 'ドラッグで回転',
             'skills.frontendDesc': '高速でレスポンシブなUI',
@@ -967,7 +970,6 @@
             'footer.explore': 'メニュー',
             'footer.work': '主な実績',
             'footer.allProjects': 'すべてのプロジェクト',
-            'footer.built': 'HTML・CSS・JavaScript・Three.jsで設計・開発',
             'pubs.linkSite': '学会公式サイト',
             'pubs.linkProgram': '学会プログラム',
             'pubs.paperId': '論文ID',

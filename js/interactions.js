@@ -248,7 +248,16 @@
     /* ---------- Footer wordmark: letters fill in a wave when the footer comes into view (hover fills single letters, CSS) ---------- */
     function initWordmark() {
         var mark = document.querySelector('.footer-wordmark');
-        if (!mark || reduceMotion || !('IntersectionObserver' in window)) return;
+        if (!mark) return;
+        // KAMRAN in English, カムラン in Japanese — one span per letter for the hover fill
+        function paint() {
+            var word = t('footer.wordmark');
+            if (mark.textContent === word) return;
+            mark.innerHTML = Array.from(word).map(function (c, i) { return '<span style="--n:' + i + '">' + c + '</span>'; }).join('');
+        }
+        paint();
+        document.addEventListener('langchange', paint);
+        if (reduceMotion || !('IntersectionObserver' in window)) return;
         var io = new IntersectionObserver(function (entries) {
             if (!entries[0].isIntersecting) return;
             mark.classList.add('wave');

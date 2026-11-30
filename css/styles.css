@@ -3670,3 +3670,5 @@ a.fct-item:hover { color: var(--accent); }
     .cs-media:hover img { animation-play-state: paused; }
 }
 @keyframes kenBurns { from { transform: scale(1.02) translate(0, 0); } to { transform: scale(1.12) translate(-3%, -2%); } }
+/* Japanese wordmark (カムラン): heavier Japanese display font, slightly smaller so 4 wide glyphs fit like 6 Latin letters */
+:lang(ja) .footer-wordmark { font-family: 'Zen Kaku Gothic New', var(--font-display); font-weight: 900; letter-spacing: 0.02em; font-size: clamp(4rem, 18vw, 16rem); }
