@@ -334,6 +334,7 @@ window.SITE_DATA = {
         {
             status: 'presented',
             date: '2026-11-27',
+            art: 'drive',
             title: 'Spacing Over Speed: An Exploratory CARLA Study of Collision Risk During a Gradual Weather Transition',
             titleJa: '速度より車間距離：天候の段階的変化における衝突リスクに関するCARLAを用いた探索的研究',
             authors: ['Kamran, M.', 'Hayami, T.'],
@@ -354,6 +355,7 @@ window.SITE_DATA = {
         {
             status: 'published',
             date: '2026-09-16',
+            art: 'speech',
             title: 'Acoustic Variability of the /ai/ Diphthong: The Impact of Phonetic Context and Articulatory Behavior',
             titleJa: '二重母音/ai/の音響的変動：音声環境と調音動作の影響',
             authors: ['Kamran, M.', 'Kondo, E.', 'Hayami, T.'],
@@ -374,6 +376,7 @@ window.SITE_DATA = {
         {
             status: 'published',
             date: '2026-08-04',
+            art: 'viz',
             title: 'Systematic Visualization of Articulatory Motion and Formant-to-Coordinate Mapping across Classes and Groups',
             titleJa: 'クラス・グループ間における調音運動の体系的可視化とフォルマント‐座標マッピング',
             authors: ['Kamran, M.', 'Kondo, E.', 'Hayami, T.'],

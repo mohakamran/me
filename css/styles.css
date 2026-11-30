@@ -3611,3 +3611,62 @@ a.fct-item:hover { color: var(--accent); }
 @media (max-width: 420px) { .lp-options { gap: 10px; } .lp-opt { padding: 20px 10px 16px; } .lp-txt small { font-size: 0.74rem; } }
 @media (prefers-reduced-motion: reduce) { .lang-pick[open] .lp-card, .lang-pick.closing .lp-card, .lang-pick::backdrop { animation: none; } }
 @media (max-width: 899px), (pointer: coarse) { .lang-pick::backdrop { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(8, 10, 24, 0.62); } }
+.lang-pick.lp-shake .lp-card { animation: lpShake 0.45s ease both; }
+@keyframes lpShake { 20% { transform: translateX(-8px); } 40% { transform: translateX(7px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(3px); } }
+
+/* =====================================================================
+   Publication illustrations (decorative, CSS/SMIL animated)
+   ===================================================================== */
+.pub-art { align-self: center; }
+.pa-svg { display: block; width: 100%; max-width: 260px; height: auto; margin: 0 auto; }
+@media (min-width: 1000px) {
+    .pub-card { grid-template-columns: 44px 1fr 220px; }
+}
+@media (max-width: 999px) { .pub-art { grid-column: 1 / -1; } .pa-svg { max-width: 220px; } }
+.pa-panel { fill: color-mix(in srgb, var(--h, var(--accent)) 7%, var(--surface-solid)); stroke: var(--border); }
+.pa-txt { font-family: var(--font-mono); font-size: 10px; fill: var(--text-subtle); }
+.pa-big { font-family: var(--font-display); font-weight: 800; font-size: 18px; fill: var(--text); }
+/* drive */
+.pa-sky { fill: color-mix(in srgb, var(--hue-2) 12%, var(--surface-solid)); animation: paSky 9s ease-in-out infinite; }
+@keyframes paSky { 0%, 25% { fill: color-mix(in srgb, var(--hue-2) 12%, var(--surface-solid)); } 55%, 85% { fill: color-mix(in srgb, #64748b 22%, var(--surface-solid)); } 100% { fill: color-mix(in srgb, var(--hue-2) 12%, var(--surface-solid)); } }
+.pa-sun circle { fill: #fbbf24; }
+.pa-sun { animation: paSun 9s ease-in-out infinite; }
+@keyframes paSun { 0%, 25%, 100% { opacity: 1; } 45%, 85% { opacity: 0; } }
+.pa-cloud ellipse { fill: color-mix(in srgb, #94a3b8 75%, var(--surface-solid)); }
+.pa-cloud { animation: paCloud 9s ease-in-out infinite; }
+@keyframes paCloud { 0%, 20%, 100% { transform: translateX(40px); opacity: 0; } 45%, 85% { transform: none; opacity: 1; } }
+.pa-rain line { stroke: var(--hue-2); stroke-width: 2; stroke-linecap: round; opacity: 0; animation: paDrop 0.9s linear infinite, paRainOn 9s ease-in-out infinite; animation-delay: calc(var(--i) * 0.11s), 0s; }
+@keyframes paDrop { from { transform: translateY(0); } to { transform: translateY(46px); } }
+@keyframes paRainOn { 0%, 40%, 100% { opacity: 0; } 50%, 85% { opacity: 0.8; } }
+.pa-road { fill: color-mix(in srgb, var(--text) 42%, var(--surface-solid)); }
+.pa-lane { stroke: #fff; stroke-width: 2; stroke-dasharray: 8 8; animation: pbDash 0.6s linear infinite reverse; }
+.pa-car rect { fill: var(--hue-4); }
+.pa-follow rect { fill: var(--accent); }
+.pa-follow { animation: paFollow 9s ease-in-out infinite; }
+@keyframes paFollow { 0%, 30%, 100% { transform: none; } 55%, 85% { transform: translateY(10px); } }
+.pa-gap { stroke: var(--hue-3); stroke-width: 2; stroke-dasharray: 3 3; animation: paGap 9s ease-in-out infinite; }
+@keyframes paGap { 0%, 30%, 100% { transform: scaleY(1); } 55%, 85% { transform: scaleY(1.5); } }
+.pa-gap { transform-box: fill-box; transform-origin: top; }
+/* speech */
+.pa-wave rect { fill: var(--accent); transform-box: fill-box; transform-origin: center; animation: paBar 1.4s ease-in-out infinite; animation-delay: calc(var(--i) * -0.07s); }
+@keyframes paBar { 50% { transform: scaleY(0.35); } }
+.pa-f { fill: none; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 260; stroke-dashoffset: 260; animation: paDraw 4s ease-in-out infinite; }
+.pa-f1 { stroke: var(--hue-1); } .pa-f2 { stroke: var(--hue-4); animation-delay: 0.4s; }
+@keyframes paDraw { 0% { stroke-dashoffset: 260; } 45%, 80% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -260; } }
+/* viz */
+.pa-grid line { stroke: var(--border); stroke-width: 1; }
+.pa-axis { fill: none; stroke: color-mix(in srgb, var(--text) 40%, transparent); stroke-width: 1.5; }
+.pa-c1 circle { fill: var(--hue-2); } .pa-c2 circle { fill: var(--hue-4); }
+.pa-pts circle { opacity: 0.75; transform-box: fill-box; transform-origin: center; animation: paPulse 3.2s ease-in-out infinite; }
+.pa-pts circle:nth-child(2) { animation-delay: 0.4s; } .pa-pts circle:nth-child(3) { animation-delay: 0.8s; } .pa-pts circle:nth-child(4) { animation-delay: 1.2s; }
+@keyframes paPulse { 50% { transform: scale(1.35); opacity: 1; } }
+.pa-traj { fill: none; stroke: var(--hue-3); stroke-width: 2; stroke-dasharray: 5 5; animation: pbDash 1.2s linear infinite; }
+.pa-dot { fill: var(--hue-3); stroke: #fff; stroke-width: 2; }
+@media (prefers-reduced-motion: reduce) { .pa-svg * { animation: none !important; } .pa-f { stroke-dashoffset: 0; } }
+
+/* Case-study screenshot: slow pan & zoom ("Ken Burns"); pauses on hover */
+@media (prefers-reduced-motion: no-preference) {
+    .cs-media img { animation: kenBurns 16s ease-in-out infinite alternate; transform-origin: 30% 20%; }
+    .cs-media:hover img { animation-play-state: paused; }
+}
+@keyframes kenBurns { from { transform: scale(1.02) translate(0, 0); } to { transform: scale(1.12) translate(-3%, -2%); } }
