@@ -129,3 +129,40 @@
         });
     });
 })();
+
+/* ==========================================================================
+   Swipe hints (phones): rows that scroll sideways get a faded right edge and a
+   small "Swipe for more →" label; both disappear once the visitor swipes.
+   ========================================================================== */
+(function () {
+    'use strict';
+    var ROWS = '.cs-tabs, .xp-tabs, .pub-list, .jr-scroll';
+    var t = function (k) { return window.I18N ? window.I18N.t(k) : k; };
+    var mq = window.matchMedia('(max-width: 899px)');
+
+    function setup() {
+        document.querySelectorAll(ROWS).forEach(function (row) {
+            var hint = row.nextElementSibling && row.nextElementSibling.classList.contains('swipe-hint') ? row.nextElementSibling : null;
+            var scrollable = mq.matches && row.scrollWidth > row.clientWidth + 8 && !row.classList.contains('swiped');
+            row.classList.toggle('has-more', scrollable);
+            if (!scrollable) { if (hint) hint.hidden = true; return; }
+            if (!hint) {
+                hint = document.createElement('p');
+                hint.className = 'swipe-hint';
+                hint.setAttribute('aria-hidden', 'true');
+                row.parentNode.insertBefore(hint, row.nextSibling);
+                row.addEventListener('scroll', function () {
+                    if (row.scrollLeft > 24) { row.classList.add('swiped'); row.classList.remove('has-more'); hint.hidden = true; }
+                }, { passive: true });
+            }
+            hint.innerHTML = '<span>' + t('ui.swipe') + '</span><i class="fa-solid fa-arrow-right"></i>';
+            hint.hidden = false;
+        });
+    }
+    var timer;
+    function later() { clearTimeout(timer); timer = setTimeout(setup, 200); }
+    window.addEventListener('load', setup);
+    window.addEventListener('resize', later, { passive: true });
+    document.addEventListener('langchange', later);
+    document.addEventListener('contentrendered', later);
+})();

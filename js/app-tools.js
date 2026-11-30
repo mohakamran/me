@@ -133,9 +133,8 @@
         var sections = [
             ['home', 'cmdk.home', 'fa-house'], ['about', 'nav.about', 'fa-user'], ['experience', 'nav.experience', 'fa-briefcase'],
             ['work', 'nav.work', 'fa-star'], ['projects', 'cmdk.allProjects', 'fa-grip'], ['skills', 'nav.skills', 'fa-layer-group'],
-            ['approach', 'nav.approach', 'fa-gears'], ['services', 'nav.services', 'fa-wand-magic-sparkles'], ['writing', 'writing.eyebrow', 'fa-file-lines'],
-            ['gallery', 'nav.life', 'fa-images'], ['faq', 'nav.faq', 'fa-circle-check'], ['publications', 'nav.publications', 'fa-book-open'],
-            ['contact', 'nav.contact', 'fa-envelope']
+            ['approach', 'nav.approach', 'fa-gears'], ['services', 'nav.services', 'fa-wand-magic-sparkles'], ['faq', 'nav.faq', 'fa-circle-check'],
+            ['gallery', 'nav.life', 'fa-images'], ['publications', 'nav.publications', 'fa-book-open'], ['contact', 'nav.contact', 'fa-envelope']
         ];
         sections.forEach(function (s) {
             list.push({ group: 'cmdk.gNavigate', icon: 'fa-solid ' + s[2], label: t(s[1]), run: function () { scrollToId(s[0]); } });
@@ -497,7 +496,7 @@
         var sub = document.querySelector('.brand-sub');
         if (!label || !sub || !('IntersectionObserver' in window)) return;
         var names = {
-            story: 'nav.about', about: 'nav.about', experience: 'nav.experience', publications: 'nav.publications', skills: 'nav.skills', approach: 'nav.approach', writing: 'writing.eyebrow',
+            story: 'nav.about', about: 'nav.about', experience: 'nav.experience', publications: 'nav.publications', skills: 'nav.skills', approach: 'nav.approach',
             work: 'nav.work', projects: 'nav.work', services: 'nav.services', certifications: 'cmdk.certs', gallery: 'nav.life', faq: 'nav.faq', contact: 'nav.contact'
         };
         var current = null;
