@@ -97,7 +97,7 @@
         stage.innerHTML = '' +
             '<article class="cs-card' + (animate && !reduceMotion ? ' enter' : '') + '">' +
                 '<div class="cs-media tilt" data-tilt-max="5">' +
-                    '<img ' + srcset(p.image) + ' sizes="(min-width: 1100px) 46vw, (min-width: 900px) 52vw, 92vw" alt="' + esc(pick(p.title)) + ' — screenshot" width="1280" height="800" decoding="async">' +
+                    '<img ' + srcset(p.image) + ' sizes="(min-width: 1100px) 46vw, (min-width: 900px) 52vw, 92vw" alt="' + esc(pick(p.title)) + ' — screenshot" width="1280" height="800" loading="lazy" decoding="async">' +
                     '<span class="chip chip-solid">' + esc(pick(p.label)) + '</span>' +
                     '<span class="cs-counter">' + pad(i + 1) + ' / ' + pad(cases.length) + '</span>' +
                     (p.isNew ? '<span class="new-badge new-badge-media">' + esc(t('work.new')) + '</span>' : '') +

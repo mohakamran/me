@@ -130,8 +130,8 @@
         var list = [];
         var sections = [
             ['home', 'cmdk.home', 'fa-house'], ['about', 'nav.about', 'fa-user'], ['experience', 'nav.experience', 'fa-briefcase'],
-            ['publications', 'nav.publications', 'fa-book-open'], ['skills', 'nav.skills', 'fa-layer-group'], ['work', 'nav.work', 'fa-star'],
-            ['projects', 'cmdk.allProjects', 'fa-grip'], ['services', 'nav.services', 'fa-wand-magic-sparkles'], ['gallery', 'nav.life', 'fa-images'],
+            ['publications', 'nav.publications', 'fa-book-open'], ['skills', 'nav.skills', 'fa-layer-group'], ['approach', 'nav.approach', 'fa-gears'], ['work', 'nav.work', 'fa-star'],
+            ['projects', 'cmdk.allProjects', 'fa-grip'], ['services', 'nav.services', 'fa-wand-magic-sparkles'], ['gallery', 'nav.life', 'fa-images'], ['writing', 'writing.eyebrow', 'fa-file-lines'],
             ['contact', 'nav.contact', 'fa-envelope']
         ];
         sections.forEach(function (s) {
@@ -494,8 +494,8 @@
         var sub = document.querySelector('.brand-sub');
         if (!label || !sub || !('IntersectionObserver' in window)) return;
         var names = {
-            story: 'nav.about', about: 'nav.about', experience: 'nav.experience', publications: 'nav.publications', skills: 'nav.skills',
-            work: 'nav.work', projects: 'nav.work', services: 'nav.services', certifications: 'cmdk.certs', gallery: 'nav.life', contact: 'nav.contact'
+            story: 'nav.about', about: 'nav.about', experience: 'nav.experience', publications: 'nav.publications', skills: 'nav.skills', approach: 'nav.approach', writing: 'writing.eyebrow',
+            work: 'nav.work', projects: 'nav.work', services: 'nav.services', certifications: 'cmdk.certs', gallery: 'nav.life', faq: 'nav.faq', contact: 'nav.contact'
         };
         var current = null;
         function paint() {
