@@ -13,6 +13,12 @@
 
     var dict = {
         en: {
+            'facts.recognitionVal': "MEXT (Japanese Government) scholar · first author of 3 research papers",
+            'facts.recognition': "Recognition",
+            'facts.visaVal': "Student visa valid until November 2029 · can change to a work visa once hired",
+            'facts.visa': "Visa",
+            'facts.openToVal': "Full-time AI or full stack engineer roles anywhere in Japan, including Tokyo · remote freelance projects",
+            'facts.openTo': "Open to",
             'spot.playv': "Play video",
             'spot.pause': "Pause video",
             'spot.note': "Best in desktop Chrome or Edge, with a keyboard or a USB steering wheel.",
@@ -32,7 +38,7 @@
             'spot.lead': "A browser-based 3-D driving simulator set in Japan, with left-hand traffic, right-hand-drive cars and Japanese signs and rules. Learners practise like at a Japanese driving school, then drive through a town with AI traffic and pedestrians. It needs no install and no back end.",
             'spot.caption': "16-second clip recorded from the live demo",
             'spot.badge': "Demo video",
-            'spot.sub': "My newest build: a 3-D driving school and town you can drive in the browser.",
+            'spot.sub': "My newest build, growing out of my M.Sc. research on traffic behaviour: a 3-D driving school and town you can drive in the browser.",
             'spot.title': "MICHI 道 — a <span class=\"grad-text\">Japanese driving simulator</span>",
             'spot.eyebrow': "Spotlight project",
             'nav.spotlight': "Spotlight",
@@ -474,6 +480,12 @@
         },
 
         ja: {
+            'facts.recognitionVal': "文部科学省（MEXT）国費留学生・研究論文3本の筆頭著者",
+            'facts.recognition': "実績",
+            'facts.visaVal': "留学（2029年11月まで有効）。内定後は就労ビザへの変更が可能",
+            'facts.visa': "在留資格",
+            'facts.openToVal': "日本国内（東京を含む）のAI・フルスタックエンジニア正社員／リモートでの業務委託",
+            'facts.openTo': "希望",
             'spot.playv': "動画を再生",
             'spot.pause': "動画を一時停止",
             'spot.note': "PCのChromeまたはEdge推奨。キーボードまたはUSBハンドルで操作できます。",
@@ -493,7 +505,7 @@
             'spot.lead': "日本が舞台の、ブラウザで動く3D運転シミュレーター。左側通行・右ハンドル車・日本の標識と交通ルールを再現しました。教習所のように練習したあと、AI車両や歩行者が行き交う街を走れます。インストールもサーバーも不要です。",
             'spot.caption': "公開中のデモから録画した16秒の映像",
             'spot.badge': "デモ動画",
-            'spot.sub': "最新作：ブラウザで運転できる、3Dの教習所と街。",
+            'spot.sub': "修士研究（交通行動の分析）から生まれた最新作：ブラウザで運転できる、3Dの教習所と街。",
             'spot.title': "MICHI 道 — <span class=\"grad-text\">日本の運転シミュレーター</span>",
             'spot.eyebrow': "注目プロジェクト",
             'nav.spotlight': "注目作品",

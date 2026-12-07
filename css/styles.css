@@ -1774,8 +1774,8 @@ a.cert-badge:hover, .cert-badge-main:hover { border-color: var(--accent); transf
 .js .section-head h2.split .ch {
     opacity: 0;
     transform: translateY(0.55em) rotateX(-85deg);
-    transition: opacity 0.5s var(--ease), transform 0.7s var(--ease-spring);
-    transition-delay: calc(var(--ci) * 24ms);
+    transition: opacity 0.4s var(--ease), transform 0.55s var(--ease-spring);
+    transition-delay: calc(min(var(--ci), 18) * 14ms);
 }
 .js .section-head.is-visible h2.split .ch { opacity: 1; transform: none; }
 /* …ripple in a wave when hovered, and pop individually under the cursor */
@@ -2774,7 +2774,7 @@ a.fct-item:hover { color: var(--accent); }
 .dock-hint::after { content: ""; position: absolute; right: 22px; bottom: -6px; width: 12px; height: 12px; background: var(--surface-strong); border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); transform: rotate(45deg); }
 .dock-hint p { font-size: 0.88rem; font-weight: 800; color: var(--text); }
 .dock-hint .swatch { width: 34px; height: 34px; }
-.dock-hint-close { position: absolute; top: 8px; right: 8px; display: grid; place-items: center; width: 28px; height: 28px; border: 0; border-radius: 8px; background: transparent; color: var(--text-subtle); }
+.dock-hint-close { position: absolute; top: 8px; right: 8px; display: grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: 10px; background: transparent; color: var(--text-subtle); }
 .dock-hint-close:hover { background: var(--grad-soft); color: var(--text); }
 
 @media (max-width: 479px) {
@@ -3638,3 +3638,12 @@ a.fct-item:hover { color: var(--accent); }
 .spot-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .spot-note { font-size: 0.8rem; color: var(--text-subtle); }
 @media (max-width: 520px) { .spot-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .spot-actions .btn { flex: 1 1 auto; justify-content: center; } }
+
+/* ---- QA pass (Dec 2026) ---- */
+/* Footer contact links: comfortable tap height */
+a.fct-item { padding-block: 8px; margin-block: -4px; }
+/* Phones: the About portrait no longer fills the whole screen */
+@media (max-width: 699px) {
+    .about-photo { max-width: 340px; }
+    .about-photo-frame { aspect-ratio: 4 / 4.2; height: auto; }
+}

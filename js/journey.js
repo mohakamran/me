@@ -136,7 +136,7 @@
    ========================================================================== */
 (function () {
     'use strict';
-    var ROWS = '.cs-tabs, .xp-tabs, .pub-list, .jr-scroll';
+    var ROWS = '.cs-tabs, .xp-tabs, .pub-list, .jr-scroll, .filters';
     var t = function (k) { return window.I18N ? window.I18N.t(k) : k; };
     var mq = window.matchMedia('(max-width: 899px)');
 
