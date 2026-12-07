@@ -8,6 +8,7 @@ window.SITE_DATA = {
 
     /* ---------- Shipping log (ticker above the case studies; newest first) ---------- */
     shipLog: [
+        { date: '2026-12', name: 'MICHI 道', what: { en: '3-D Japanese driving simulator', ja: '日本の3D運転シミュレーター' } },
         { date: '2026-11', name: 'Pinspire', what: { en: 'Next.js + Laravel visual discovery app', ja: 'Next.js＋Laravelのビジュアル発見アプリ' } },
         { date: '2026-11', name: 'Japan Salary Calculator', what: { en: 'take-home pay with 2026 rates', ja: '2026年版の手取り計算' } },
         { date: '2026-11', name: 'Scholaria', what: { en: 'offline local-LLM research assistant', ja: 'オフラインのローカルLLM研究アシスタント' } },
@@ -91,6 +92,42 @@ window.SITE_DATA = {
             metric: { value: '69', label: { en: 'automated tests passing', ja: '件の自動テストをパス' } },
             stack: ['React 19', 'TypeScript', 'FastAPI', 'OpenAI Responses API', 'SQLite', 'Tailwind CSS 4'],
             links: { github: 'https://github.com/mohakamran/personal-doctor-ai' }
+        },
+        {
+            id: 'michi',
+            isNew: true,
+            highlights: [
+                { en: 'Two 3-D maps: a Japanese driving-school course and a town with AI traffic and pedestrians', ja: '日本の教習所コースと、AI車両・歩行者が行き交う街の2つの3Dマップ' },
+                { en: 'Instructor lessons scored out of 100, timed missions and parking challenges', ja: '100点満点で採点する教官レッスン、制限時間付きミッション、駐車チャレンジ' },
+                { en: 'Results dashboard with speed and pedal charts, a route map and PDF/CSV reports', ja: '速度・ペダルのグラフ、ルートマップ、PDF/CSVレポート付きの結果ダッシュボード' }
+            ],
+            category: 'web-app',
+            image: 'img/projects/michi.webp',
+            image2: 'img/projects/michi-2.webp',
+            video: { mp4: 'video/michi-demo.mp4', webm: 'video/michi-demo.webm', poster: 'video/michi-poster.webp' },
+            wide: true,
+            label: { en: '3-D simulator · three.js', ja: '3Dシミュレーター・three.js' },
+            title: { en: 'MICHI 道 — Japanese Driving Simulator', ja: 'MICHI 道（日本の運転シミュレーター）' },
+            summary: {
+                en: 'A browser-based 3-D driving simulator set in Japan: left-hand traffic, right-hand-drive cars, Japanese signs and rules. Practise like at a Japanese driving school, then drive through a town — no install, no back end.',
+                ja: 'ブラウザで動く日本が舞台の3D運転シミュレーター。左側通行・右ハンドル車・日本の標識と交通ルールを再現。教習所のように練習し、そのまま街を走れます。インストールもサーバーも不要です。'
+            },
+            role: { en: 'Solo developer: design, simulation and 3-D', ja: '設計・シミュレーション・3Dまで一人で開発' },
+            problem: {
+                en: 'Learners preparing for a Japanese licence, and newcomers to Japan, have few safe ways to practise Japanese rules — left-hand traffic, 止まれ stops, level crossings, the crank and S-curve — before a real lesson. Traffic-behaviour research also needs repeatable drives with measurable data.',
+                ja: '日本で免許を目指す人や来日したばかりの人には、左側通行・「止まれ」・踏切・クランク・S字などを実際の教習の前に安全に練習できる手段がほとんどありません。また交通行動の研究では、再現性があり数値で測れる運転データが必要です。'
+            },
+            solution: {
+                en: 'A React 19 + TypeScript app with three.js / React Three Fiber. The simulation core is framework-free TypeScript: road network, 120 Hz vehicle physics, AI traffic with car-following and gap acceptance, pedestrians, Japanese rules with demerit points and fines, and instructor lessons with spoken guidance in Japanese or English. It has 12 Japanese-style cars with their own handling and dashboards, a right-hand-drive cockpit with live mirrors, day/night, rain and fog, and USB steering-wheel support. Every 3-D model, texture and sound is generated in code.',
+                ja: 'React 19＋TypeScriptとthree.js / React Three Fiberで構築。シミュレーションの中核はフレームワークに依存しないTypeScriptで、道路ネットワーク、120Hzの車両物理、車間距離と合流判断を行うAI車両、歩行者、違反点数・反則金付きの日本の交通ルール、日本語・英語の音声で指示する教官レッスンを実装しました。操作感とメーターが異なる12種類の日本の車、ミラーが動く右ハンドルのコックピット、昼夜・雨・霧、USBハンドルコントローラーにも対応。3Dモデル・テクスチャ・音はすべてコードで生成しています。'
+            },
+            result: {
+                en: 'A free simulator that runs in any modern browser, with eight timed missions, six parking levels and a results dashboard. 20 Hz telemetry and a behavioural event log export to CSV/JSON for road-safety education and traffic-psychology research.',
+                ja: '最新のブラウザならどこでも無料で動くシミュレーターが完成。8つの制限時間付きミッション、6段階の駐車チャレンジ、結果ダッシュボードを備えています。20Hzのテレメトリと運転行動ログはCSV/JSONで出力でき、交通安全教育や交通心理学の研究に活用できます。'
+            },
+            metric: { value: '12', label: { en: 'Japanese cars, each with its own handling', ja: '種類の日本車（それぞれ異なる操作感）' } },
+            stack: ['React 19', 'TypeScript', 'three.js', 'React Three Fiber', 'Zustand', 'Vitest'],
+            links: { github: 'https://github.com/mohakamran/michi-driving-simulator', live: 'https://michi-driving-sim.vercel.app' }
         },
         {
             id: 'japanese-ai-tutor',
