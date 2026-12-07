@@ -1,9 +1,13 @@
 /* ==========================================================================
-   First-visit language picker
-   - Shown once, on a visitor's first visit, when no language has been saved
-     (the EN / 日本語 toggle and ?lang= links save one too)
-   - The choice is saved in localStorage ('preferred-language'), so reloads and
-     later visits never show it again
+   Language picker — once per browser session
+   - Shown at the start of every new session (a new tab or window, or coming
+     back after closing the site). Reloads and in-page navigation in the same
+     session never show it again (sessionStorage 'lang-session').
+   - The language itself is remembered in localStorage ('preferred-language'):
+     a returning visitor's page is already in their last language, and that
+     option is pre-selected, so one Enter or click confirms it.
+   - Skipped for the session when the visitor already chose: the EN / 日本語
+     toggle, or a shared ?lang= link
    - A choice is required: Esc and clicks outside only nudge the card
      (the suggested language is pre-focused, so Enter picks it)
    - Not shown to search-engine crawlers, or when storage is blocked (it could
@@ -14,11 +18,14 @@
     var KEY = 'preferred-language';
     var root = document.documentElement;
 
-    function stored() { try { return localStorage.getItem(KEY); } catch (e) { return 'blocked'; } }
+    var SKEY = 'lang-session';
     function save(lang) { try { localStorage.setItem(KEY, lang); } catch (e) { /* storage blocked */ } }
+    // true once a language was chosen in this session (or when storage is blocked, so it can't nag)
+    function chosenThisSession() { try { return sessionStorage.getItem(SKEY) === '1'; } catch (e) { return true; } }
+    function markSession() { try { sessionStorage.setItem(SKEY, '1'); } catch (e) { /* storage blocked */ } }
 
     function shouldShow() {
-        if (stored()) return false;                                   // already chosen (or storage blocked)
+        if (chosenThisSession()) return false;
         if (/bot|crawl|spider|slurp|bingpreview|facebookexternalhit|embedly/i.test(navigator.userAgent)) return false;
         return true;
     }
@@ -27,12 +34,15 @@
         var dlg = document.getElementById('lang-pick');
         if (!dlg || typeof dlg.showModal !== 'function' || !shouldShow()) return;
 
-        var current = root.getAttribute('lang') === 'ja' ? 'ja' : 'en';   // from the browser language
+        var current = root.getAttribute('lang') === 'ja' ? 'ja' : 'en';   // last choice, else the browser language
+        // the header toggle counts as a choice for this session
+        document.querySelectorAll('[data-lang-btn]').forEach(function (b) { b.addEventListener('click', markSession); });
         var opts = dlg.querySelectorAll('.lp-opt');
         opts.forEach(function (b) { b.classList.toggle('is-rec', b.getAttribute('data-lp') === current); });
 
         function finish(lang) {
             save(lang);
+            markSession();
             if (lang !== current && window.I18N) window.I18N.setLang(lang, true);
             dlg.classList.add('closing');
             setTimeout(function () {
@@ -66,7 +76,7 @@
         });
 
         function show() {
-            if (stored()) return;   // chosen meanwhile (e.g. via the header toggle)
+            if (chosenThisSession()) return;   // chosen meanwhile (e.g. via the header toggle)
             root.classList.add('lang-pick-open');
             dlg.showModal();
             var rec = dlg.querySelector('.lp-opt.is-rec') || opts[0];

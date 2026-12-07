@@ -47,7 +47,7 @@
             try { l = localStorage.getItem('preferred-language'); localStorage.removeItem('theme'); } catch (e) {}
             // ?lang=en / ?lang=ja in a shared link sets (and remembers) the language
             var q = (location.search.match(/[?&]lang=(en|ja|jp)\b/i) || [])[1];
-            if (q) { l = q.toLowerCase() === 'jp' ? 'ja' : q.toLowerCase(); try { localStorage.setItem('preferred-language', l); } catch (e) {} }
+            if (q) { l = q.toLowerCase() === 'jp' ? 'ja' : q.toLowerCase(); try { localStorage.setItem('preferred-language', l); sessionStorage.setItem('lang-session', '1'); } catch (e) {} }
             if (l === 'jp') l = 'ja';
             if (l !== 'en' && l !== 'ja') l = /^ja\b/i.test(navigator.language || '') ? 'ja' : 'en';
             d.setAttribute('data-theme', 'light');
@@ -688,6 +688,9 @@
                             <div><dt data-i18n="facts.location">Based in</dt><dd data-i18n="facts.locationVal">Kitakyushu, Fukuoka, Japan</dd></div>
                             <div><dt data-i18n="facts.languages">Languages</dt><dd data-i18n="facts.languagesVal">English (business level) · Japanese (JLPT N4 level, improving)</dd></div>
                             <div><dt data-i18n="facts.education">Education</dt><dd data-i18n="facts.educationVal">M.Sc. Applied Information Systems, University of Kitakyushu (2026) · B.Sc. IT, University of Gujrat (2020)</dd></div>
+                            <div><dt data-i18n="facts.openTo">Open to</dt><dd data-i18n="facts.openToVal">Full-time AI or full stack engineer roles anywhere in Japan, including Tokyo · remote freelance projects</dd></div>
+                            <div><dt data-i18n="facts.visa">Visa</dt><dd data-i18n="facts.visaVal">Student visa valid until November 2029 · can change to a work visa once hired</dd></div>
+                            <div><dt data-i18n="facts.recognition">Recognition</dt><dd data-i18n="facts.recognitionVal">MEXT (Japanese Government) scholar · first author of 3 research papers</dd></div>
                             <div><dt data-i18n="facts.focus">Focus</dt><dd data-i18n="facts.focusVal">LLM apps &amp; RAG · AI automation · AI-powered web apps · Full stack engineering</dd></div>
                         </dl>
                     </div>
@@ -797,7 +800,7 @@
                 <header class="fx-3d section-head reveal">
                     <span class="eyebrow" data-i18n="spot.eyebrow">Spotlight project</span>
                     <h2 id="spot-title" data-i18n-html="spot.title">MICHI 道 — a <span class="grad-text">Japanese driving simulator</span></h2>
-                    <p class="section-sub" data-i18n="spot.sub">My newest build: a 3-D driving school and town you can drive in the browser.</p>
+                    <p class="section-sub" data-i18n="spot.sub">My newest build, growing out of my M.Sc. research on traffic behaviour: a 3-D driving school and town you can drive in the browser.</p>
                 </header>
                 <div class="spot-grid">
                     <figure class="spot-media reveal">
