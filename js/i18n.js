@@ -13,6 +13,9 @@
 
     var dict = {
         en: {
+            'work.linkCopied': "Link to this case study copied",
+            'work.copyLink': "Copy link",
+            'work.video': "Demo video",
             'ui.swipe': "Swipe for more",
             'about.less': "Show less",
             'about.more': "Read more",
@@ -448,6 +451,9 @@
         },
 
         ja: {
+            'work.linkCopied': "この事例へのリンクをコピーしました",
+            'work.copyLink': "リンクをコピー",
+            'work.video': "デモ動画",
             'ui.swipe': "スワイプで続きを表示",
             'about.less': "閉じる",
             'about.more': "続きを読む",

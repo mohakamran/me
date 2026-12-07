@@ -61,6 +61,15 @@
         return featured.concat(ai, rest);
     }
 
+    // Muted looping demo clip (WebM first, MP4 fallback); still poster when motion is reduced
+    function videoTag(p, cls, withControls) {
+        var v = p.video, auto = !reduceMotion;
+        return '<video class="' + cls + '" ' + (auto ? 'autoplay ' : '') + 'muted loop playsinline preload="' + (auto ? 'metadata' : 'none') + '"' +
+            (withControls || !auto ? ' controls' : '') + ' poster="' + v.poster + '" width="960" height="540" aria-label="' + esc(pick(p.title) + ' — ' + t('work.video')) + '">' +
+            '<source src="' + v.webm + '" type="video/webm"><source src="' + v.mp4 + '" type="video/mp4"></video>';
+    }
+    function caseUrl(id) { return location.origin + location.pathname + '#case-' + id; }
+
     function linkButtons(links) {
         var out = '';
         if (links.github) out += '<a class="btn btn-ghost btn-sm" href="' + links.github + '" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i><span>' + esc(t('work.github')) + '</span></a>';
@@ -97,8 +106,10 @@
         stage.innerHTML = '' +
             '<article class="cs-card' + (animate && !reduceMotion ? ' enter' : '') + '">' +
                 '<div class="cs-media tilt" data-tilt-max="5">' +
-                    '<img ' + srcset(p.image) + ' sizes="(min-width: 1100px) 46vw, (min-width: 900px) 52vw, 92vw" alt="' + esc(pick(p.title)) + ' — screenshot" width="1280" height="800" loading="lazy" decoding="async">' +
+                    (p.video ? videoTag(p, 'cs-video', false)
+                        : '<img ' + srcset(p.image) + ' sizes="(min-width: 1100px) 46vw, (min-width: 900px) 52vw, 92vw" alt="' + esc(pick(p.title)) + ' — screenshot" width="1280" height="800" loading="lazy" decoding="async">') +
                     '<span class="chip chip-solid">' + esc(pick(p.label)) + '</span>' +
+                    (p.video ? '<span class="video-badge"><span class="vb-dot" aria-hidden="true"></span>' + esc(t('work.video')) + '</span>' : '') +
                     '<span class="cs-counter">' + pad(i + 1) + ' / ' + pad(cases.length) + '</span>' +
                     (p.isNew ? '<span class="new-badge new-badge-media">' + esc(t('work.new')) + '</span>' : '') +
                 '</div>' +
@@ -238,7 +249,7 @@
         var colon = window.I18N.lang === 'ja' ? '：' : ':';
         modalContent.innerHTML = '' +
             '<button type="button" class="icon-btn modal-close" data-close aria-label="' + esc(t('work.close')) + '"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>' +
-            '<div class="case-hero"><img src="' + p.image + '" alt="" width="960" height="600"></div>' +
+            '<div class="case-hero' + (p.video ? ' case-hero-video' : '') + '">' + (p.video ? videoTag(p, 'case-video', true) : '<img src="' + p.image + '" alt="" width="960" height="600">') + '</div>' +
             '<div class="case-body">' +
                 '<span class="chip chip-accent">' + esc(pick(p.label)) + '</span>' +
                 '<h2 id="case-title">' + esc(pick(p.title)) + '</h2>' +
@@ -252,7 +263,9 @@
                 '</div>' +
                 (p.image2 ? '<figure class="case-shot"><img src="' + p.image2 + '" alt="' + esc(pick(p.title)) + '" width="1280" height="800" loading="lazy" decoding="async"></figure>' : '') +
                 note +
-                '<div class="fp-actions">' + linkButtons(p.links) + '</div>' +
+                '<div class="fp-actions">' + linkButtons(p.links) +
+                    '<button type="button" class="btn btn-ghost btn-sm" data-copy-case="' + p.id + '"><i class="fa-solid fa-link" aria-hidden="true"></i><span>' + esc(t('work.copyLink')) + '</span></button>' +
+                '</div>' +
             '</div>';
     }
 
@@ -291,6 +304,13 @@
             if (trigger) openCase(trigger.getAttribute('data-case'), trigger);
         });
         modal.addEventListener('click', function (e) {
+            var cp = e.target.closest('[data-copy-case]');
+            if (cp && window.CopyText) {
+                window.CopyText(caseUrl(cp.getAttribute('data-copy-case'))).then(
+                    function () { if (window.Toast) window.Toast(t('work.linkCopied')); },
+                    function () { if (window.Toast) window.Toast(t('toast.copyFail')); });
+                return;
+            }
             if (e.target === modal || e.target.closest('[data-close]')) closeCase();
         });
         modal.addEventListener('cancel', function (e) { e.preventDefault(); closeCase(); });
@@ -439,6 +459,14 @@
         renderArchive();
         initModal();
         initFilters();
+        // Shared link (#case-<id>) opens that case study straight away
+        var m = /^#case-([\w-]+)$/.exec(location.hash);
+        if (m && data.featured.some(function (x) { return x.id === m[1]; })) {
+            activeCase = m[1]; renderTabs(); renderStage(false);
+            // wait for the first-visit language picker, if it is showing
+            var openShared = function () { if (document.querySelector('dialog.lang-pick[open]')) document.addEventListener('langpicked', function () { setTimeout(function () { openCase(m[1], null); }, 350); }, { once: true }); else openCase(m[1], null); };
+            window.addEventListener('load', function () { setTimeout(openShared, 600); });
+        }
     });
 
     document.addEventListener('langchange', function () {

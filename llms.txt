@@ -25,6 +25,9 @@ Email: mohammadkamran1515@gmail.com
 - [JobAI Japan](https://github.com/mohakamran/jobai-japan): generates Japanese résumés (履歴書, 職務経歴書) with Gemini, plus job matching and an application tracker.
 - [LearnFlow AI](https://github.com/mohakamran/LearnFlow): GPT-4o turns a learning goal into a step-by-step roadmap (Laravel 12 API, React 19, Docker).
 
+## Other featured work
+- [MICHI 道 Japanese Driving Simulator](https://github.com/mohakamran/michi-driving-simulator) — live at https://michi-driving-sim.vercel.app: browser-based 3-D driving-school and traffic-behaviour simulator set in Japan (React 19, TypeScript, three.js / React Three Fiber). Instructor lessons scored out of 100, timed missions, AI traffic and pedestrians, Japanese rules with demerit points, results dashboard with CSV/PDF export. Case study: https://kamranweb.vercel.app/#case-michi
+
 ## More AI projects
 - [CVInsight](https://github.com/mohakamran/cvinsight-ai-resume-analyzer), [AceHire](https://github.com/mohakamran/acehire), [Sakura Learn](https://github.com/mohakamran/sakura-learn), [AI Engineering Academy](https://github.com/mohakamran/ai-engineering-academy)
 
