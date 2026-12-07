@@ -166,3 +166,43 @@
     document.addEventListener('langchange', later);
     document.addEventListener('contentrendered', later);
 })();
+
+/* ==========================================================================
+   Spotlight (MICHI): the demo clip loads and plays only while on screen,
+   with a pause/play button; "Copy link" shares #spotlight.
+   ========================================================================== */
+(function () {
+    'use strict';
+    var t = function (k) { return window.I18N ? window.I18N.t(k) : k; };
+    document.addEventListener('DOMContentLoaded', function () {
+        var v = document.getElementById('spot-video'), btn = document.getElementById('spot-play'), copy = document.getElementById('spot-copy');
+        if (!v || !btn) return;
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var userPaused = reduce, inView = false;
+        function sync() {
+            var playing = !v.paused;
+            btn.innerHTML = '<i class="fa-solid fa-' + (playing ? 'pause' : 'play') + '" aria-hidden="true"></i>';
+            btn.setAttribute('aria-label', t(playing ? 'spot.pause' : 'spot.playv'));
+        }
+        function play() { var p = v.play(); if (p && p.catch) p.catch(function () { sync(); }); }
+        v.addEventListener('play', sync);
+        v.addEventListener('pause', sync);
+        btn.addEventListener('click', function () {
+            if (v.paused) { userPaused = false; play(); } else { userPaused = true; v.pause(); }
+        });
+        v.addEventListener('click', function () { btn.click(); });
+        if ('IntersectionObserver' in window) {
+            new IntersectionObserver(function (en) {
+                inView = en[0].isIntersecting;
+                if (inView && !userPaused) play(); else if (!inView && !v.paused) v.pause();
+            }, { threshold: 0.35 }).observe(v);
+        }
+        sync();
+        document.addEventListener('langchange', function () { setTimeout(sync, 0); });
+        if (copy) copy.addEventListener('click', function () {
+            var url = location.origin + location.pathname + '#spotlight';
+            var toast = function (k) { if (window.Toast) window.Toast(t(k)); };
+            if (window.CopyText) window.CopyText(url).then(function () { toast('spot.copied'); }, function () { toast('toast.copyFail'); });
+        });
+    });
+})();

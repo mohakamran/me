@@ -486,13 +486,14 @@
         <nav class="drawer-links" aria-label="Mobile">
             <a href="#about"><span class="dl-num">01</span><span data-i18n="nav.about">About</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
             <a href="#experience"><span class="dl-num">02</span><span data-i18n="nav.experience">Experience</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-            <a href="#work"><span class="dl-num">03</span><span data-i18n="nav.work">Projects</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-            <a href="#skills"><span class="dl-num">04</span><span data-i18n="nav.skills">Skills</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-            <a href="#services"><span class="dl-num">05</span><span data-i18n="nav.services">Services</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-            <a href="#faq"><span class="dl-num">06</span><span data-i18n="nav.faq">FAQ</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-            <a href="#gallery"><span class="dl-num">07</span><span data-i18n="nav.life">Life in Japan</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-            <a href="#publications"><span class="dl-num">08</span><span data-i18n="nav.publications">Publications</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-            <a href="#contact"><span class="dl-num">09</span><span data-i18n="nav.contact">Contact Me</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            <a href="#spotlight"><span class="dl-num">03</span><span data-i18n="nav.spotlight">Spotlight</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            <a href="#work"><span class="dl-num">04</span><span data-i18n="nav.work">Projects</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            <a href="#skills"><span class="dl-num">05</span><span data-i18n="nav.skills">Skills</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            <a href="#services"><span class="dl-num">06</span><span data-i18n="nav.services">Services</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            <a href="#faq"><span class="dl-num">07</span><span data-i18n="nav.faq">FAQ</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            <a href="#gallery"><span class="dl-num">08</span><span data-i18n="nav.life">Life in Japan</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            <a href="#publications"><span class="dl-num">09</span><span data-i18n="nav.publications">Publications</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            <a href="#contact"><span class="dl-num">10</span><span data-i18n="nav.contact">Contact Me</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
         </nav>
         <div class="drawer-settings">
             <div class="ds-row">
@@ -791,6 +792,54 @@
         </section>
 
         <!-- ============ 5. FEATURED PROJECTS ============ -->
+        <section id="spotlight" class="section spotlight" data-watermark="MICHI" aria-labelledby="spot-title">
+            <div class="container">
+                <header class="fx-3d section-head reveal">
+                    <span class="eyebrow" data-i18n="spot.eyebrow">Spotlight project</span>
+                    <h2 id="spot-title" data-i18n-html="spot.title">MICHI 道 — a <span class="grad-text">Japanese driving simulator</span></h2>
+                    <p class="section-sub" data-i18n="spot.sub">My newest build: a 3-D driving school and town you can drive in the browser.</p>
+                </header>
+                <div class="spot-grid">
+                    <figure class="spot-media reveal">
+                        <div class="spot-frame">
+                            <video id="spot-video" muted loop playsinline preload="none" poster="video/michi-poster.webp" width="960" height="540" aria-label="MICHI driving simulator demo video">
+                                <source src="video/michi-demo.webm" type="video/webm">
+                                <source src="video/michi-demo.mp4" type="video/mp4">
+                            </video>
+                            <span class="video-badge"><span class="vb-dot" aria-hidden="true"></span><span data-i18n="spot.badge">Demo video</span></span>
+                            <button type="button" class="spot-play" id="spot-play" aria-label="Pause video" data-i18n-attr="aria-label:spot.pause"><i class="fa-solid fa-pause" aria-hidden="true"></i></button>
+                        </div>
+                        <figcaption data-i18n="spot.caption">16-second clip recorded from the live demo</figcaption>
+                    </figure>
+                    <div class="spot-info reveal">
+                        <p class="spot-lead" data-i18n="spot.lead">A browser-based 3-D driving simulator set in Japan, with left-hand traffic, right-hand-drive cars and Japanese signs and rules. Learners practise like at a Japanese driving school, then drive through a town with AI traffic and pedestrians. It needs no install and no back end.</p>
+                        <ul class="spot-stats hue-cycle">
+                            <li><strong>2</strong><span data-i18n="spot.s1">maps</span></li>
+                            <li><strong>12</strong><span data-i18n="spot.s2">Japanese cars</span></li>
+                            <li><strong>8</strong><span data-i18n="spot.s3">timed missions</span></li>
+                            <li><strong>120</strong><span data-i18n="spot.s4">Hz physics</span></li>
+                        </ul>
+                        <h3 class="spot-h" data-i18n="spot.doingH">What I'm doing</h3>
+                        <ul class="cs-highlights spot-list">
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i><span data-i18n="spot.d1">Instructor lessons with spoken guidance (Japanese or English), scored out of 100 like a real skills test</span></li>
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i><span data-i18n="spot.d2">Japanese road rules with demerit points and fines, timed missions and six parking challenges</span></li>
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i><span data-i18n="spot.d3">120 Hz car physics, AI traffic, day/night, rain and fog: every model and sound generated in code</span></li>
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i><span data-i18n="spot.d4">A results dashboard with speed and pedal charts, plus CSV/PDF export for road-safety research</span></li>
+                        </ul>
+                        <ul class="tag-list">
+                            <li>React 19</li><li>TypeScript</li><li>three.js</li><li>React Three Fiber</li><li>Zustand</li><li>Vitest</li>
+                        </ul>
+                        <div class="spot-actions">
+                            <a class="btn btn-primary btn-sm" href="https://michi-driving-sim.vercel.app" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i><span data-i18n="spot.live">Try the live demo</span></a>
+                            <a class="btn btn-ghost btn-sm" href="https://github.com/mohakamran/michi-driving-simulator" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i><span data-i18n="spot.github">Code on GitHub</span></a>
+                            <button type="button" class="btn btn-ghost btn-sm" id="spot-copy"><i class="fa-solid fa-link" aria-hidden="true"></i><span data-i18n="spot.copy">Copy link</span></button>
+                        </div>
+                        <p class="spot-note" data-i18n="spot.note">Best in desktop Chrome or Edge, with a keyboard or a USB steering wheel.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <section id="work" class="section" data-watermark="WORK" aria-labelledby="work-title">
             <div class="container">
                 <header class="fx-3d section-head reveal">
@@ -1291,7 +1340,7 @@
                     <h2 class="footer-heading" data-i18n="footer.work">Featured work</h2>
                     <button type="button" data-case="scholaria"><span>Scholaria</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
                     <button type="button" data-case="personal-doctor-ai"><span>Personal Doctor AI</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
-                    <button type="button" data-case="michi"><span>MICHI Driving Simulator</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+                    <a href="#spotlight"><span>MICHI Driving Simulator</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                     <button type="button" data-case="japanese-ai-tutor"><span>Japanese AI Tutor</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
                     <button type="button" data-case="jobai-japan"><span>JobAI Japan</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
                     <a href="#projects"><span data-i18n="footer.allProjects">All projects</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>

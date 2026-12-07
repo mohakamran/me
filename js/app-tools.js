@@ -131,7 +131,7 @@
     function buildItems() {
         var list = [];
         var sections = [
-            ['home', 'cmdk.home', 'fa-house'], ['about', 'nav.about', 'fa-user'], ['experience', 'nav.experience', 'fa-briefcase'],
+            ['home', 'cmdk.home', 'fa-house'], ['about', 'nav.about', 'fa-user'], ['experience', 'nav.experience', 'fa-briefcase'], ['spotlight', 'nav.spotlight', 'fa-star'],
             ['work', 'nav.work', 'fa-star'], ['projects', 'cmdk.allProjects', 'fa-grip'], ['skills', 'nav.skills', 'fa-layer-group'],
             ['approach', 'nav.approach', 'fa-gears'], ['services', 'nav.services', 'fa-wand-magic-sparkles'], ['faq', 'nav.faq', 'fa-circle-check'],
             ['gallery', 'nav.life', 'fa-images'], ['publications', 'nav.publications', 'fa-book-open'], ['contact', 'nav.contact', 'fa-envelope']
@@ -497,7 +497,7 @@
         if (!label || !sub || !('IntersectionObserver' in window)) return;
         var names = {
             story: 'nav.about', about: 'nav.about', experience: 'nav.experience', publications: 'nav.publications', skills: 'nav.skills', approach: 'nav.approach',
-            work: 'nav.work', projects: 'nav.work', services: 'nav.services', certifications: 'cmdk.certs', gallery: 'nav.life', faq: 'nav.faq', contact: 'nav.contact'
+            work: 'nav.work', spotlight: 'nav.spotlight', projects: 'nav.work', services: 'nav.services', certifications: 'cmdk.certs', gallery: 'nav.life', faq: 'nav.faq', contact: 'nav.contact'
         };
         var current = null;
         function paint() {
