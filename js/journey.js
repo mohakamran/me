@@ -168,37 +168,28 @@
 })();
 
 /* ==========================================================================
-   Spotlight (MICHI): the demo clip loads and plays only while on screen,
-   with a pause/play button; "Copy link" shares #spotlight.
+   Spotlight (MICHI): the release trailer loads and plays (muted) only while
+   on screen; the native controls give sound, seeking and full screen. If the
+   visitor pauses it, scrolling never restarts it. "Copy link" shares #spotlight.
    ========================================================================== */
 (function () {
     'use strict';
     var t = function (k) { return window.I18N ? window.I18N.t(k) : k; };
     document.addEventListener('DOMContentLoaded', function () {
-        var v = document.getElementById('spot-video'), btn = document.getElementById('spot-play'), copy = document.getElementById('spot-copy');
-        if (!v || !btn) return;
-        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        var userPaused = reduce, inView = false;
-        function sync() {
-            var playing = !v.paused;
-            btn.innerHTML = '<i class="fa-solid fa-' + (playing ? 'pause' : 'play') + '" aria-hidden="true"></i>';
-            btn.setAttribute('aria-label', t(playing ? 'spot.pause' : 'spot.playv'));
+        var v = document.getElementById('spot-video'), copy = document.getElementById('spot-copy');
+        if (v) {
+            var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            var userPaused = reduce, autoPause = false;
+            v.addEventListener('pause', function () { if (!autoPause) userPaused = true; autoPause = false; });
+            v.addEventListener('play', function () { userPaused = false; });
+            if ('IntersectionObserver' in window) {
+                new IntersectionObserver(function (en) {
+                    if (en[0].isIntersecting) {
+                        if (!userPaused && v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+                    } else if (!v.paused) { autoPause = true; v.pause(); }
+                }, { threshold: 0.35 }).observe(v);
+            }
         }
-        function play() { var p = v.play(); if (p && p.catch) p.catch(function () { sync(); }); }
-        v.addEventListener('play', sync);
-        v.addEventListener('pause', sync);
-        btn.addEventListener('click', function () {
-            if (v.paused) { userPaused = false; play(); } else { userPaused = true; v.pause(); }
-        });
-        v.addEventListener('click', function () { btn.click(); });
-        if ('IntersectionObserver' in window) {
-            new IntersectionObserver(function (en) {
-                inView = en[0].isIntersecting;
-                if (inView && !userPaused) play(); else if (!inView && !v.paused) v.pause();
-            }, { threshold: 0.35 }).observe(v);
-        }
-        sync();
-        document.addEventListener('langchange', function () { setTimeout(sync, 0); });
         if (copy) copy.addEventListener('click', function () {
             var url = location.origin + location.pathname + '#spotlight';
             var toast = function (k) { if (window.Toast) window.Toast(t(k)); };

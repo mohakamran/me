@@ -341,7 +341,7 @@
               "item": {
                 "@type": "SoftwareSourceCode",
                 "name": "MICHI 道 — Japanese Driving Simulator",
-                "description": "A browser-based 3-D driving simulator set in Japan: left-hand traffic, right-hand-drive cars, Japanese signs and rules, instructor lessons, timed missions and a results dashboard.",
+                "description": "An open-source, browser-based 3-D driving simulator set in Japan: cars, motorbikes and e-bikes on a driving-school course and in a living town, with instructor lessons, a graded driving test, Japanese signals and rules, and research telemetry.",
                 "codeRepository": "https://github.com/mohakamran/michi-driving-simulator",
                 "url": "https://michi-driving-sim.vercel.app",
                 "image": "https://kamranweb.vercel.app/img/projects/michi.webp",
@@ -805,39 +805,40 @@
                 <div class="spot-grid">
                     <figure class="spot-media reveal">
                         <div class="spot-frame">
-                            <video id="spot-video" muted loop playsinline preload="none" poster="video/michi-poster.webp" width="960" height="540" aria-label="MICHI driving simulator demo video">
-                                <source src="video/michi-demo.webm" type="video/webm">
-                                <source src="video/michi-demo.mp4" type="video/mp4">
+                            <video id="spot-video" muted loop playsinline controls preload="none" poster="video/michi-trailer-poster.webp" width="1280" height="720" aria-label="MICHI driving simulator release trailer">
+                                <source src="video/michi-trailer.webm" type="video/webm">
+                                <source src="video/michi-trailer.mp4" type="video/mp4">
                             </video>
-                            <span class="video-badge"><span class="vb-dot" aria-hidden="true"></span><span data-i18n="spot.badge">Demo video</span></span>
-                            <button type="button" class="spot-play" id="spot-play" aria-label="Pause video" data-i18n-attr="aria-label:spot.pause"><i class="fa-solid fa-pause" aria-hidden="true"></i></button>
+                            <span class="video-badge"><span class="vb-dot" aria-hidden="true"></span><span data-i18n="spot.badge">Release trailer</span></span>
                         </div>
-                        <figcaption data-i18n="spot.caption">16-second clip recorded from the live demo</figcaption>
+                        <figcaption data-i18n="spot.caption">1-minute release trailer, recorded inside the simulator · tap the speaker for sound</figcaption>
                     </figure>
                     <div class="spot-info reveal">
-                        <p class="spot-lead" data-i18n="spot.lead">A browser-based 3-D driving simulator set in Japan, with left-hand traffic, right-hand-drive cars and Japanese signs and rules. Learners practise like at a Japanese driving school, then drive through a town with AI traffic and pedestrians. It needs no install and no back end.</p>
+                        <p class="spot-lead" data-i18n="spot.lead">A browser-based 3-D driving simulator set in Japan, with left-hand traffic, right-hand-drive vehicles and Japanese signs, signals and rules. Drive a car, ride a motorbike from 50 cc to 1300 cc, or cycle an e-bike, on a driving-school course or through a living Japanese town. It runs in the browser on desktops, phones and tablets, or as a no-install download, with no back end.</p>
                         <ul class="spot-stats hue-cycle">
                             <li><strong>2</strong><span data-i18n="spot.s1">maps</span></li>
                             <li><strong>12</strong><span data-i18n="spot.s2">Japanese cars</span></li>
-                            <li><strong>8</strong><span data-i18n="spot.s3">timed missions</span></li>
+                            <li><strong>3</strong><span data-i18n="spot.s3">vehicle types</span></li>
                             <li><strong>120</strong><span data-i18n="spot.s4">Hz physics</span></li>
                         </ul>
-                        <h3 class="spot-h" data-i18n="spot.doingH">What I'm doing</h3>
+                        <h3 class="spot-h" data-i18n="spot.doingH">What's in the latest release</h3>
                         <ul class="cs-highlights spot-list">
-                            <li><i class="fa-solid fa-check" aria-hidden="true"></i><span data-i18n="spot.d1">Instructor lessons with spoken guidance (Japanese or English), scored out of 100 like a real skills test</span></li>
-                            <li><i class="fa-solid fa-check" aria-hidden="true"></i><span data-i18n="spot.d2">Japanese road rules with demerit points and fines, timed missions and six parking challenges</span></li>
-                            <li><i class="fa-solid fa-check" aria-hidden="true"></i><span data-i18n="spot.d3">120 Hz car physics, AI traffic, day/night, rain and fog: every model and sound generated in code</span></li>
-                            <li><i class="fa-solid fa-check" aria-hidden="true"></i><span data-i18n="spot.d4">A results dashboard with speed and pedal charts, plus CSV/PDF export for road-safety research</span></li>
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i><span data-i18n="spot.d1">Test my driving: a 2- or 5-minute test in any vehicle, points lost from 100, a grade from A+ to F and a verdict on whether you could drive it in Japan</span></li>
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i><span data-i18n="spot.d2">Instructor lessons with spoken guidance in Japanese or English, scored like a real skills test, plus timed missions and parking challenges</span></li>
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i><span data-i18n="spot.d3">Japanese roads as they really are: right-turn arrow signals, push-button crossings, demerit points and fines, and a police pursuit for serious offences</span></li>
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i><span data-i18n="spot.d4">A living town: AI cars, cyclists and pedestrians with their own personalities, plus day, night, rain, snow and fog that change grip and visibility</span></li>
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i><span data-i18n="spot.d5">Research tooling: 120 Hz physics, 20 Hz telemetry and a CSV session log with a codebook for R, SPSS or Python; nothing is uploaded</span></li>
                         </ul>
                         <ul class="tag-list">
-                            <li>React 19</li><li>TypeScript</li><li>three.js</li><li>React Three Fiber</li><li>Zustand</li><li>Vitest</li>
+                            <li>React 19</li><li>TypeScript</li><li>three.js</li><li>React Three Fiber</li><li>Zustand</li><li>Tailwind CSS</li><li>Vitest</li>
                         </ul>
                         <div class="spot-actions">
                             <a class="btn btn-primary btn-sm" href="https://michi-driving-sim.vercel.app" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i><span data-i18n="spot.live">Try the live demo</span></a>
                             <a class="btn btn-ghost btn-sm" href="https://github.com/mohakamran/michi-driving-simulator" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i><span data-i18n="spot.github">Code on GitHub</span></a>
+                            <a class="btn btn-ghost btn-sm" href="https://michi-driving-sim.vercel.app/downloads" target="_blank" rel="noopener"><i class="fa-solid fa-download" aria-hidden="true"></i><span data-i18n="spot.download">Download (no install)</span></a>
                             <button type="button" class="btn btn-ghost btn-sm" id="spot-copy"><i class="fa-solid fa-link" aria-hidden="true"></i><span data-i18n="spot.copy">Copy link</span></button>
                         </div>
-                        <p class="spot-note" data-i18n="spot.note">Best in desktop Chrome or Edge, with a keyboard or a USB steering wheel.</p>
+                        <p class="spot-note" data-i18n="spot.note">Open source. Play with a keyboard, a gamepad, a sim wheel (Logitech, Thrustmaster, Fanatec, MOZA and more) or on-screen touch controls. All 3-D models and sounds are generated in code.</p>
                     </div>
                 </div>
             </div>
