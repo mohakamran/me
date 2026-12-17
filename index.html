@@ -420,6 +420,7 @@
     <div class="cursor" aria-hidden="true">
         <div class="cursor-ring"><span class="cursor-label"></span></div>
         <div class="cursor-dot"></div>
+        <div class="cursor-rocket"><svg viewBox="0 0 20 34" focusable="false"><g class="cr-flame"><path d="M6.5 26 Q10 36 13.5 26 Z" fill="#ffb020"/><path d="M8.3 26 Q10 32 11.7 26 Z" fill="#fff3c4"/></g><path d="M3 20 L0.5 27 L6 24 Z M17 20 L19.5 27 L14 24 Z" fill="#ef4444"/><path d="M10 0 C15 5 15.5 12 15 24 L5 24 C4.5 12 5 5 10 0 Z" fill="#f8fafc" stroke="#1e293b" stroke-width="1.2"/><path d="M10 0 C12.6 2.6 13.9 5.2 14.5 8 L5.5 8 C6.1 5.2 7.4 2.6 10 0 Z" fill="#ef4444"/><circle cx="10" cy="13.5" r="2.6" fill="#38bdf8" stroke="#1e293b" stroke-width="1"/><path d="M6.5 24 L13.5 24 L12.5 26.5 L7.5 26.5 Z" fill="#475569"/></svg></div>
     </div>
 
     <!-- ============ HEADER / NAV ============ -->
@@ -530,6 +531,7 @@
     </aside>
 
     <main id="main">
+        <canvas id="scene3d" class="scene3d" aria-hidden="true"></canvas>
 
         <!-- ============ 1. HERO ============ -->
         <section id="home" class="hero" aria-labelledby="hero-title">
@@ -707,7 +709,7 @@
                         <li style="--i:4"><button type="button" class="jr-stop" data-jr="4" aria-pressed="false"><span class="jr-ico" aria-hidden="true"><i class="fa-solid fa-award"></i></span><span class="jr-y" data-i18n="jr.s5.y">2026</span><span class="jr-t" data-i18n="jr.s5.t">M.Sc. + 3 papers</span><span class="jr-p" data-i18n="jr.s5.p">University of Kitakyushu</span></button></li>
                         <li style="--i:5"><button type="button" class="jr-stop" data-jr="5" aria-pressed="false"><span class="jr-ico" aria-hidden="true"><i class="fa-solid fa-rocket"></i></span><span class="jr-y" data-i18n="jr.s6.y">Now</span><span class="jr-t" data-i18n="jr.s6.t">AI Engineer</span><span class="jr-p" data-i18n="jr.s6.p">LLM apps · RAG · automation</span></button></li>
                         </ol>
-                        <span class="jr-plane" aria-hidden="true"><i class="fa-solid fa-plane"></i></span>
+                        <span class="jr-plane" aria-hidden="true"></span>
                     </div>
                     <div class="jr-detail" aria-live="polite">
                         <p data-jr-d="0" data-i18n="jr.s1.d">Started a B.Sc. in Information Technology and built my first websites for clients alongside my studies.</p>
@@ -816,10 +818,10 @@
                     <div class="spot-info reveal">
                         <p class="spot-lead" data-i18n="spot.lead">A browser-based 3-D driving simulator set in Japan, with left-hand traffic, right-hand-drive vehicles and Japanese signs, signals and rules. Drive a car, ride a motorbike from 50 cc to 1300 cc, or cycle an e-bike, on a driving-school course or through a living Japanese town. It runs in the browser on desktops, phones and tablets, or as a no-install download, with no back end.</p>
                         <ul class="spot-stats hue-cycle">
-                            <li><strong>2</strong><span data-i18n="spot.s1">maps</span></li>
-                            <li><strong>12</strong><span data-i18n="spot.s2">Japanese cars</span></li>
-                            <li><strong>3</strong><span data-i18n="spot.s3">vehicle types</span></li>
-                            <li><strong>120</strong><span data-i18n="spot.s4">Hz physics</span></li>
+                            <li><strong><span class="counter" data-count="2">2</span></strong><span data-i18n="spot.s1">maps</span></li>
+                            <li><strong><span class="counter" data-count="12">12</span></strong><span data-i18n="spot.s2">Japanese cars</span></li>
+                            <li><strong><span class="counter" data-count="3">3</span></strong><span data-i18n="spot.s3">vehicle types</span></li>
+                            <li><strong><span class="counter" data-count="120">120</span></strong><span data-i18n="spot.s4">Hz physics</span></li>
                         </ul>
                         <h3 class="spot-h" data-i18n="spot.doingH">What's in the latest release</h3>
                         <ul class="cs-highlights spot-list">
@@ -1509,5 +1511,6 @@
     <script src="js/skills-globe.js" defer></script>
     <script src="js/contact.js" defer></script>
     <script src="js/three-scene.js" defer></script>
+    <script src="js/three-extra.js" defer></script>
 </body>
 </html>

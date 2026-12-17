@@ -298,7 +298,10 @@
         var ring = cursor.querySelector('.cursor-ring');
         var dot = cursor.querySelector('.cursor-dot');
         var label = cursor.querySelector('.cursor-label');
+        var rocket = cursor.querySelector('.cursor-rocket');
         var mx = -100, my = -100, rx = -100, ry = -100, running = false;
+        // rocket cursor: heading follows the direction of movement, settles back to "up-left" like an arrow
+        var ang = -30, targetAng = -30, lastMove = 0;
 
         root.classList.add('has-custom-cursor');
 
@@ -307,7 +310,14 @@
             ry += (my - ry) * 0.2;
             dot.style.transform = 'translate3d(' + mx + 'px,' + my + 'px,0)';
             ring.style.transform = 'translate3d(' + rx.toFixed(1) + 'px,' + ry.toFixed(1) + 'px,0)';
-            if (Math.abs(mx - rx) > 0.1 || Math.abs(my - ry) > 0.1) requestAnimationFrame(loop); else running = false;
+            if (rocket) {
+                if (performance.now() - lastMove > 260) { targetAng = -30; rocket.classList.remove('moving'); }
+                var d = ((targetAng - ang + 540) % 360) - 180;   // shortest turn
+                ang += d * 0.18;
+                rocket.style.transform = 'translate3d(' + mx + 'px,' + my + 'px,0) rotate(' + ang.toFixed(1) + 'deg)';
+            }
+            var turning = rocket && Math.abs(((targetAng - ang + 540) % 360) - 180) > 0.5;
+            if (turning || Math.abs(mx - rx) > 0.1 || Math.abs(my - ry) > 0.1) requestAnimationFrame(loop); else running = false;
         }
 
         function setState(state, text) {
@@ -317,7 +327,14 @@
 
         window.addEventListener('pointermove', function (e) {
             if (e.pointerType !== 'mouse') return;
+            var dx = e.clientX - mx, dy = e.clientY - my;
             mx = e.clientX; my = e.clientY;
+            if (rocket && dx * dx + dy * dy > 9) {
+                targetAng = Math.atan2(dy, dx) * 180 / Math.PI + 90;   // svg nose points up
+                lastMove = performance.now();
+                rocket.classList.add('moving');
+                setTimeout(function () { if (!running) { running = true; requestAnimationFrame(loop); } }, 300);
+            }
             cursor.classList.add('visible');
             root.classList.toggle('cursor-native', !!document.querySelector('dialog[open]'));
             if (!running) { running = true; requestAnimationFrame(loop); }
