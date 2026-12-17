@@ -3647,3 +3647,95 @@ a.fct-item { padding-block: 8px; margin-block: -4px; }
 
 /* Spotlight badge sits top-left so it never covers the video controls */
 .spot-frame .video-badge { top: 12px; bottom: auto; }
+.spot-stats strong .odo { font-size: inherit; }
+
+/* Section 3D backdrop (js/three-extra.js): one fixed canvas above section
+   backgrounds, below section content */
+.scene3d { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 1; pointer-events: none; opacity: 0; transition: opacity 0.6s var(--ease); }
+.scene3d.on { opacity: 1; }
+main > section > .container { position: relative; z-index: 2; }
+@media (prefers-reduced-motion: reduce) { .scene3d { display: none; } }
+
+/* My journey: an orbit ring (with a satellite) circles the selected stop */
+.jr-plane i { display: none; }
+.jr-plane::before, .jr-plane::after { content: ""; position: absolute; left: -38px; top: -41px; width: 76px; height: 76px; border-radius: 50%; }
+.jr-plane::before { border: 2px dashed color-mix(in srgb, var(--accent) 55%, transparent); animation: jrSpin 14s linear infinite; }
+.jr-plane::after { background: radial-gradient(circle at 50% 3px, var(--accent-2) 0 4px, color-mix(in srgb, var(--accent-2) 35%, transparent) 5px 7px, transparent 8px); animation: jrSpin 3.2s linear infinite; }
+@keyframes jrSpin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .jr-plane::before, .jr-plane::after { animation: none; } }
+
+/* How I build AI apps: step cards on a rail with a travelling comet */
+.pb-diagram { padding: clamp(16px, 2.6vw, 30px); }
+.pb-track { --p: 0; --ax: 0px; --ay: 0px; --len: 0px; position: relative; }
+.pb-steps { list-style: none; display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; position: relative; z-index: 1; }
+.pb-rail { position: absolute; left: var(--ax); top: calc(var(--ay) - 2px); width: var(--len); height: 4px; border-radius: 4px; background: var(--border); }
+.pb-rail-fill { position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(90deg, var(--accent-1), var(--accent-2), var(--accent-3)); transform-origin: left; transform: scaleX(var(--p)); transition: transform 0.9s var(--ease); }
+.pb-comet { position: absolute; top: 50%; left: calc(var(--p) * 100%); width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: #fff; z-index: 2; box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent-2) 45%, transparent), 0 0 22px 6px color-mix(in srgb, var(--accent-2) 70%, transparent); transition: left 0.9s var(--ease), top 0.9s var(--ease); }
+.pb-comet::before { content: ""; position: absolute; right: 8px; top: 50%; width: min(70px, calc(var(--p) * var(--len))); height: 6px; margin-top: -3px; border-radius: 6px; background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent-2) 70%, transparent)); }
+.pb-track.pb-vertical .pb-rail { left: calc(var(--ax) - 2px); top: var(--ay); width: 4px; height: var(--len); }
+.pb-track.pb-vertical .pb-rail-fill { background: linear-gradient(180deg, var(--accent-1), var(--accent-2), var(--accent-3)); transform-origin: top; transform: scaleY(var(--p)); }
+.pb-track.pb-vertical .pb-comet { left: 50%; top: calc(var(--p) * 100%); }
+.pb-track.pb-vertical .pb-comet::before { right: auto; left: 50%; top: auto; bottom: 8px; width: 6px; height: min(50px, calc(var(--p) * var(--len))); margin: 0 0 0 -3px; background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--accent-2) 70%, transparent)); }
+.pb-node { position: relative; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; padding: 14px 10px 16px; border-radius: 18px; border: 1px solid transparent; background: transparent; color: var(--text); font: inherit; cursor: pointer; transition: background 0.35s, border-color 0.35s, transform 0.35s var(--ease), box-shadow 0.35s; }
+.pb-node:hover { transform: translateY(-3px); }
+.pb-node:focus-visible { outline: 2px dashed var(--accent); outline-offset: 3px; }
+.pb-num { font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; color: var(--text-subtle); }
+.pb-ico { display: grid; place-items: center; width: 56px; height: 56px; margin: 2px 0 8px; border-radius: 50%; background: var(--surface-solid); border: 3px solid var(--border); transition: background 0.4s, border-color 0.4s, box-shadow 0.4s, transform 0.4s var(--ease-spring); }
+.pb-ico svg { width: 22px; height: 22px; fill: var(--text-subtle); transition: fill 0.4s; }
+.pb-t { font-family: var(--font-display); font-weight: 800; font-size: 1.02rem; line-height: 1.2; }
+.pb-s { font-family: var(--font-mono); font-size: 0.72rem; line-height: 1.35; color: var(--text-subtle); }
+.pb-guard-chip { margin-top: 6px; padding: 3px 8px; border-radius: 999px; font-size: 0.66rem; font-weight: 700; line-height: 1.3; color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.pb-node.pb-done .pb-ico { border-color: transparent; background: linear-gradient(135deg, var(--accent-1), var(--accent-3)); }
+.pb-node.pb-done .pb-ico svg { fill: #fff; }
+.pb-node.pb-done .pb-num { color: var(--accent); }
+.pb-node.pb-sel { background: color-mix(in srgb, var(--accent) 8%, var(--surface-solid)); border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); box-shadow: 0 16px 34px -22px var(--accent); }
+.pb-node.pb-sel .pb-ico { transform: scale(1.12); box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent-2) 18%, transparent), 0 10px 24px -8px var(--accent-2); }
+.pb-tests { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px 14px; margin-top: 16px; padding: 12px 16px; border-radius: 14px; background: color-mix(in srgb, var(--accent) 7%, var(--surface-solid)); border: 1px dashed color-mix(in srgb, var(--accent) 35%, var(--border)); }
+.pb-tests-ico svg { width: 18px; height: 18px; fill: var(--accent); display: block; }
+.pb-tests-t { font-weight: 700; font-size: 0.92rem; }
+.pb-checks { display: inline-flex; gap: 6px; }
+.pb-checks i { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--success, #10b981); animation: pbCheck 4.8s ease-in-out infinite; animation-delay: calc(var(--i) * 0.15s); }
+.pb-checks svg { width: 10px; height: 10px; fill: #fff; }
+@keyframes pbCheck { 0%, 70%, 100% { transform: scale(1); } 78% { transform: scale(1.25); } }
+/* phones: vertical list with the rail on the left */
+@media (max-width: 760px) {
+    .pb-steps { grid-template-columns: 1fr; gap: 6px; }
+    .pb-node { display: grid; grid-template-columns: 52px 1fr; grid-template-areas: "ico t" "ico s" "ico chip"; align-items: center; text-align: left; column-gap: 14px; row-gap: 2px; padding: 10px 12px; }
+    .pb-num { position: absolute; right: 12px; top: 10px; }
+    .pb-ico { grid-area: ico; width: 50px; height: 50px; margin: 0; }
+    .pb-t { grid-area: t; }
+    .pb-s { grid-area: s; }
+    .pb-guard-chip { grid-area: chip; justify-self: start; margin-top: 4px; }
+}
+@media (prefers-reduced-motion: reduce) { .pb-rail-fill, .pb-comet { transition: none; } .pb-checks i { animation: none; } }
+
+/* Rocket journey: a section lights up when the rocket arrives (js/three-extra.js) */
+.rk-flash { position: absolute; inset: 0; pointer-events: none; overflow: hidden; --side: 100%; --py: 150px; }
+.rk-flash::before { content: ""; position: absolute; inset: 0; z-index: 1; opacity: 0;
+    background: radial-gradient(55% 40% at var(--side) var(--py), color-mix(in srgb, var(--accent-2) 26%, transparent), transparent 72%),
+                linear-gradient(180deg, color-mix(in srgb, var(--accent-1) 10%, transparent), transparent 30%); }
+.rk-beam { position: absolute; left: 0; right: 0; top: 0; height: 3px; z-index: 1; opacity: 0; transform: scaleX(0); transform-origin: var(--side) 50%;
+    background: linear-gradient(90deg, transparent, var(--accent-1), var(--accent-2), var(--accent-3), transparent); box-shadow: 0 0 18px 2px color-mix(in srgb, var(--accent-2) 60%, transparent); }
+.rk-tag { position: absolute; top: calc(var(--py) + 78px); z-index: 3; padding: 7px 14px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; white-space: nowrap; color: var(--text);
+    background: color-mix(in srgb, var(--surface-solid) 88%, transparent); border: 1px solid color-mix(in srgb, var(--accent-2) 50%, var(--border)); box-shadow: 0 10px 30px -12px var(--accent-2); backdrop-filter: blur(8px); opacity: 0; }
+.rk-tag::before { content: "🚀"; margin-right: 6px; }
+.rk-flash[data-side="r"] .rk-tag { right: 18px; }
+.rk-flash[data-side="l"] .rk-tag { left: 18px; }
+.rk-flash.rk-hit::before { animation: rkGlow 1.8s ease-out both; }
+.rk-flash.rk-hit .rk-beam { animation: rkBeam 1.6s var(--ease) both; }
+.rk-flash.rk-hit .rk-tag { animation: rkTag 2.6s var(--ease) both; }
+@keyframes rkGlow { 0% { opacity: 0; } 18% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes rkBeam { 0% { opacity: 1; transform: scaleX(0); } 55% { opacity: 1; transform: scaleX(1); } 100% { opacity: 0; transform: scaleX(1); } }
+@keyframes rkTag { 0% { opacity: 0; transform: translateY(10px) scale(0.9); } 12%, 78% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-6px); } }
+@media (max-width: 899px) { .rk-tag { top: calc(var(--py) + 26px); font-size: 0.74rem; } .rk-flash[data-side="r"] .rk-tag { right: 54px; } .rk-flash[data-side="l"] .rk-tag { left: 54px; } }
+
+/* Rocket cursor (js/animations.js): nose is the hotspot, turns toward movement */
+.has-custom-cursor .cursor-dot { display: none; }
+.cursor-rocket { position: fixed; top: 0; left: 0; z-index: 10001; width: 20px; height: 34px; margin-left: -10px; pointer-events: none; transform-origin: 50% 0; will-change: transform; filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.35)); transition: opacity 0.2s; }
+.cursor-rocket svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.cursor-rocket .cr-flame { transform-origin: 10px 27px; transform: scaleY(0.45); transition: transform 0.2s; }
+.cursor-rocket.moving .cr-flame { animation: crFlame 0.12s linear infinite alternate; }
+@keyframes crFlame { from { transform: scaleY(0.9); } to { transform: scaleY(1.25); } }
+.cursor[data-state="text"] .cursor-rocket { opacity: 0; }
+.cursor:not([data-state="link"]):not([data-state="label"]) .cursor-ring { opacity: 0; }
+.cursor.pressed .cursor-rocket svg { transform: scale(0.85); }
