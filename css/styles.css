@@ -3739,3 +3739,13 @@ main > section > .container { position: relative; z-index: 2; }
 .cursor[data-state="text"] .cursor-rocket { opacity: 0; }
 .cursor:not([data-state="link"]):not([data-state="label"]) .cursor-ring { opacity: 0; }
 .cursor.pressed .cursor-rocket svg { transform: scale(0.85); }
+
+/* Rocket cursor: click launches a copy with a flame trail and smoke puffs (js/animations.js) */
+.cursor-launch { position: fixed; top: 0; left: 0; z-index: 10002; width: 20px; height: 34px; margin-left: -10px; pointer-events: none; transform-origin: 50% 0; will-change: transform, opacity; filter: drop-shadow(0 0 6px rgba(255, 160, 40, 0.6)); }
+.cursor-launch svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.cursor-launch .cr-flame { transform-origin: 10px 27px; animation: crFlame 0.08s linear infinite alternate; }
+.cursor-spark, .cursor-puff { position: fixed; top: 0; left: 0; z-index: 10001; pointer-events: none; border-radius: 50%; will-change: transform, opacity; }
+.cursor-spark { width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; background: radial-gradient(circle, #fff3c4 0 30%, #ffb020 60%, rgba(255, 120, 0, 0) 75%); }
+.cursor-puff { width: 22px; height: 22px; margin: -11px 0 0 -11px; background: radial-gradient(circle, rgba(203, 213, 225, 0.9), rgba(148, 163, 184, 0.35) 60%, transparent 72%); }
+[data-theme="dark"] .cursor-puff { background: radial-gradient(circle, rgba(226, 232, 240, 0.75), rgba(148, 163, 184, 0.25) 60%, transparent 72%); }
+.cursor.pressed .cursor-rocket svg { transform: translateY(3px) scale(0.85); transition: transform 0.1s; }
