@@ -13,6 +13,8 @@
 
     var dict = {
         en: {
+            'footer.brand': 'Muhammad Kamran',
+            'footer.timezone': 'JST',
             'footer.p5': "JobAI Japan",
             'footer.p4': "Japanese AI Tutor",
             'footer.p3': "MICHI Driving Simulator",
@@ -485,11 +487,13 @@
         },
 
         ja: {
-            'footer.p5': "JobAI Japan（就職支援AI）",
-            'footer.p4': "AI日本語教師",
-            'footer.p3': "MICHI 道（運転シミュレーター）",
-            'footer.p2': "Personal Doctor AI（AIヘルスケア）",
-            'footer.p1': "Scholaria（AI研究アシスタント）",
+            'footer.brand': 'ムハンマド・カムラン',
+            'footer.timezone': '日本時間',
+            'footer.p5': "就職支援サービス「ジョブ・エーアイ・ジャパン」",
+            'footer.p4': "人工知能を活用した日本語教師",
+            'footer.p3': "道（運転シミュレーター）",
+            'footer.p2': "人工知能を活用した健康支援「パーソナルドクター」",
+            'footer.p1': "人工知能による研究支援ツール「スコラリア」",
             'spot.download': "ダウンロード版（インストール不要）",
             'spot.d5': "研究用機能：120Hzの物理演算、20Hzのテレメトリ、R・SPSS・Python向けのコードブック付きCSVログ。データは一切アップロードされません",
             'facts.recognitionVal': "文部科学省（MEXT）国費留学生・研究論文3本の筆頭著者",
@@ -810,7 +814,7 @@
             'form.errSubject': '3文字以上で入力してください。',
             'form.errMessage': '10文字以上で入力してください。',
 
-            'footer.tagline': "日本から、LLMアプリとAI自動化に取り組むフルスタックエンジニア。",
+            'footer.tagline': "日本から、大規模言語モデルを活用したアプリと人工知能による業務自動化に取り組むフルスタックエンジニア。",
             'footer.connect': 'お問い合わせ',
             'footer.rights': "無断転載を禁じます。",
             'hero.metaGrad': '北九州市立大学大学院 修了',

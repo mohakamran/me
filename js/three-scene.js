@@ -247,6 +247,22 @@
             tex.colorSpace = THREE.SRGBColorSpace;
             return tex;
         })();
+        var satellites = [
+            { phase: 0.4, speed: 0.16, radius: 1.65, yScale: 0.58, zScale: 0.34 },
+            { phase: 3.2, speed: -0.11, radius: 1.82, yScale: 0.46, zScale: -0.28 }
+        ].map(function (satellite, i) {
+            var material = new THREE.SpriteMaterial({
+                map: sprite,
+                color: i ? '#ec4899' : '#06b6d4',
+                transparent: true,
+                opacity: 0.4,
+                depthWrite: false,
+                blending: THREE.AdditiveBlending
+            });
+            satellite.mesh = new THREE.Sprite(material);
+            anchor.add(satellite.mesh);
+            return satellite;
+        });
         var COUNT = small ? 260 : 700;
         var pos = new Float32Array(COUNT * 3), col = new Float32Array(COUNT * 3), seed = new Float32Array(COUNT);
         for (var i = 0; i < COUNT; i++) {
@@ -279,6 +295,8 @@
             blobUniforms.uRim.value = k === 'dark' ? 0.45 : 0.6;
             tiles.forEach(function (t) { drawFace(t, k === 'dark'); });
             orbitLines.forEach(function (l) { l.material.color.set(pal.c2); l.material.opacity = k === 'dark' ? 0.55 : 0.4; });
+            satellites[0].mesh.material.color.set(pal.c2);
+            satellites[1].mesh.material.color.set(pal.c3);
             var c = new THREE.Color();
             for (var i = 0; i < COUNT; i++) {
                 c.set(pal.particles[Math.floor(seed[i] * pal.particles.length)]);
@@ -426,6 +444,17 @@
 
             // Tech tiles orbit the core; scrolling widens the rings and speeds them up
             var R = anchor.userData.radius * (1 + sp * 1.2) * (heroW < 640 ? 0.8 : 1);   // tighter orbits on phones
+            satellites.forEach(function (satellite) {
+                satellite.phase += dt * satellite.speed * (1 + sp * 0.25);
+                var orbit = R * satellite.radius * introEase;
+                var pulse = 1 + Math.sin(time * 0.7 + satellite.phase) * 0.08;
+                satellite.mesh.position.set(
+                    Math.cos(satellite.phase) * orbit,
+                    Math.sin(satellite.phase) * orbit * satellite.yScale,
+                    Math.sin(satellite.phase * 0.7) * orbit * satellite.zScale
+                );
+                satellite.mesh.scale.setScalar(orbit * 0.18 * pulse);
+            });
             pickHover();
             orbitLines.forEach(function (l, i) { l.scale.setScalar(Math.max(0.001, R * RINGS[i].r * introEase)); });
             tiles.forEach(function (t) {
