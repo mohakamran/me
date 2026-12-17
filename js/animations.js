@@ -301,7 +301,7 @@
         var rocket = cursor.querySelector('.cursor-rocket');
         var mx = -100, my = -100, rx = -100, ry = -100, running = false;
         // rocket cursor: heading follows the direction of movement, settles back to "up-left" like an arrow
-        var ang = -30, targetAng = -30, lastMove = 0;
+        var ang = -30, targetAng = -30, lastMove = 0, vx = 0, vy = 0;
 
         root.classList.add('has-custom-cursor');
 
@@ -311,9 +311,9 @@
             dot.style.transform = 'translate3d(' + mx + 'px,' + my + 'px,0)';
             ring.style.transform = 'translate3d(' + rx.toFixed(1) + 'px,' + ry.toFixed(1) + 'px,0)';
             if (rocket) {
-                if (performance.now() - lastMove > 260) { targetAng = -30; rocket.classList.remove('moving'); }
+                if (performance.now() - lastMove > 420) { targetAng = -30; vx = vy = 0; rocket.classList.remove('moving'); }
                 var d = ((targetAng - ang + 540) % 360) - 180;   // shortest turn
-                ang += d * 0.18;
+                ang += d * 0.12;
                 rocket.style.transform = 'translate3d(' + mx + 'px,' + my + 'px,0) rotate(' + ang.toFixed(1) + 'deg)';
             }
             var turning = rocket && Math.abs(((targetAng - ang + 540) % 360) - 180) > 0.5;
@@ -329,8 +329,13 @@
             if (e.pointerType !== 'mouse') return;
             var dx = e.clientX - mx, dy = e.clientY - my;
             mx = e.clientX; my = e.clientY;
-            if (rocket && dx * dx + dy * dy > 9) {
-                targetAng = Math.atan2(dy, dx) * 180 / Math.PI + 90;   // svg nose points up
+            // smooth the movement so small hand jitter (e.g. hovering a button) doesn't swing the rocket
+            vx = vx * 0.75 + dx * 0.25; vy = vy * 0.75 + dy * 0.25;
+            if (rocket && vx * vx + vy * vy > 30) {
+                // lean toward the movement, never more than 70° and never upside down
+                targetAng = vy < 0
+                    ? Math.max(-70, Math.min(70, Math.atan2(vx, -vy) * 180 / Math.PI))
+                    : Math.max(-70, Math.min(70, vx * 4));
                 lastMove = performance.now();
                 rocket.classList.add('moving');
                 setTimeout(function () { if (!running) { running = true; requestAnimationFrame(loop); } }, 300);
