@@ -47,7 +47,7 @@
 
     var CASES = ['scholaria', 'scholaria', 'personal-doctor-ai', 'japanese-ai-tutor', 'personal-doctor-ai', 'scholaria'];
     var NAMES = ['Scholaria', 'Scholaria', 'Personal Doctor AI', 'Japanese AI Tutor', 'Personal Doctor AI', 'Scholaria'];
-    var sel = 0, userPicked = false, timer = null;
+    var sel = 0, timer = null, resumeT = null, onScreen = false;
 
     function paintDetail(el) {
         var d = el.querySelector('.pb-detail');
@@ -86,13 +86,13 @@
 
     function select(el, i, byUser) {
         sel = (i + NODES.length) % NODES.length;
-        if (byUser) { userPicked = true; stopAuto(); }
+        if (byUser) { stopAuto(); clearTimeout(resumeT); resumeT = setTimeout(function () { startAuto(el); }, 9000); }
         paintDetail(el);
     }
     function stopAuto() { if (timer) { clearInterval(timer); timer = null; } }
     function startAuto(el) {
-        if (reduce || userPicked || timer) return;
-        timer = setInterval(function () { select(el, sel + 1, false); }, 3800);
+        if (reduce || timer || !onScreen) return;
+        timer = setInterval(function () { select(el, sel + 1, false); }, 3000);
     }
 
     function init() {
@@ -116,13 +116,13 @@
             if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); select(el, sel + 1, true); focusSel(el); }
             if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); select(el, sel - 1, true); focusSel(el); }
         });
-        el.addEventListener('pointerenter', function () { stopAuto(); });
-        el.addEventListener('pointerleave', function () { startAuto(el); });
         // auto-advance only while the diagram is on screen
         if ('IntersectionObserver' in window) {
             new IntersectionObserver(function (entries) {
-                if (entries[0].isIntersecting) startAuto(el); else stopAuto();
-            }, { rootMargin: '100px' }).observe(el);
+                // loops data -> answer -> back to data; restarts from step 1 each time it comes into view
+                onScreen = entries[0].isIntersecting;
+                if (onScreen) { clearTimeout(resumeT); select(el, 0, false); startAuto(el); } else stopAuto();
+            }, { threshold: 0.35 }).observe(el);
         }
     }
     function focusSel(el) { var n = el.querySelector('.pb-node[data-i="' + sel + '"]'); if (n) n.focus(); }

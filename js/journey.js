@@ -15,7 +15,7 @@
         var stops = Array.prototype.slice.call(root.querySelectorAll('.jr-stop'));
         var details = root.querySelectorAll('[data-jr-d]');
         var plane = root.querySelector('.jr-plane');
-        var sel = 0, picked = false, timer = null;
+        var sel = 0, timer = null, resumeT = null;
 
         function place() {
             // fly the plane to the selected stop's icon
@@ -31,14 +31,16 @@
             track.style.setProperty('--p', sel / (stops.length - 1));
             place();
             if (byUser) {
-                picked = true; stop();
+                // pause after a click, then carry on from the picked stop
+                stop(); clearTimeout(resumeT); resumeT = setTimeout(start, 9000);
                 // keep the picked stop in view on phones (horizontal scroller)
                 var sc = root.querySelector('.jr-scroll');
                 if (sc.scrollWidth > sc.clientWidth) stops[sel].scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest', inline: 'center' });
             }
         }
         function stop() { if (timer) { clearInterval(timer); timer = null; } }
-        function start() { if (!reduce && !picked && !timer) timer = setInterval(function () { select(sel + 1, false); }, 3200); }
+        function start() { if (!reduce && !timer && visible) timer = setInterval(function () { select(sel + 1, false); }, 2800); }
+        var visible = false;
 
         stops.forEach(function (b, i) {
             b.addEventListener('click', function () { select(i, true); });
@@ -49,10 +51,12 @@
         });
         root.querySelector('.jr-scroll').addEventListener('scroll', place, { passive: true });
         window.addEventListener('resize', place, { passive: true });
-        root.addEventListener('pointerenter', stop);
-        root.addEventListener('pointerleave', start);
         if ('IntersectionObserver' in window) {
-            new IntersectionObserver(function (en) { if (en[0].isIntersecting) { place(); start(); } else stop(); }, { threshold: 0.3 }).observe(root);
+            // each time the journey scrolls into view it starts again from the first stop
+            new IntersectionObserver(function (en) {
+                visible = en[0].isIntersecting;
+                if (visible) { clearTimeout(resumeT); select(0, false); start(); } else stop();
+            }, { threshold: 0.3 }).observe(root);
         }
         window.addEventListener('load', place);
         select(0, false);
