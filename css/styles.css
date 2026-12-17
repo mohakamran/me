@@ -1737,8 +1737,8 @@ a.cert-badge:hover, .cert-badge-main:hover { border-color: var(--accent); transf
 
 
 /* ---------- Rolling odometer digits (js/counters.js) ---------- */
-.odo { display: inline-flex; --odo-h: 1.1em; }
-.odo-digit { display: inline-block; height: var(--odo-h); overflow: hidden; line-height: var(--odo-h); }
+.odo { display: inline-flex; --odo-h: 1.3em; }
+.odo-digit { display: inline-block; height: var(--odo-h); overflow: hidden; line-height: var(--odo-h); -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent); }
 .odo-strip { display: block; transform: translateY(0); }
 .odo-strip > span {
     display: block;
@@ -3276,7 +3276,7 @@ a.fct-item:hover { color: var(--accent); }
 .journey { margin-top: clamp(40px, 6vw, 64px); padding: clamp(18px, 3vw, 28px); border-radius: var(--radius-lg); background: var(--surface-solid); border: 1px solid var(--border); box-shadow: var(--shadow); }
 .jr-title { display: flex; align-items: center; gap: 10px; font-size: 1.15rem; }
 .jr-title i { color: var(--accent); }
-.jr-scroll { position: relative; margin-top: 18px; overflow-x: auto; scrollbar-width: none; padding: 6px 2px 4px; }
+.jr-scroll { position: relative; margin-top: 4px; overflow-x: auto; scrollbar-width: none; padding: 22px 2px 4px; }
 .jr-scroll::-webkit-scrollbar { display: none; }
 .jr-track { --p: 0; list-style: none; position: relative; display: grid; grid-template-columns: repeat(6, minmax(130px, 1fr)); gap: 8px; min-width: 820px; }
 .jr-track::before, .jr-track::after { content: ""; position: absolute; left: calc(100% / 12); right: calc(100% / 12); top: 25px; height: 4px; border-radius: 4px; background: var(--border); }
