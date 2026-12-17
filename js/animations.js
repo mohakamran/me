@@ -354,7 +354,60 @@
             setState('');
         });
 
-        document.addEventListener('pointerdown', function () { cursor.classList.add('pressed'); });
+        document.addEventListener('pointerdown', function (e) {
+            cursor.classList.add('pressed');
+            if (e.pointerType === 'mouse' && rocket && e.button === 0) launch(e.clientX, e.clientY);
+        });
+
+        // Click = launch: a copy of the rocket blasts off the way the cursor points, leaving smoke at the pad
+        var flying = 0;
+        function launch(x, y) {
+            if (flying > 4 || !rocket.animate) return;
+            flying++;
+            // rockets launch upward: keep the cursor's heading if it points up, otherwise go straight up
+            var head = Math.cos(ang * Math.PI / 180) > 0.2 ? ang : 0;
+            var rad = head * Math.PI / 180, dx = Math.sin(rad), dy = -Math.cos(rad), dist = 320;
+            var ship = document.createElement('div');
+            ship.className = 'cursor-launch';
+            ship.innerHTML = rocket.innerHTML;
+            document.body.appendChild(ship);
+            var at = function (k, s) { return 'translate3d(' + (x + dx * dist * k) + 'px,' + (y + dy * dist * k) + 'px,0) rotate(' + head + 'deg) scale(' + s + ')'; };
+            ship.animate([
+                { transform: at(0, 1.2), opacity: 1 },
+                { transform: at(0.02, 1.45), opacity: 1, offset: 0.12 },
+                { transform: at(0.35, 1.35), opacity: 1, offset: 0.45 },
+                { transform: at(1, 0.7), opacity: 0 }
+            ], { duration: 900, easing: 'cubic-bezier(.45,0,.75,.6)' }).onfinish = function () { ship.remove(); flying--; };
+            // flame trail: sparks dropped from the ship's tail as it actually climbs
+            var t0 = performance.now(), lastSpark = 0;
+            (function trail(now) {
+                if (!ship.isConnected || now - t0 > 820) return;
+                if (now - lastSpark > 45) {
+                    lastSpark = now;
+                    var r = ship.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+                    var tx = cx - dx * r.height * 0.45, ty = cy - dy * r.height * 0.45;   // tail end
+                    var sp = document.createElement('span');
+                    sp.className = 'cursor-spark';
+                    document.body.appendChild(sp);
+                    sp.animate([
+                        { transform: 'translate3d(' + tx + 'px,' + ty + 'px,0) scale(1)', opacity: 1 },
+                        { transform: 'translate3d(' + (tx - dx * 26 + (Math.random() - 0.5) * 10) + 'px,' + (ty - dy * 26 + (Math.random() - 0.5) * 10) + 'px,0) scale(0.2)', opacity: 0 }
+                    ], { duration: 480, easing: 'ease-out' }).onfinish = function () { sp.remove(); };
+                }
+                requestAnimationFrame(trail);
+            })(t0);
+            // smoke puffs at the launch pad
+            for (var j = 0; j < 6; j++) (function (j) {
+                var pf = document.createElement('span');
+                pf.className = 'cursor-puff';
+                document.body.appendChild(pf);
+                var a = rad + Math.PI + (j - 2.5) * 0.55, r = 26 + Math.random() * 18;
+                pf.animate([
+                    { transform: 'translate3d(' + x + 'px,' + y + 'px,0) scale(0.3)', opacity: 0.85 },
+                    { transform: 'translate3d(' + (x + Math.sin(a) * r) + 'px,' + (y - Math.cos(a) * r) + 'px,0) scale(1.4)', opacity: 0 }
+                ], { duration: 650 + j * 40, easing: 'cubic-bezier(.2,.7,.3,1)' }).onfinish = function () { pf.remove(); };
+            })(j);
+        }
         document.addEventListener('pointerup', function () { cursor.classList.remove('pressed'); });
         document.documentElement.addEventListener('pointerleave', function () { cursor.classList.remove('visible'); });
         window.addEventListener('blur', function () { cursor.classList.remove('visible'); });
