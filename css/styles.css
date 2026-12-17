@@ -3649,12 +3649,6 @@ a.fct-item { padding-block: 8px; margin-block: -4px; }
 .spot-frame .video-badge { top: 12px; bottom: auto; }
 .spot-stats strong .odo { font-size: inherit; }
 
-/* Section 3D backdrop (js/three-extra.js): one fixed canvas above section
-   backgrounds, below section content */
-.scene3d { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 1; pointer-events: none; opacity: 0; transition: opacity 0.6s var(--ease); }
-.scene3d.on { opacity: 1; }
-main > section > .container { position: relative; z-index: 2; }
-@media (prefers-reduced-motion: reduce) { .scene3d { display: none; } }
 
 /* My journey: an orbit ring (with a satellite) circles the selected stop */
 .jr-plane i { display: none; }
@@ -3709,25 +3703,6 @@ main > section > .container { position: relative; z-index: 2; }
 }
 @media (prefers-reduced-motion: reduce) { .pb-rail-fill, .pb-comet { transition: none; } .pb-checks i { animation: none; } }
 
-/* Rocket journey: a section lights up when the rocket arrives (js/three-extra.js) */
-.rk-flash { position: absolute; inset: 0; pointer-events: none; overflow: hidden; --side: 100%; --py: 150px; }
-.rk-flash::before { content: ""; position: absolute; inset: 0; z-index: 1; opacity: 0;
-    background: radial-gradient(55% 40% at var(--side) var(--py), color-mix(in srgb, var(--accent-2) 26%, transparent), transparent 72%),
-                linear-gradient(180deg, color-mix(in srgb, var(--accent-1) 10%, transparent), transparent 30%); }
-.rk-beam { position: absolute; left: 0; right: 0; top: 0; height: 3px; z-index: 1; opacity: 0; transform: scaleX(0); transform-origin: var(--side) 50%;
-    background: linear-gradient(90deg, transparent, var(--accent-1), var(--accent-2), var(--accent-3), transparent); box-shadow: 0 0 18px 2px color-mix(in srgb, var(--accent-2) 60%, transparent); }
-.rk-tag { position: absolute; top: calc(var(--py) + 78px); z-index: 3; padding: 7px 14px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; white-space: nowrap; color: var(--text);
-    background: color-mix(in srgb, var(--surface-solid) 88%, transparent); border: 1px solid color-mix(in srgb, var(--accent-2) 50%, var(--border)); box-shadow: 0 10px 30px -12px var(--accent-2); backdrop-filter: blur(8px); opacity: 0; }
-.rk-tag::before { content: "🚀"; margin-right: 6px; }
-.rk-flash[data-side="r"] .rk-tag { right: 18px; }
-.rk-flash[data-side="l"] .rk-tag { left: 18px; }
-.rk-flash.rk-hit::before { animation: rkGlow 1.8s ease-out both; }
-.rk-flash.rk-hit .rk-beam { animation: rkBeam 1.6s var(--ease) both; }
-.rk-flash.rk-hit .rk-tag { animation: rkTag 2.6s var(--ease) both; }
-@keyframes rkGlow { 0% { opacity: 0; } 18% { opacity: 1; } 100% { opacity: 0; } }
-@keyframes rkBeam { 0% { opacity: 1; transform: scaleX(0); } 55% { opacity: 1; transform: scaleX(1); } 100% { opacity: 0; transform: scaleX(1); } }
-@keyframes rkTag { 0% { opacity: 0; transform: translateY(10px) scale(0.9); } 12%, 78% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-6px); } }
-@media (max-width: 899px) { .rk-tag { top: calc(var(--py) + 26px); font-size: 0.74rem; } .rk-flash[data-side="r"] .rk-tag { right: 54px; } .rk-flash[data-side="l"] .rk-tag { left: 54px; } }
 
 /* Rocket cursor (js/animations.js): nose is the hotspot, turns toward movement */
 .has-custom-cursor .cursor-dot { display: none; }

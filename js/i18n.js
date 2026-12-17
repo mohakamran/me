@@ -13,6 +13,11 @@
 
     var dict = {
         en: {
+            'footer.p5': "JobAI Japan",
+            'footer.p4': "Japanese AI Tutor",
+            'footer.p3': "MICHI Driving Simulator",
+            'footer.p2': "Personal Doctor AI",
+            'footer.p1': "Scholaria",
             'spot.download': "Download (no install)",
             'spot.d5': "Research tooling: 120 Hz physics, 20 Hz telemetry and a CSV session log with a codebook for R, SPSS or Python; nothing is uploaded",
             'facts.recognitionVal': "MEXT (Japanese Government) scholar · first author of 3 research papers",
@@ -480,6 +485,11 @@
         },
 
         ja: {
+            'footer.p5': "JobAI Japan（就職支援AI）",
+            'footer.p4': "AI日本語教師",
+            'footer.p3': "MICHI 道（運転シミュレーター）",
+            'footer.p2': "Personal Doctor AI（AIヘルスケア）",
+            'footer.p1': "Scholaria（AI研究アシスタント）",
             'spot.download': "ダウンロード版（インストール不要）",
             'spot.d5': "研究用機能：120Hzの物理演算、20Hzのテレメトリ、R・SPSS・Python向けのコードブック付きCSVログ。データは一切アップロードされません",
             'facts.recognitionVal': "文部科学省（MEXT）国費留学生・研究論文3本の筆頭著者",
