@@ -7,6 +7,15 @@ GitHub: https://github.com/mohakamran
 LinkedIn: https://www.linkedin.com/in/mokamran/
 Email: mohammadkamran1515@gmail.com
 
+## Pages (Japanese versions are under /ja/)
+- [Hire Muhammad Kamran](https://kamranweb.vercel.app/hire/): role, location, visa, languages and skills for recruiters
+- [Services](https://kamranweb.vercel.app/services/): overview and how a project runs
+- [LLM app and RAG development](https://kamranweb.vercel.app/services/llm-rag-development/): document search and assistants with citations
+- [AI automation](https://kamranweb.vercel.app/services/ai-automation/): workflows where AI drafts and people approve
+- [Laravel, React and Next.js web development](https://kamranweb.vercel.app/services/web-development/): SaaS, ERP, dashboards and stores
+- [All projects](https://kamranweb.vercel.app/projects/): 34 projects, nine with a full page
+- [Research](https://kamranweb.vercel.app/research/): three first-author papers
+
 ## Key facts
 - Role: Full Stack Engineer (5+ years) focusing on AI engineering (LLM applications, RAG, AI automation)
 - Location: Kitakyushu, Fukuoka, Japan (JST, UTC+9)

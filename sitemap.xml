@@ -148,4 +148,88 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://kamranweb.vercel.app/projects/michi-driving-simulator/"/><xhtml:link rel="alternate" hreflang="ja" href="https://kamranweb.vercel.app/ja/projects/michi-driving-simulator/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://kamranweb.vercel.app/projects/michi-driving-simulator/"/>
     <image:image><image:loc>https://kamranweb.vercel.app/img/projects/michi.webp</image:loc></image:image>
   </url>
+  <url>
+    <loc>https://kamranweb.vercel.app/hire/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kamranweb.vercel.app/hire/"/><xhtml:link rel="alternate" hreflang="ja" href="https://kamranweb.vercel.app/ja/hire/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://kamranweb.vercel.app/hire/"/>
+
+  </url>
+  <url>
+    <loc>https://kamranweb.vercel.app/ja/hire/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kamranweb.vercel.app/hire/"/><xhtml:link rel="alternate" hreflang="ja" href="https://kamranweb.vercel.app/ja/hire/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://kamranweb.vercel.app/hire/"/>
+
+  </url>
+  <url>
+    <loc>https://kamranweb.vercel.app/services/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kamranweb.vercel.app/services/"/><xhtml:link rel="alternate" hreflang="ja" href="https://kamranweb.vercel.app/ja/services/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://kamranweb.vercel.app/services/"/>
+
+  </url>
+  <url>
+    <loc>https://kamranweb.vercel.app/ja/services/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kamranweb.vercel.app/services/"/><xhtml:link rel="alternate" hreflang="ja" href="https://kamranweb.vercel.app/ja/services/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://kamranweb.vercel.app/services/"/>
+
+  </url>
+  <url>
+    <loc>https://kamranweb.vercel.app/services/llm-rag-development/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kamranweb.vercel.app/services/llm-rag-development/"/><xhtml:link rel="alternate" hreflang="ja" href="https://kamranweb.vercel.app/ja/services/llm-rag-development/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://kamranweb.vercel.app/services/llm-rag-development/"/>
+
+  </url>
+  <url>
+    <loc>https://kamranweb.vercel.app/ja/services/llm-rag-development/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kamranweb.vercel.app/services/llm-rag-development/"/><xhtml:link rel="alternate" hreflang="ja" href="https://kamranweb.vercel.app/ja/services/llm-rag-development/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://kamranweb.vercel.app/services/llm-rag-development/"/>
+
+  </url>
+  <url>
+    <loc>https://kamranweb.vercel.app/services/ai-automation/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kamranweb.vercel.app/services/ai-automation/"/><xhtml:link rel="alternate" hreflang="ja" href="https://kamranweb.vercel.app/ja/services/ai-automation/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://kamranweb.vercel.app/services/ai-automation/"/>
+
+  </url>
+  <url>
+    <loc>https://kamranweb.vercel.app/ja/services/ai-automation/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kamranweb.vercel.app/services/ai-automation/"/><xhtml:link rel="alternate" hreflang="ja" href="https://kamranweb.vercel.app/ja/services/ai-automation/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://kamranweb.vercel.app/services/ai-automation/"/>
+
+  </url>
+  <url>
+    <loc>https://kamranweb.vercel.app/services/web-development/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kamranweb.vercel.app/services/web-development/"/><xhtml:link rel="alternate" hreflang="ja" href="https://kamranweb.vercel.app/ja/services/web-development/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://kamranweb.vercel.app/services/web-development/"/>
+
+  </url>
+  <url>
+    <loc>https://kamranweb.vercel.app/ja/services/web-development/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kamranweb.vercel.app/services/web-development/"/><xhtml:link rel="alternate" hreflang="ja" href="https://kamranweb.vercel.app/ja/services/web-development/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://kamranweb.vercel.app/services/web-development/"/>
+
+  </url>
+  <url>
+    <loc>https://kamranweb.vercel.app/projects/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kamranweb.vercel.app/projects/"/><xhtml:link rel="alternate" hreflang="ja" href="https://kamranweb.vercel.app/ja/projects/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://kamranweb.vercel.app/projects/"/>
+
+  </url>
+  <url>
+    <loc>https://kamranweb.vercel.app/ja/projects/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kamranweb.vercel.app/projects/"/><xhtml:link rel="alternate" hreflang="ja" href="https://kamranweb.vercel.app/ja/projects/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://kamranweb.vercel.app/projects/"/>
+
+  </url>
+  <url>
+    <loc>https://kamranweb.vercel.app/research/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kamranweb.vercel.app/research/"/><xhtml:link rel="alternate" hreflang="ja" href="https://kamranweb.vercel.app/ja/research/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://kamranweb.vercel.app/research/"/>
+
+  </url>
+  <url>
+    <loc>https://kamranweb.vercel.app/ja/research/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kamranweb.vercel.app/research/"/><xhtml:link rel="alternate" hreflang="ja" href="https://kamranweb.vercel.app/ja/research/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://kamranweb.vercel.app/research/"/>
+
+  </url>
 </urlset>

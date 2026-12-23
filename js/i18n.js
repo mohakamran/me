@@ -13,6 +13,12 @@
 
     var dict = {
         en: {
+            'page.home': "Home",
+            'page.projects': "All 34 projects on one page",
+            'page.research': "Read more about my research",
+            'page.hire': "Details for recruiters",
+            'page.services': "All services",
+
             'wx.label': "Weather on this site",
             'wx.storm': "Storm",
             'wx.clear': "Clear",
@@ -176,7 +182,7 @@
             'phys.used': "used in",
             'phys.daily': "part of my regular toolkit",
             'cradle.hint': "Pull a ball and let go",
-            'port.title': "Portfolio",
+            'port.title': "AI and web project portfolio",
             'port.sub': "Every project I can show: AI apps, web apps, WordPress sites and front-end builds. Search, filter, or show only live ones.",
             'footer.social': "Follow my work",
             'footer.brand': 'Muhammad Kamran',
@@ -437,7 +443,7 @@
             'skills.ai': 'AI & Data',
 
             'work.eyebrow': 'Featured work',
-            'work.title': 'Selected <span class="grad-text">case studies</span>',
+            'work.title': "AI and full stack <span class=\"grad-text\">case studies</span>",
             'work.sub': "Mostly AI: private RAG assistants and LLM apps — plus the SaaS platforms that show the engineering behind them. Open any project for the full story.",
             'work.caseStudy': 'Read case study',
             'work.problem': 'Problem',
@@ -462,7 +468,7 @@
             'archive.viewLive': 'Visit site',
 
             'services.eyebrow': 'Services',
-            'services.title': 'How I can <span class="grad-text">help</span>',
+            'services.title': "AI and web development <span class=\"grad-text\">services</span>",
             'services.cta': 'Discuss a project',
             'services.s1.title': "LLM apps & RAG",
             'services.s1.desc': "AI assistants and document Q&A built on LLMs and retrieval-augmented generation — with citations, guardrails and tests, using OpenAI, LangChain and vector databases.",
@@ -657,6 +663,12 @@
         },
 
         ja: {
+            'page.home': "ホーム",
+            'page.projects': "全34件の一覧ページ",
+            'page.research': "研究の詳細を見る",
+            'page.hire': "採用担当者向けの詳細",
+            'page.services': "サービス一覧",
+
             'wx.label': "サイトの天気",
             'wx.storm': "雷雨",
             'wx.clear': "晴れ",
@@ -820,7 +832,7 @@
             'phys.used': "使用プロジェクト",
             'phys.daily': "日常的に使用しています",
             'cradle.hint': "ボールを引いて放してみてください",
-            'port.title': "制作実績",
+            'port.title': "AI・Webアプリの制作実績",
             'port.sub': "AIアプリ、Webアプリ、WordPressサイト、フロントエンド開発の全プロジェクトです。検索や絞り込みのほか、公開中のものだけの表示もできます。",
             'footer.social': "SNS・リンク",
             'footer.brand': 'ムハンマド・カムラン',
@@ -958,7 +970,7 @@
             'skills.rag': "RAG・ベクトル検索",
             'skills.llmDesc': "プロンプト・ツール・構造化出力",
             'skills.llm': "LLM・生成AI",
-            'meta.title': "ムハンマド・カムラン｜フルスタック＆AIエンジニア",
+            'meta.title': "ムハンマド・カムラン｜福岡のフルスタック＆AIエンジニア",
             'meta.description': "福岡県北九州市のフルスタックエンジニア、ムハンマド・カムランのポートフォリオ。Laravel・React・Next.js・Pythonで5年以上。現在はLLMアプリ・RAG・AI自動化を開発。制作実績34件、論文3本。",
 
             'a11y.skip': '本文へスキップ',
@@ -1081,7 +1093,7 @@
             'skills.ai': 'AI・データ',
 
             'work.eyebrow': '主な実績',
-            'work.title': '開発事例',
+            'work.title': "AI・Webアプリの開発事例",
             'work.sub': "中心はAIです。プライベートなRAGアシスタントやLLMアプリ。そして、それを支える開発力を示すSaaSも掲載しています。各プロジェクトの詳しい内容もご覧いただけます。",
             'work.caseStudy': '詳細を見る',
             'work.problem': '課題',
@@ -1106,7 +1118,7 @@
             'archive.viewLive': 'サイトを見る',
 
             'services.eyebrow': 'サービス',
-            'services.title': '<span class="grad-text">お手伝いできること</span>',
+            'services.title': "AI・Web開発で<span class=\"grad-text\">お手伝いできること</span>",
             'services.cta': '相談する',
             'services.s1.title': "LLMアプリ・RAG開発",
             'services.s1.desc': "LLMとRAG（検索拡張生成）を使ったAIアシスタントや文書Q&Aを開発します。OpenAI・LangChain・ベクトルデータベースを活用し、引用・ガードレール・テストまで備えます。",

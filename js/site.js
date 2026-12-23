@@ -89,9 +89,11 @@ document.addEventListener('DOMContentLoaded', function () {
 
   /* ---------- light and dark: the lamp ---------- */
   if (root.classList.contains('dark')) $('#bar').dataset.tone = 'light';
-  var lamp = $('.lamp'), beam = $('.beam'), sw = 0, sv = 0, swing = false, dark = root.classList.contains('dark');
-  function sway() { sv += (-38 * sw - 1.5 * sv) / 60; sw += sv / 60; lamp.style.transform = 'rotate(' + sw.toFixed(2) + 'deg)'; if (Math.abs(sw) + Math.abs(sv) > 0.08) requestAnimationFrame(sway); else { swing = false; lamp.style.transform = ''; } }
-  function push(v) { if (reduce) return; sv += v; if (!swing) { swing = true; requestAnimationFrame(sway); } }
+  var lamp = $('.lamp'), beam = $('.beam'), sw = 0, sv = 0, dark = root.classList.contains('dark');
+  // a real pendulum: pushes from clicks and hovers die away, and a slow, small swing (about 2 degrees, 6 seconds) always stays
+  function sway(now) { sv += (-38 * sw - 1.5 * sv) / 60; sw += sv / 60; lamp.style.transform = 'rotate(' + (sw + 2.1 * Math.sin(now / 955)).toFixed(3) + 'deg)'; requestAnimationFrame(sway); }
+  function push(v) { if (!reduce) sv += v; }
+  if (!reduce) requestAnimationFrame(sway);
   function aimBeam() { var w = lamp.offsetWidth, r = lamp.offsetLeft + w / 2; beam.style.setProperty('--bx', r + 'px'); beam.style.setProperty('--by', lamp.offsetHeight - 16 + 'px'); }
   var ropeWas = 0;
   function rope(y) {   // the cord pays out as you scroll down, so the lamp always hangs on a visible cable
@@ -188,7 +190,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
   /* ---------- photo slider: drifts left to right, can be dragged, stepped or paused ---------- */
   var slider = $('#slider'), sx = 0, loopW = 0, aim = null, stopped = false, over = false, grab = null, flick = 0;
+  var near = false; new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { near = true; o.disconnect(); loopStrip(); } }, { rootMargin: '900px 0px' }).observe(slider);
   function loopStrip() {
+    if (!near) return;
     $$('.clone', strip).forEach(function (c) { c.remove(); }); if (reduce) return; loopW = strip.scrollWidth + 18;
     $$('figure', strip).forEach(function (f) { var c = f.cloneNode(true); c.classList.add('clone'); c.setAttribute('aria-hidden', 'true'); $('button', c).tabIndex = -1; strip.appendChild(c); });
   }
@@ -336,6 +340,7 @@ document.addEventListener('DOMContentLoaded', function () {
   var clock = function () { $('#jst').textContent = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Tokyo', hour: '2-digit', minute: '2-digit' }).format(new Date()) + ' ' + t('footer.timezone'); }; setInterval(clock, 20000);
   document.addEventListener('langchange', function () {
     build(); refresh(); clock(); typing(); labText(); dirty = true;
+    $$('[data-page]').forEach(function (l) { l.setAttribute('href', (I18N.lang === 'ja' ? '/ja/' : '/') + l.dataset.page + '/'); });
     if (/^https?:/.test(location.protocol)) history.replaceState(null, '', (I18N.lang === 'ja' ? '/ja/' : '/') + location.hash);   // each language has its own address
   });
 
