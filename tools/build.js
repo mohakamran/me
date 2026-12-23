@@ -2,6 +2,7 @@
    Run after editing js/i18n.js, js/data.js, js/render.js or tools/template.html:   node tools/build.js
    Writes index.html (English) and ja/index.html (Japanese). */
 const fs = require('fs'), path = require('path'), vm = require('vm'), root = path.join(__dirname, '..'), read = f => fs.readFileSync(path.join(root, f), 'utf8');
+let list;
 const SITE = 'https://kamranweb.vercel.app/';
 for (const lang of ['en', 'ja']) {
   const w = { document: { documentElement: { getAttribute: () => lang, setAttribute() {} }, addEventListener() {}, querySelectorAll: () => [], querySelector: () => null } }; w.window = w;
@@ -15,9 +16,20 @@ for (const lang of ['en', 'ja']) {
   const vars = { lang, title: esc(t('meta.title')), desc: esc(t('meta.description')), url: lang === 'ja' ? SITE + 'ja/' : SITE, loc: lang === 'ja' ? 'ja_JP' : 'en_US', altloc: lang === 'ja' ? 'en_US' : 'ja_JP' };
   h = h.replace(/\{\{(\w+)\}\}/g, (m, k) => k in vars ? vars[k] : R[k]());
   const ld = JSON.parse(h.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
-  if (lang === 'ja') ld['@graph'].forEach(n => { if (n['@type'] === 'ProfilePage') { n['@id'] = SITE + 'ja/#page'; n.url = SITE + 'ja/'; n.inLanguage = 'ja'; n.name = t('meta.title'); } if (n['@type'] === 'FAQPage') { n.inLanguage = 'ja'; n.mainEntity = [1, 2, 3, 4, 5, 6].map(i => ({ '@type': 'Question', name: t('faq.q' + i), acceptedAnswer: { '@type': 'Answer', text: t('faq.a' + i) } })); } });
+  const root2 = lang === 'ja' ? SITE + 'ja/' : SITE;
+  ld['@graph'].forEach(n => {
+    if (n['@type'] === 'ProfilePage') { n['@id'] = lang === 'ja' ? SITE + 'ja/#page' : n['@id']; n.url = root2; n.inLanguage = lang; n.name = t('meta.title'); n.dateModified = new Date().toISOString().slice(0, 10); }
+    if (n['@type'] === 'FAQPage') { n.inLanguage = lang; n.mainEntity = [1, 2, 3, 4, 5, 6, 7].map(i => ({ '@type': 'Question', name: t('faq.q' + i), acceptedAnswer: { '@type': 'Answer', text: t('faq.a' + i) } })); }
+  });
+  ld['@graph'] = ld['@graph'].filter(n => n['@type'] !== 'ItemList'); ld['@graph'].push({ '@type': 'ItemList', '@id': root2 + '#case-studies', name: t('work.title').replace(/<[^>]+>/g, ''), itemListElement: w.SITE_DATA.featured.concat({ id: 'michi-driving-simulator', title: { en: 'MICHI 道 — Japanese Driving Simulator', ja: 'MICHI 道（日本の運転シミュレーター）' } }).map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: pick(p.title), url: root2 + 'projects/' + p.id + '/' })) });
   w.SITE_DATA.publications.forEach((p, i) => ld['@graph'].push(Object.assign({ '@type': 'ScholarlyArticle', '@id': SITE + '#paper-' + (i + 1), headline: p.title, name: p.title, inLanguage: 'en', author: p.authors.map((a, j) => j ? { '@type': 'Person', name: a } : { '@id': SITE + '#person' }), isPartOf: { '@type': 'PublicationEvent', name: p.venue.en } }, p.status === 'published' ? { datePublished: p.date } : {}, p.desc ? { abstract: p.desc.en } : {}, p.doi ? { sameAs: 'https://doi.org/' + p.doi, identifier: 'https://doi.org/' + p.doi } : {})));
   h = h.replace(/(<script type="application\/ld\+json">)[\s\S]*?(<\/script>)/, (m, a, z) => a + JSON.stringify(ld) + z);
   const out = lang === 'ja' ? 'ja/index.html' : 'index.html'; fs.mkdirSync(path.join(root, path.dirname(out)), { recursive: true }); fs.writeFileSync(path.join(root, out), h);
   console.log(out, (h.length / 1024).toFixed(0) + ' KB', miss.size ? 'MISSING: ' + [...miss] : 'all text found');
+  list = require('./pages.js')({ lang, t, pick, esc, R, data: w.SITE_DATA, SITE, write: (f, h) => { fs.mkdirSync(path.join(root, path.dirname(f)), { recursive: true }); fs.writeFileSync(path.join(root, f), h); } });
 }
+/* sitemap: home and every project, each with its language pair */
+const day = new Date().toISOString().slice(0, 10), alt = p => `<xhtml:link rel="alternate" hreflang="en" href="${SITE + p}"/><xhtml:link rel="alternate" hreflang="ja" href="${SITE}ja/${p}"/><xhtml:link rel="alternate" hreflang="x-default" href="${SITE + p}"/>`;
+const u = (loc, p, imgs) => `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${day}</lastmod>\n    ${alt(p)}\n${imgs.map(i => `    <image:image><image:loc>${SITE + i}</image:loc></image:image>`).join('\n')}\n  </url>\n`, homeImgs = ['img/kamran-portrait.webp'].concat(list.map(p => p.image));
+fs.writeFileSync(path.join(root, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + u(SITE, '', homeImgs) + u(SITE + 'ja/', '', homeImgs) + list.map(p => { const f = 'projects/' + p.id + '/', im = [p.image].concat(p.image2 || []); return u(SITE + f, f, im) + u(SITE + 'ja/' + f, f, im); }).join('') + '</urlset>\n');
+console.log('sitemap', 2 + list.length * 2, 'pages');

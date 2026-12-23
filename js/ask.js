@@ -30,7 +30,7 @@
     D.featured.forEach(function (p) { seen[p.id] = 1; docs.push({ kind: 0, id: p.id, title: p.title, text: p.summary, head: two(p.title) + ' ' + two(p.label) + ' ' + p.stack.join(' '), body: two(p.summary) + ' ' + p.highlights.map(two).join(' ') + ' ' + p.category }); });
     D.archive.forEach(function (p) { docs.push({ kind: 1, url: p.live || p.github, title: p.title, text: p.desc, head: two(p.title) + ' ' + p.tags.join(' '), body: two(p.desc) + ' ' + p.category }); });
     D.publications.forEach(function (p) { docs.push({ kind: 2, url: '#publications', title: { en: p.title, ja: p.titleJa }, text: p.desc, head: p.title + ' ' + p.titleJa + ' paper research 論文 研究', body: two(p.desc) + ' ' + two(p.venue) }); });
-    [1, 2, 3, 4, 5, 6].forEach(function (i) { var g = function (k) { return I.t(k); }; docs.push({ kind: 3, url: '#faq', key: i, head: o.both('faq.q' + i), body: o.both('faq.a' + i) }); });
+    [1, 2, 3, 4, 5, 6, 7].forEach(function (i) { var g = function (k) { return I.t(k); }; docs.push({ kind: 3, url: '#faq', key: i, head: o.both('faq.q' + i), body: o.both('faq.a' + i) }); });
     var find = index(docs), cv = o.canvas, x = cv.getContext('2d'), W = 0, H = 0, hits = [], q = null, on = false, tm = 0, last = 0, hover = null;
     var COL = ['#ff8f75', '#ffffff', '#f6bd1b', '#6fd3a6'], count = [0, 0, 0, 0], tot = [0, 0, 0, 0]; docs.forEach(function (d) { tot[d.kind]++; });
     docs.forEach(function (d) { var i = count[d.kind]++, u = (i + 0.6) / tot[d.kind], arm = d.kind * Math.PI / 2, a = arm + u * 2.1; d.r = 0.2 + u * 0.72; d.a = a; d.tw = i * 1.7; });
