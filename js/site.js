@@ -122,7 +122,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   /* ---------- hand cursor: the fingertip is the click point; it presses down and leaves a ring on click ---------- */
   if (!reduce && matchMedia('(hover:hover) and (pointer:fine)').matches) (function () {
-    var c = $('#cursor'), tops = '';
+    var c = $('#cursor'), tops = '', down = 0, up = 0;
     function lift() {   // stay above dialogs, which live in the browser's top layer
       if (!c.showPopover) return; var k = $$('dialog[open]').map(function (d) { return d.id; }).join(); if (k === tops && c.matches(':popover-open')) return; tops = k; if (c.matches(':popover-open')) c.hidePopover(); c.showPopover();
     }
@@ -134,10 +134,10 @@ document.addEventListener('DOMContentLoaded', function () {
     }, { passive: true });
     root.addEventListener('pointerleave', function () { c.classList.remove('on'); });
     addEventListener('pointerdown', function (e) {
-      if (e.pointerType !== 'mouse' || e.button || !c.classList.contains('on')) return; c.classList.add('tap');
+      if (e.pointerType !== 'mouse' || e.button || !c.classList.contains('on')) return; clearTimeout(up); down = performance.now(); c.classList.remove('tap'); void c.offsetWidth; c.classList.add('tap');
       var r = document.createElement('i'); r.className = 'ring'; c.appendChild(r); r.addEventListener('animationend', function () { r.remove(); });
     });
-    ['pointerup', 'pointercancel', 'dragend', 'blur'].forEach(function (n) { addEventListener(n, function () { c.classList.remove('tap'); }); });
+    ['pointerup', 'pointercancel', 'dragend', 'blur'].forEach(function (n) { addEventListener(n, function () { clearTimeout(up); up = setTimeout(function () { c.classList.remove('tap'); }, Math.max(0, 230 - (performance.now() - down))); }); });
     // main buttons lean a little towards the hand, and service cards light up under it
     $$('.acts .btn,.f-cta .btn').forEach(function (b) {
       b.addEventListener('pointermove', function (e) { var r = b.getBoundingClientRect(); b.style.translate = ((e.clientX - r.left - r.width / 2) * 0.12).toFixed(1) + 'px ' + ((e.clientY - r.top - r.height / 2) * 0.18).toFixed(1) + 'px'; });
@@ -157,7 +157,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (e.target.id === 'faq' && !reduce) { clearInterval(timer); if (e.isIntersecting) { from = performance.now(); tick(); timer = setInterval(tick, 250); } else mark(-1); }
       });
     }, { threshold: 0.15 });
-    function find() { see.disconnect(); $$('.offers article,.hangs,#faq').forEach(function (e) { see.observe(e); }); }
+    function find() { see.disconnect(); $$('.offers article,.hangs,.proc,.ride,#faq').forEach(function (e) { see.observe(e); }); }
     find(); document.addEventListener('langchange', function () { setTimeout(find); });
   })();
 

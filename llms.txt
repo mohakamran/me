@@ -35,7 +35,7 @@ Email: mohammadkamran1515@gmail.com
 - [LearnFlow AI](https://github.com/mohakamran/LearnFlow): GPT-4o turns a learning goal into a step-by-step roadmap (Laravel 12 API, React 19, Docker).
 
 ## Spotlight project
-- [MICHI 道 Japanese Driving Simulator](https://github.com/mohakamran/michi-driving-simulator) — live at https://michi-driving-sim.vercel.app (no-install download at /downloads): open-source, browser-based 3-D driving simulator set in Japan (React 19, TypeScript, three.js / React Three Fiber). Cars, motorbikes (50–1300 cc) and e-bikes; driving-school course and a living town; 'Test my driving' graded A+ to F; instructor lessons, missions, Japanese signals with right-turn arrows and push-button crossings; 120 Hz physics and 20 Hz telemetry with CSV export for research. On the portfolio: https://kamranweb.vercel.app/#spotlight
+- [MICHI 道 Japanese Driving Simulator](https://github.com/mohakamran/michi-driving-simulator) — live at https://michi-driving-sim.vercel.app (Windows and Mac apps at /downloads): open-source, browser-based 3-D driving simulator set in Japan (React 19, TypeScript, three.js / React Three Fiber). Four maps (driving school, town, mega city, countryside); 20 vehicles: cars, motorbikes (50–1300 cc) and e-bikes; 22 instructor lessons, 15 timed missions, Japanese signals with right-turn arrows and push-button crossings; 120 Hz physics and 20 Hz telemetry with CSV export for research. On the portfolio: https://kamranweb.vercel.app/#spotlight
 
 ## More AI projects
 - [CVInsight](https://github.com/mohakamran/cvinsight-ai-resume-analyzer), [AceHire](https://github.com/mohakamran/acehire), [Sakura Learn](https://github.com/mohakamran/sakura-learn), [AI Engineering Academy](https://github.com/mohakamran/ai-engineering-academy)
