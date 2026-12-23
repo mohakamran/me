@@ -214,13 +214,14 @@ document.addEventListener('DOMContentLoaded', function () {
   // the red highlight in the header slides to the current section, or softly to whatever is hovered
   var dock = $('.dock'), here = '';
   function glideTo() {
-    var cur = $$('.dk>a').filter(function (a) { return here && a.dataset.for.split(' ').indexOf(here) > -1; })[0];
-    $$('.dk>a').forEach(function (a) { a.classList.toggle('at', a === cur && !(hot && hot !== cur)); });
+    var cur = $$('.dock .dk>a').filter(function (a) { return here && a.dataset.for.split(' ').indexOf(here) > -1; })[0];
+    $$('.dock .dk>a').forEach(function (a) { a.classList.toggle('at', a === cur && !(hot && hot !== cur)); });
     var a = hot || cur; if (!a || !glide.offsetParent) { glide.classList.remove('on'); return; }
     glide.style.setProperty('--x', a.parentNode.offsetLeft + 'px'); glide.style.setProperty('--w', a.offsetWidth + 'px'); glide.classList.add('on'); glide.classList.toggle('soft', a !== cur);
   }
   $$('#nav>a').forEach(function (a, i) { a.style.setProperty('--i', i); });
-  $$('.dk').forEach(function (d) { d.addEventListener('pointerenter', function () { dock.classList.remove('shut'); hot = d.firstElementChild; glideTo(); }); });
+  $$('.dock .dk').forEach(function (d) { d.addEventListener('pointerenter', function () { dock.classList.remove('shut'); hot = d.firstElementChild; glideTo(); }); });
+  new ResizeObserver(function () { glideTo(); }).observe(dock);   // keep the highlight on its item when the font or language changes its width
   dock.addEventListener('pointerleave', function () { hot = null; glideTo(); }); dock.addEventListener('focusin', function () { dock.classList.remove('shut'); });
   dock.addEventListener('click', function (e) { if (e.target.closest('a')) { dock.classList.add('shut'); document.activeElement.blur(); } });
 
