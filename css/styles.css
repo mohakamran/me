@@ -1744,7 +1744,7 @@ a.cert-badge:hover, .cert-badge-main:hover { border-color: var(--accent); transf
 
 
 /* ---------- Rolling odometer digits (js/counters.js) ---------- */
-.odo { display: inline-flex; --odo-h: 1.3em; }
+.odo { display: inline-flex; --odo-h: 1.1em; }
 .odo-digit { display: inline-block; height: var(--odo-h); overflow: hidden; line-height: var(--odo-h); }
 .odo-strip { display: block; transform: translateY(0); }
 .odo-strip > span {
@@ -1764,6 +1764,13 @@ a.cert-badge:hover, .cert-badge-main:hover { border-color: var(--accent); transf
 .odo-reset .odo-strip { transition: none !important; transform: translateY(0) !important; }
 .stat-num .odo, .pub-stats strong .odo { vertical-align: bottom; }
 .pub-stats strong { display: inline-flex; }
+/* A box with background-clip: text also paints the strip's starting "0" (it ignores the strip's
+   transform), which showed as a stray mark. So the digits and suffix carry the gradient, not the box. */
+.stats .stat .stat-num:has(.odo), .pub-stats strong:has(.odo) { background: none; }
+.stats .stat .stat-num .stat-suffix, .stats .stat .odo-strip > span {
+    background: linear-gradient(90deg, var(--h, var(--accent-1)), color-mix(in srgb, var(--h, var(--accent-2)) 60%, var(--accent-2)));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+}
 
 /* ---------- Split letters (js/text-fx.js) ---------- */
 .split .wd { display: inline-block; white-space: nowrap; }
@@ -2461,7 +2468,7 @@ a.cert-badge:hover, .cert-badge-main:hover { border-color: var(--accent); transf
 .cs-info h3 { font-size: clamp(1.35rem, 1.1rem + 1.1vw, 2rem); line-height: 1.2; }
 .cs-summary { color: var(--text-muted); font-size: 1rem; }
 .cs-metric { display: flex; align-items: baseline; gap: 10px; }
-.cs-metric strong { font-family: var(--font-display); font-size: 2.4rem; font-weight: 800; line-height: 1; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.cs-metric strong { padding: 0.06em; margin: -0.06em; font-family: var(--font-display); font-size: 2.4rem; font-weight: 800; line-height: 1; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .cs-metric span { font-size: 0.9rem; font-weight: 600; color: var(--text-muted); }
 .cs-highlights { display: grid; gap: 8px; }
 .cs-highlights li { display: grid; grid-template-columns: 22px 1fr; gap: 8px; align-items: start; font-size: 0.94rem; color: var(--text); }
@@ -3654,7 +3661,7 @@ a.fct-item { padding-block: 8px; margin-block: -4px; }
 
 /* Spotlight badge sits top-left so it never covers the video controls */
 .spot-frame .video-badge { top: 12px; bottom: auto; }
-.spot-stats strong .odo { font-size: inherit; }
+.spot-stats strong span { font-size: inherit; font-weight: inherit; color: inherit; line-height: inherit; }
 
 
 /* My journey: an orbit ring (with a satellite) circles the selected stop */

@@ -33,9 +33,12 @@
             if (byUser) {
                 // pause after a click, then carry on from the picked stop
                 stop(); clearTimeout(resumeT); resumeT = setTimeout(start, 9000);
-                // keep the picked stop in view on phones (horizontal scroller)
-                var sc = root.querySelector('.jr-scroll');
-                if (sc.scrollWidth > sc.clientWidth) stops[sel].scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest', inline: 'center' });
+            }
+            // phones: slide the row (not the page) so the current stop stays in view, on click and auto-play
+            var sc = root.querySelector('.jr-scroll');
+            if (sc.scrollWidth > sc.clientWidth) {
+                var li = stops[sel].parentNode, b = sc.getBoundingClientRect(), r = li.getBoundingClientRect();
+                sc.scrollTo({ left: sc.scrollLeft + r.left - b.left - (b.width - r.width) / 2, behavior: reduce ? 'auto' : 'smooth' });
             }
         }
         function stop() { if (timer) { clearInterval(timer); timer = null; } }
