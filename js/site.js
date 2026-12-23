@@ -72,6 +72,7 @@ document.addEventListener('DOMContentLoaded', function () {
   try { var kept = JSON.parse(localStorage.getItem('km-tint') || 'null'); if (kept && /^#[0-9a-f]{6}$/i.test(kept.h)) setTintColor(kept.h); } catch (e) {}
 
   /* ---------- light and dark: the lamp ---------- */
+  if (root.classList.contains('dark')) $('#bar').dataset.tone = 'light';
   var lamp = $('.lamp'), beam = $('.beam'), sw = 0, sv = 0, swing = false, dark = root.classList.contains('dark');
   function sway() { sv += (-38 * sw - 1.5 * sv) / 60; sw += sv / 60; lamp.style.transform = 'rotate(' + sw.toFixed(2) + 'deg)'; if (Math.abs(sw) + Math.abs(sv) > 0.08) requestAnimationFrame(sway); else { swing = false; lamp.style.transform = ''; } }
   function push(v) { if (reduce) return; sv += v; if (!swing) { swing = true; requestAnimationFrame(sway); } }
@@ -80,7 +81,12 @@ document.addEventListener('DOMContentLoaded', function () {
     dark = on; root.classList.toggle('dark', on); lamp.setAttribute('aria-pressed', on); if (save) { try { localStorage.setItem('km-mode', on ? 'dark' : 'light'); } catch (e) {} push(on ? 95 : -95); beam.classList.remove('flick'); if (on) { void beam.offsetWidth; beam.classList.add('flick'); } }
     aimBeam(); if (bridge) bridge.setDark(on); overEl = null; dirty = true;
   }
-  lamp.addEventListener('click', function () { setMode(!dark, true); }); lamp.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') push(28); }); addEventListener('resize', aimBeam);
+  var tip = $('.lamp-tip'), tipT = 0, known = false; try { known = !!localStorage.getItem('km-mode'); } catch (e) {}
+  function hideTip() { clearTimeout(tipT); tip.classList.remove('on'); }
+  function showTip() { if (known) return; if ($('dialog[open]') || root.classList.contains('menu') || scrollY > innerHeight * 0.5) { tipT = setTimeout(showTip, 1500); return; } tip.classList.add('on'); push(45); tipT = setTimeout(hideTip, 9000); }
+  tipT = setTimeout(showTip, 3500);
+  function flip() { known = true; hideTip(); setMode(!dark, true); }
+  tip.addEventListener('click', flip); lamp.addEventListener('click', flip); lamp.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') push(28); }); addEventListener('resize', aimBeam);
 
   /* ---------- rocket cursor: always points the same way, nose = click point; lifts off on click ---------- */
   if (!reduce && matchMedia('(hover:hover) and (pointer:fine)').matches) (function () {

@@ -13,6 +13,9 @@
 
     var dict = {
         en: {
+            'mode.tipDark': "Tap the lamp for dark mode",
+            'mode.tipLight': "Tap the lamp for light mode",
+
             'mode.aria': "Switch light and dark",
             'tint.short': "Colours",
 
@@ -605,6 +608,9 @@
         },
 
         ja: {
+            'mode.tipDark': "電球を押すとダークモード",
+            'mode.tipLight': "電球を押すとライトモード",
+
             'mode.aria': "ライト／ダークの切り替え",
             'tint.short': "カラー",
 
