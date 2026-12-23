@@ -13,7 +13,8 @@
 
     var dict = {
         en: {
-            'wx.label': "Weather over the bridge",
+            'wx.label': "Weather on this site",
+            'wx.storm': "Storm",
             'wx.clear': "Clear",
             'wx.rain': "Rain",
             'wx.snow': "Snow",
@@ -656,7 +657,8 @@
         },
 
         ja: {
-            'wx.label': "橋の天気",
+            'wx.label': "サイトの天気",
+            'wx.storm': "雷雨",
             'wx.clear': "晴れ",
             'wx.rain': "雨",
             'wx.snow': "雪",

@@ -81,11 +81,11 @@ document.addEventListener('DOMContentLoaded', function () {
   function labText() { brake.refresh(); $('#vowel-say').textContent = fill(t('try.v' + vSay[0]), vSay[1]); } labText();
 
   /* ---------- weather over the bridge ---------- */
-  var air = Weather.init($('#weather'), { reduce: reduce }), sky = 'clear';
-  function setSky(k, save) { sky = k; air.set(k); root.dataset.sky = k; $$('[data-sky]:not(html,[data-sky=night])').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.sky === k); }); if (save) { try { localStorage.setItem('km-sky', k); } catch (e) {} } }
+  var air = Weather.init($('#weather'), { reduce: reduce, bands: function () { return (zones = zones || $$('main>[data-tone],footer')).map(function (e) { var r = e.getBoundingClientRect(); return { t: r.top, b: r.bottom, k: e.matches('.window') ? 0 : !dark && e.dataset.tone === 'dark' ? 1 : 2 }; }).filter(function (z) { return z.b > 0 && z.t < innerHeight; }); } }), zones, sky = 'clear';
+  function setSky(k, save) { sky = k; air.set(k); root.dataset.sky = k; $('#top').dataset.tone = k === 'storm' ? 'light' : 'dark'; overEl = null; dirty = true; $$('[data-sky]:not(html,[data-sky=night])').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.sky === k); }); if (save) { try { localStorage.setItem('km-sky', k); } catch (e) {} } }
   $$('.wx button').forEach(function (b) { b.addEventListener('click', function () { if (b.dataset.sky === 'night') flip(); else { setSky(b.dataset.sky, true); var r = b.getBoundingClientRect(); air.burst(r.left + r.width / 2, r.top); } }); });
-  addEventListener('pointerdown', function (e) { if (e.target.closest && e.target.closest('.window') && !e.target.closest('a,button,input,textarea,form')) air.burst(e.clientX, e.clientY); });
-  try { var wasSky = localStorage.getItem('km-sky'); if (/^(rain|snow|sakura)$/.test(wasSky)) setSky(wasSky); } catch (e) {}
+  addEventListener('pointerdown', function (e) { if (e.target.closest && e.target.closest('main') && !e.target.closest('a,button,input,textarea,select,form,label,summary,canvas,dialog')) air.burst(e.clientX, e.clientY); });
+  try { var wasSky = localStorage.getItem('km-sky'); if (/^(rain|storm|snow|sakura)$/.test(wasSky)) setSky(wasSky); } catch (e) {}
 
   /* ---------- light and dark: the lamp ---------- */
   if (root.classList.contains('dark')) $('#bar').dataset.tone = 'light';
@@ -99,12 +99,12 @@ document.addEventListener('DOMContentLoaded', function () {
   }
   function setMode(on, save) {
     dark = on; root.classList.toggle('dark', on); lamp.setAttribute('aria-pressed', on); if (save) { try { localStorage.setItem('km-mode', on ? 'dark' : 'light'); } catch (e) {} push(on ? 95 : -95); beam.classList.remove('flick'); if (on) { void beam.offsetWidth; beam.classList.add('flick'); } }
-    $('.wx [data-sky=night]').setAttribute('aria-pressed', on); aimBeam(); if (bridge) bridge.setDark(on); overEl = null; dirty = true;
+    $$('.wx [data-sky=night]').forEach(function (b) { b.setAttribute('aria-pressed', on); }); aimBeam(); if (bridge) bridge.setDark(on); overEl = null; dirty = true;
   }
   var tip = $('.lamp-tip'), tipT = 0, known = false; try { known = !!localStorage.getItem('km-mode'); } catch (e) {}
   function hideTip() { clearTimeout(tipT); tip.classList.remove('on'); }
   function showTip() { if (known) return; if ($('dialog[open]') || root.classList.contains('menu') || scrollY > innerHeight * 0.5) { tipT = setTimeout(showTip, 1500); return; } tip.classList.add('on'); push(45); tipT = setTimeout(hideTip, 9000); }
-  $('.wx [data-sky=night]').setAttribute('aria-pressed', dark); tipT = setTimeout(showTip, 3500);
+  $$('.wx [data-sky=night]').forEach(function (b) { b.setAttribute('aria-pressed', dark); }); tipT = setTimeout(showTip, 3500);
   function flip() { known = true; hideTip(); setMode(!dark, true); }
   tip.addEventListener('click', flip); lamp.addEventListener('click', flip); lamp.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') push(28); }); addEventListener('resize', aimBeam);
 
@@ -293,7 +293,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var view = null, p = 0, best = 0;
     wins.forEach(function (w) { var r = w.getBoundingClientRect(), vis = Math.min(vh, r.bottom) - Math.max(0, r.top); if (vis > best) { best = vis; view = w.dataset.view; p = view === 'journey' ? clamp(-r.top / (r.height - vh)) : view === 'hero' ? clamp(-r.top / r.height) : clamp((vh - r.top) / r.height); } });
     if (view === 'journey') { goStop(Math.min(5, Math.round(p * 5))); $$('.route button').forEach(function (b, i) { b.style.setProperty('--f', clamp(p * 5 - i + 0.5)); }); }
-    if (view && !document.hidden) air.tick(dt);
+    if (!document.hidden) air.tick(dt);
     if (view && bridge && !document.hidden && (!reduce || moved || dirty)) bridge.render(view, p, reduce ? 0 : dt);
     dirty = false;
   }
