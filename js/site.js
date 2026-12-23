@@ -157,7 +157,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (e.target.id === 'faq' && !reduce) { clearInterval(timer); if (e.isIntersecting) { from = performance.now(); tick(); timer = setInterval(tick, 250); } else mark(-1); }
       });
     }, { threshold: 0.15 });
-    function find() { see.disconnect(); $$('.offers article,.hangs,.proc,.ride,#faq').forEach(function (e) { see.observe(e); }); }
+    function find() { see.disconnect(); $$('.offers article,.proc,.ride,#faq').forEach(function (e) { see.observe(e); }); }
     find(); document.addEventListener('langchange', function () { setTimeout(find); });
   })();
 
@@ -278,7 +278,9 @@ document.addEventListener('DOMContentLoaded', function () {
     route.style.setProperty('--f', f.toFixed(4)); var a = route.getPointAtLength(LEN * f), b = route.getPointAtLength(Math.min(LEN, LEN * f + 2)), c = route.getPointAtLength(Math.max(0, LEN * f - 2));
     ship.setAttribute('transform', 'translate(' + a.x.toFixed(1) + ' ' + a.y.toFixed(1) + ') rotate(' + (Math.atan2(b.y - c.y, b.x - c.x) * 57.3).toFixed(1) + ') scale(' + (innerWidth < 700 ? 1.7 : 1.15) + ')');
   }
+  var hangs = $('.hangs');
   function scenes() {
+    var h = hangs.getBoundingClientRect(); if (!reduce) hangs.style.setProperty('--b', clamp((vh * 0.96 - h.top) / (vh * 0.5)).toFixed(4));   // the stats bridge builds on the way down and un-builds on the way up
     var r = flight.getBoundingClientRect(); if (r.top < vh * 1.2 && r.bottom > -100) fly(reduce ? 1 : clamp((vh * 0.92 - r.top) / (vh * 0.62)));
     r = roles.getBoundingClientRect(); if (!reduce && r.top < vh * 1.2 && r.bottom > -100) { roles.style.setProperty('--t', clamp((vh * 0.62 - r.top) / r.height).toFixed(4)); $$('.role').forEach(function (e) { e.classList.toggle('lit', e.getBoundingClientRect().top < vh * 0.6); }); }
   }
