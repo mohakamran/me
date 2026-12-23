@@ -60,7 +60,7 @@ document.addEventListener('DOMContentLoaded', function () {
     dirty = true;
   }
   function tints(on) { panel.classList.toggle('on', on); tab.setAttribute('aria-expanded', on); if (on) ($('[aria-checked=true]', panel) || $('.x', panel)).focus({ preventScroll: true }); else if (panel.contains(document.activeElement)) tab.focus({ preventScroll: true }); }
-  $('[data-tint-open]').addEventListener('click', function () { menu(false); tints(true); });
+  $$('[data-tint-open]').forEach(function (b) { b.addEventListener('click', function () { menu(false); tints(true); }); });
   tab.addEventListener('click', function () { tints(!panel.classList.contains('on')); }); $('[data-tint-x]').addEventListener('click', function () { tints(false); });
   $$('[data-tint]').forEach(function (b) { b.addEventListener('click', function () { setTintColor(b.dataset.tint, true); }); });
   $('.rib.any input').addEventListener('input', function () { setTintColor(this.value, true); });
@@ -68,7 +68,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (!panel.classList.contains('on')) return; if (e.key === 'Escape') return tints(false);
     var L = $$('[data-tint]'), i = L.indexOf(document.activeElement), d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (d && i > -1) { e.preventDefault(); i = (i + d + L.length) % L.length; L[i].focus(); setTintColor(L[i].dataset.tint, true); }
   });
-  document.addEventListener('pointerdown', function (e) { if (panel.classList.contains('on') && !e.target.closest('#tints,.tint')) tints(false); });
+  document.addEventListener('pointerdown', function (e) { if (panel.classList.contains('on') && !e.target.closest('#tints,.tint,[data-tint-open]')) tints(false); });
   try { var kept = JSON.parse(localStorage.getItem('km-tint') || 'null'); if (kept && /^#[0-9a-f]{6}$/i.test(kept.h)) setTintColor(kept.h); } catch (e) {}
 
   /* ---------- research demos ---------- */
@@ -84,15 +84,15 @@ document.addEventListener('DOMContentLoaded', function () {
   var air = Weather.init($('#weather'), { reduce: reduce, bands: function () { return (zones = zones || $$('main>[data-tone],footer')).map(function (e) { var r = e.getBoundingClientRect(); return { t: r.top, b: r.bottom, k: e.matches('.window') ? 0 : !dark && e.dataset.tone === 'dark' ? 1 : 2 }; }).filter(function (z) { return z.b > 0 && z.t < innerHeight; }); } }), zones, sky = 'clear';
   function ends() { ['#contact', 'footer'].forEach(function (s) { $(s).dataset.tone = root.classList.contains('dark') || sky === 'storm' ? 'light' : 'dark'; }); }   // the last two scenes are day or night like the hero
   function setSky(k, save) { sky = k; air.set(k); root.dataset.sky = k; $('#top').dataset.tone = k === 'storm' ? 'light' : 'dark'; ends(); overEl = null; dirty = true; $$('[data-sky]:not(html,[data-sky=night])').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.sky === k); }); if (save) { try { localStorage.setItem('km-sky', k); } catch (e) {} } }
-  $$('.wx button').forEach(function (b) { b.addEventListener('click', function () { if (b.dataset.sky === 'night') flip(); else { setSky(b.dataset.sky, true); var r = b.getBoundingClientRect(); air.burst(r.left + r.width / 2, r.top); } }); });
+  $$('.wx [data-sky]').forEach(function (b) { b.addEventListener('click', function () { if (b.dataset.sky === 'night') flip(); else { setSky(b.dataset.sky, true); var r = b.getBoundingClientRect(); air.burst(r.left + r.width / 2, r.top); } }); });
   addEventListener('pointerdown', function (e) { if (e.target.closest && e.target.closest('main') && !e.target.closest('a,button,input,textarea,select,form,label,summary,canvas,dialog')) air.burst(e.clientX, e.clientY); });
   try { var wasSky = localStorage.getItem('km-sky'); if (/^(rain|storm|snow|sakura)$/.test(wasSky)) setSky(wasSky); } catch (e) {}
 
   /* ---------- light and dark: the lamp ---------- */
   ends(); if (root.classList.contains('dark')) $('#bar').dataset.tone = 'light';
-  var lamp = $('.lamp'), beam = $('.beam'), sw = 0, sv = 0, dark = root.classList.contains('dark');
+  var lamp = $('.lamp'), bulb = $('svg', lamp), beam = $('.beam'), sw = 0, sv = 0, dark = root.classList.contains('dark');
   // a real pendulum: pushes from clicks and hovers die away, and a slow, small swing (about 2 degrees, 6 seconds) always stays
-  function sway(now) { sv += (-38 * sw - 1.5 * sv) / 60; sw += sv / 60; lamp.style.transform = 'rotate(' + (sw + 2.1 * Math.sin(now / 955)).toFixed(3) + 'deg)'; requestAnimationFrame(sway); }
+  function sway(now) { sv += (-38 * sw - 1.5 * sv) / 60; sw += sv / 60; bulb.style.transform = 'rotate(' + (sw + 2.1 * Math.sin(now / 955)).toFixed(3) + 'deg)'; requestAnimationFrame(sway); }
   function push(v) { if (!reduce) sv += v; }
   if (!reduce) requestAnimationFrame(sway);
   function aimBeam() { var w = lamp.offsetWidth, r = lamp.offsetLeft + w / 2; beam.style.setProperty('--bx', r + 'px'); beam.style.setProperty('--by', lamp.offsetHeight - 16 + 'px'); }
@@ -111,24 +111,54 @@ document.addEventListener('DOMContentLoaded', function () {
   function flip() { known = true; hideTip(); setMode(!dark, true); }
   tip.addEventListener('click', flip); lamp.addEventListener('click', flip); lamp.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') push(28); }); addEventListener('resize', aimBeam);
 
-  /* ---------- rocket cursor: always points the same way, nose = click point; lifts off on click ---------- */
+  /* ---------- buttons and links answer the touch: a wave spreads from the exact point (mouse and phone) ---------- */
+  if (!reduce) addEventListener('pointerdown', function (e) {
+    var el = !e.button && e.target.closest && e.target.closest('a,button,summary,[role=button]'); if (!el || el.disabled || el.matches('.lamp,.lamp-tip')) return;
+    var r = el.getBoundingClientRect(), box = document.createElement('span'), w = document.createElement('i'), x = e.clientX - r.left, y = e.clientY - r.top, R = Math.hypot(Math.max(x, r.width - x), Math.max(y, r.height - y)), cs = getComputedStyle(el);
+    box.className = 'tapw'; box.style.cssText = 'left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px;border-radius:' + (parseFloat(cs.borderTopLeftRadius) ? cs.borderRadius : '6px') + ';color:' + cs.color;
+    w.style.cssText = 'left:' + (x - R) + 'px;top:' + (y - R) + 'px;width:' + R * 2 + 'px;height:' + R * 2 + 'px'; box.appendChild(w); (el.closest('dialog') || document.body).appendChild(box);
+    setTimeout(function () { box.remove(); }, 750);
+  }, { passive: true });
+
+  /* ---------- hand cursor: the fingertip is the click point; it presses down and leaves a ring on click ---------- */
   if (!reduce && matchMedia('(hover:hover) and (pointer:fine)').matches) (function () {
-    var c = $('#cursor'), svg = $('svg', c), TILT = -32, moved = 0, air = 0, tops = '', idle = 0; svg.style.transform = 'rotate(' + TILT + 'deg)';
+    var c = $('#cursor'), tops = '';
     function lift() {   // stay above dialogs, which live in the browser's top layer
       if (!c.showPopover) return; var k = $$('dialog[open]').map(function (d) { return d.id; }).join(); if (k === tops && c.matches(':popover-open')) return; tops = k; if (c.matches(':popover-open')) c.hidePopover(); c.showPopover();
     }
     if (c.showPopover) c.popover = 'manual';
     addEventListener('pointermove', function (e) {
-      if (e.pointerType !== 'mouse') { c.classList.remove('on'); root.classList.remove('rocket'); return; }
-      root.classList.add('rocket'); lift(); var el = e.target.closest ? e.target : document.body; c.style.transform = 'translate(' + e.clientX + 'px,' + e.clientY + 'px)';
-      c.classList.toggle('on', !el.closest('input,textarea,select,iframe')); c.classList.toggle('hot', !!el.closest('a,button,summary,[role=button],.pend')); c.classList.add('go'); clearTimeout(idle); idle = setTimeout(function () { c.classList.remove('go'); }, 160);
+      if (e.pointerType !== 'mouse') { c.classList.remove('on'); root.classList.remove('hand'); return; }
+      root.classList.add('hand'); lift(); var el = e.target.closest ? e.target : document.body; c.style.transform = 'translate(' + e.clientX + 'px,' + e.clientY + 'px)';
+      c.classList.toggle('on', !el.closest('input,textarea,select,iframe')); c.classList.toggle('hot', !!el.closest('a,button,summary,label,[role=button]')); c.classList.toggle('drag', !!el.closest('.slider,.pend,#lab,#orbit') && !el.closest('a,button'));
     }, { passive: true });
     root.addEventListener('pointerleave', function () { c.classList.remove('on'); });
     addEventListener('pointerdown', function (e) {
-      if (e.pointerType !== 'mouse' || e.button || air > 3 || !c.classList.contains('on') || e.target.closest('canvas,.slider,.cradle')) return;
-      var s = svg.cloneNode(true), r = TILT / 57.2958, at = function (d, k) { return 'translate(' + Math.sin(r) * d + 'px,' + -Math.cos(r) * d + 'px) rotate(' + TILT + 'deg) scale(' + k + ')'; }; s.setAttribute('class', 'shot-off'); s.style.left = e.clientX - 12 + 'px'; s.style.top = e.clientY - 1 + 'px'; ($('dialog[open]') || document.body).appendChild(s); air++;
-      s.animate([{ transform: at(0, 1), opacity: 1 }, { transform: at(60, 1), opacity: 1, offset: 0.35 }, { transform: at(620, 0.7), opacity: 0 }], { duration: 950, easing: 'cubic-bezier(.5,0,.9,.6)' }).onfinish = function () { s.remove(); air--; };
+      if (e.pointerType !== 'mouse' || e.button || !c.classList.contains('on')) return; c.classList.add('tap');
+      var r = document.createElement('i'); r.className = 'ring'; c.appendChild(r); r.addEventListener('animationend', function () { r.remove(); });
     });
+    ['pointerup', 'pointercancel', 'dragend', 'blur'].forEach(function (n) { addEventListener(n, function () { c.classList.remove('tap'); }); });
+    // main buttons lean a little towards the hand, and service cards light up under it
+    $$('.acts .btn,.f-cta .btn').forEach(function (b) {
+      b.addEventListener('pointermove', function (e) { var r = b.getBoundingClientRect(); b.style.translate = ((e.clientX - r.left - r.width / 2) * 0.12).toFixed(1) + 'px ' + ((e.clientY - r.top - r.height / 2) * 0.18).toFixed(1) + 'px'; });
+      b.addEventListener('pointerleave', function () { b.style.translate = ''; });
+    });
+    document.addEventListener('pointermove', function (e) { var a = e.target.closest && e.target.closest('.offers article'); if (a) { var r = a.getBoundingClientRect(); a.style.setProperty('--px', e.clientX - r.left + 'px'); a.style.setProperty('--py', e.clientY - r.top + 'px'); } }, { passive: true });
+  })();
+
+  /* ---------- small scenes play only while they are on screen ---------- */
+  (function () {
+    var n = $('#watch-n'), w = $('#watch'), timer = 0, from = 0, at = -1, seg = $$('.seg path', w);
+    function mark(i) { if (i === at) return; at = i; seg.forEach(function (p, k) { p.classList.toggle('lit', k <= i); }); $$('#qs details').forEach(function (d, k) { d.classList.toggle('now', k === i); }); }
+    function tick() { var s = (performance.now() - from) / 1000 % 31.5; n.textContent = Math.max(0, 30 - Math.floor(s)); w.style.setProperty('--h', Math.min(360, s * 12) + 'deg'); mark(Math.min(6, Math.floor(s / 30 * 7))); }
+    var see = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        e.target.classList.toggle('play', e.isIntersecting);
+        if (e.target.id === 'faq' && !reduce) { clearInterval(timer); if (e.isIntersecting) { from = performance.now(); tick(); timer = setInterval(tick, 250); } else mark(-1); }
+      });
+    }, { threshold: 0.15 });
+    function find() { see.disconnect(); $$('.offers article,.hangs,#faq').forEach(function (e) { see.observe(e); }); }
+    find(); document.addEventListener('langchange', function () { setTimeout(find); });
   })();
 
   // wrap words so headlines rise line by line (Japanese is split by phrase)
@@ -210,6 +240,8 @@ document.addEventListener('DOMContentLoaded', function () {
   var dragged = false; ['pointerup', 'pointercancel'].forEach(function (n) { addEventListener(n, function () { if (!grab) return; dragged = grab.far > 6; if (!dragged) flick = 0; grab = null; }); });
   addEventListener('resize', layout); addEventListener('load', layout);
   var bar = $('#bar'), lastY = 0, last = 0, dirty = true, overEl;
+  // the page can change under the header without a scroll: a turned phone, late images, more projects, an opened answer
+  new ResizeObserver(function () { dirty = true; }).observe(document.body); addEventListener('resize', function () { dirty = true; });
   var tones = function () { return $$('[data-tone]:not(#bar):not(.pair *)'); };
   var top = $('.totop'), sheets = $$('.band,.life'), glide = $('.glide'), hot = null;
   // the red highlight in the header slides to the current section, or softly to whatever is hovered
@@ -287,7 +319,7 @@ document.addEventListener('DOMContentLoaded', function () {
       var done = clamp(y / Math.max(1, root.scrollHeight - vh)); bar.style.setProperty('--p', done.toFixed(4)); top.style.setProperty('--p', done.toFixed(4)); top.classList.toggle('on', y > vh * 0.8);
       if (!reduce) sheets.forEach(function (e) { var r = e.getBoundingClientRect(); if (r.top > -80 && r.top < vh + 80) e.style.setProperty('--e', clamp(r.top / (vh * 0.7)).toFixed(3)); });
       if (under !== overEl) { overEl = under; bar.style.setProperty('--bb', under && !under.matches('.window') ? getComputedStyle(under).backgroundColor : dark || tone === 'light' ? '#0c2230' : '#dcebef'); }
-      bar.classList.toggle('glass', y > 12); rope(y);
+      bar.classList.toggle('glass', y > 12); root.classList.toggle('at-top', y < vh * 0.7); rope(y);
       if (!reduce) $$('.case').forEach(function (c) {
         var r = c.getBoundingClientRect(); if (r.bottom < -vh || r.top > vh * 1.4) return;
         var u = clamp((vh - r.top) / vh), pl = $('.plane', c); pl.style.setProperty('--ry', (-34 + u * 26).toFixed(2)); pl.style.setProperty('--rx', (16 - u * 12).toFixed(2));
