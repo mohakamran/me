@@ -319,8 +319,8 @@
         cam.fov = tall ? 66 : 50;
         P.set((tall ? -3.4 : -3.9) + Math.sin(p * 9) * 0.4, DECK + 4.6, z); L.set((tall ? -2.6 : -2.6) + Math.sin(p * 7 + 1), DECK + (tall ? 8 : 9), z - 50); return 0.1 + p * 0.64;
       }
-      cam.fov = tall ? 60 : 42;                                   // contact: night, from the other shore
-      P.set(mix(-250, -205, p), mix(13, 24, p), mix(300, 330, p)); L.set(mix(20, 10, p), tall ? 82 : mix(122, 88, p), mix(30, 60, p)); return 1;
+      cam.fov = tall ? 60 : 42;                                   // contact: from the other shore, morning or night like the hero
+      P.set(mix(-250, -205, p), mix(13, 24, p), mix(300, 330, p)); L.set(mix(20, 10, p), tall ? 82 : mix(122, 88, p), mix(30, 60, p)); return 0.14;
     }
     function setTime(t) {
       for (var i = 0; i < KEYS.length - 2 && t > KEYS[i + 1].t; i++);

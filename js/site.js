@@ -82,13 +82,14 @@ document.addEventListener('DOMContentLoaded', function () {
 
   /* ---------- weather over the bridge ---------- */
   var air = Weather.init($('#weather'), { reduce: reduce, bands: function () { return (zones = zones || $$('main>[data-tone],footer')).map(function (e) { var r = e.getBoundingClientRect(); return { t: r.top, b: r.bottom, k: e.matches('.window') ? 0 : !dark && e.dataset.tone === 'dark' ? 1 : 2 }; }).filter(function (z) { return z.b > 0 && z.t < innerHeight; }); } }), zones, sky = 'clear';
-  function setSky(k, save) { sky = k; air.set(k); root.dataset.sky = k; $('#top').dataset.tone = k === 'storm' ? 'light' : 'dark'; overEl = null; dirty = true; $$('[data-sky]:not(html,[data-sky=night])').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.sky === k); }); if (save) { try { localStorage.setItem('km-sky', k); } catch (e) {} } }
+  function ends() { ['#contact', 'footer'].forEach(function (s) { $(s).dataset.tone = root.classList.contains('dark') || sky === 'storm' ? 'light' : 'dark'; }); }   // the last two scenes are day or night like the hero
+  function setSky(k, save) { sky = k; air.set(k); root.dataset.sky = k; $('#top').dataset.tone = k === 'storm' ? 'light' : 'dark'; ends(); overEl = null; dirty = true; $$('[data-sky]:not(html,[data-sky=night])').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.sky === k); }); if (save) { try { localStorage.setItem('km-sky', k); } catch (e) {} } }
   $$('.wx button').forEach(function (b) { b.addEventListener('click', function () { if (b.dataset.sky === 'night') flip(); else { setSky(b.dataset.sky, true); var r = b.getBoundingClientRect(); air.burst(r.left + r.width / 2, r.top); } }); });
   addEventListener('pointerdown', function (e) { if (e.target.closest && e.target.closest('main') && !e.target.closest('a,button,input,textarea,select,form,label,summary,canvas,dialog')) air.burst(e.clientX, e.clientY); });
   try { var wasSky = localStorage.getItem('km-sky'); if (/^(rain|storm|snow|sakura)$/.test(wasSky)) setSky(wasSky); } catch (e) {}
 
   /* ---------- light and dark: the lamp ---------- */
-  if (root.classList.contains('dark')) $('#bar').dataset.tone = 'light';
+  ends(); if (root.classList.contains('dark')) $('#bar').dataset.tone = 'light';
   var lamp = $('.lamp'), beam = $('.beam'), sw = 0, sv = 0, dark = root.classList.contains('dark');
   // a real pendulum: pushes from clicks and hovers die away, and a slow, small swing (about 2 degrees, 6 seconds) always stays
   function sway(now) { sv += (-38 * sw - 1.5 * sv) / 60; sw += sv / 60; lamp.style.transform = 'rotate(' + (sw + 2.1 * Math.sin(now / 955)).toFixed(3) + 'deg)'; requestAnimationFrame(sway); }
@@ -100,7 +101,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var w = innerWidth, l = Math.round(w > 1179 ? 118 + 84 * clamp(y / vh) : (w > 700 ? 122 : 112) - (w > 700 ? 26 : 22) * clamp(y / vh * 2)); if (l === ropeWas) return; ropeWas = l; lamp.style.setProperty('--lh', l + 'px'); beam.style.setProperty('--by', l - 16 + 'px');
   }
   function setMode(on, save) {
-    dark = on; root.classList.toggle('dark', on); lamp.setAttribute('aria-pressed', on); if (save) { try { localStorage.setItem('km-mode', on ? 'dark' : 'light'); } catch (e) {} push(on ? 95 : -95); beam.classList.remove('flick'); if (on) { void beam.offsetWidth; beam.classList.add('flick'); } }
+    dark = on; root.classList.toggle('dark', on); ends(); lamp.setAttribute('aria-pressed', on); if (save) { try { localStorage.setItem('km-mode', on ? 'dark' : 'light'); } catch (e) {} push(on ? 95 : -95); beam.classList.remove('flick'); if (on) { void beam.offsetWidth; beam.classList.add('flick'); } }
     $$('.wx [data-sky=night]').forEach(function (b) { b.setAttribute('aria-pressed', on); }); aimBeam(); if (bridge) bridge.setDark(on); overEl = null; dirty = true;
   }
   var tip = $('.lamp-tip'), tipT = 0, known = false; try { known = !!localStorage.getItem('km-mode'); } catch (e) {}
@@ -221,6 +222,7 @@ document.addEventListener('DOMContentLoaded', function () {
   }
   $$('#nav>a').forEach(function (a, i) { a.style.setProperty('--i', i); });
   $$('.dock .dk').forEach(function (d) { d.addEventListener('pointerenter', function () { dock.classList.remove('shut'); hot = d.firstElementChild; glideTo(); }); });
+  new ResizeObserver(function () { var b = $('.f-b'), f = $('footer'); f.style.setProperty('--hz', Math.round(b.offsetTop + b.offsetHeight * 0.86) + 'px'); }).observe($('footer'));   // the painted horizon meets the bridge deck at any width
   new ResizeObserver(function () { glideTo(); }).observe(dock);   // keep the highlight on its item when the font or language changes its width
   dock.addEventListener('pointerleave', function () { hot = null; glideTo(); }); dock.addEventListener('focusin', function () { dock.classList.remove('shut'); });
   dock.addEventListener('click', function (e) { if (e.target.closest('a')) { dock.classList.add('shut'); document.activeElement.blur(); } });
