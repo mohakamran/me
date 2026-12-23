@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="{{lang}}" data-built="{{lang}}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>{{title}}</title>
+    <meta name="description" content="{{desc}}">
+    <meta name="keywords" content="Muhammad Kamran, Kamran, mohakamran, AI Engineer Japan, LLM engineer, RAG developer, generative AI engineer, AI automation, LangChain, FAISS, Pinecone, vector database, OpenAI API, prompt engineering, Ollama, LLM app developer, AI chatbot developer, Python developer Japan, FastAPI, full stack engineer Japan, Laravel, React, Next.js, AIエンジニア, 生成AI, LLM, RAG, AIアプリ開発, フルスタックエンジニア, 北九州, 福岡">
+    <meta name="author" content="Muhammad Kamran">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="theme-color" content="#d2341a">
+    <link rel="canonical" href="{{url}}">
+    <link rel="alternate" hreflang="en" href="https://kamranweb.vercel.app/">
+    <link rel="alternate" hreflang="ja" href="https://kamranweb.vercel.app/ja/">
+    <link rel="alternate" hreflang="x-default" href="https://kamranweb.vercel.app/">
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+    <link rel="alternate" type="text/plain" title="LLM-readable summary" href="/llms.txt">
+    <link rel="me" href="https://github.com/mohakamran">
+    <link rel="me" href="https://www.linkedin.com/in/mokamran/">
+
+    <!-- Open Graph / social -->
+    <meta property="og:type" content="profile">
+    <meta property="og:site_name" content="Muhammad Kamran">
+    <meta property="og:url" content="{{url}}">
+    <meta property="og:title" content="{{title}}">
+    <meta property="og:description" content="{{desc}}">
+    <meta property="og:image" content="https://kamranweb.vercel.app/img/og-kamran.jpg">
+    <meta property="og:image:alt" content="Muhammad Kamran — Full Stack &amp; AI Engineer">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="{{loc}}">
+    <meta property="og:locale:alternate" content="{{altloc}}">
+    <meta property="profile:first_name" content="Muhammad">
+    <meta property="profile:last_name" content="Kamran">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@being_m_kamran">
+    <meta name="twitter:creator" content="@being_m_kamran">
+    <meta name="twitter:title" content="{{title}}">
+    <meta name="twitter:description" content="{{desc}}">
+    <meta name="twitter:image" content="https://kamranweb.vercel.app/img/og-kamran.jpg">
+
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <link rel="icon" href="/img/icon-512.png" sizes="512x512" type="image/png">
+    <script>
+    (function(){var d=document.documentElement,l,q=(location.search.match(/[?&]lang=(en|ja|jp)\b/i)||[])[1],path=/^\/ja(\/|$)/.test(location.pathname);
+    try{l=localStorage.getItem('preferred-language')}catch(e){}
+    if(q){l=/^en/i.test(q)?'en':'ja';try{localStorage.setItem('preferred-language',l);sessionStorage.setItem('lang-session','1')}catch(e){}}
+    else if(path)l='ja';
+    if(l==='jp')l='ja';if(l!=='en'&&l!=='ja')l=/^ja\b/i.test(navigator.language||'')?'ja':'en';
+    d.lang=l;d.classList.add('js');try{if(localStorage.getItem('km-mode')==='dark')d.classList.add('dark')}catch(e){}try{var k=JSON.parse(localStorage.getItem('km-tint')||'null');if(k)for(var n in k.v)d.style.setProperty(n,k.v[n])}catch(e){}
+    window.loadJaFonts=function(){if(document.getElementById('ja-fonts'))return;var f=document.createElement('link');f.id='ja-fonts';f.rel='stylesheet';f.href='https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap';document.head.appendChild(f)};
+    if(l==='ja')loadJaFonts()})();
+    </script>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/overpass-var.woff2" crossorigin>
+    <link rel="stylesheet" href="/css/site.css">
+    <link rel="stylesheet" href="/css/icons.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="/css/icons.css"></noscript>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Person",
+          "@id": "https://kamranweb.vercel.app/#person",
+          "name": "Muhammad Kamran",
+          "alternateName": [
+            "ムハンマド・カムラン",
+            "M. Kamran",
+            "mohakamran"
+          ],
+          "url": "https://kamranweb.vercel.app/",
+          "image": "https://kamranweb.vercel.app/img/kamran-portrait.webp",
+          "jobTitle": "Full Stack & AI Engineer",
+          "description": "Full stack engineer in Japan with 5+ years of experience (Laravel, React, Next.js, Python), now focused on AI engineering: LLM applications, RAG systems and AI automation.",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Kitakyushu",
+            "addressRegion": "Fukuoka",
+            "addressCountry": "JP"
+          },
+          "alumniOf": [
+            {
+              "@type": "CollegeOrUniversity",
+              "name": "University of Kitakyushu"
+            },
+            {
+              "@type": "CollegeOrUniversity",
+              "name": "University of Gujrat"
+            }
+          ],
+          "email": "mailto:mohammadkamran1515@gmail.com",
+          "knowsLanguage": [
+            "en",
+            "ja"
+          ],
+          "knowsAbout": [
+            "Artificial intelligence",
+            "Large language models (LLMs)",
+            "Generative AI",
+            "Retrieval-augmented generation (RAG)",
+            "Vector databases",
+            "FAISS",
+            "Pinecone",
+            "LangChain",
+            "OpenAI API",
+            "Prompt engineering",
+            "Ollama",
+            "AI automation",
+            "Streaming (SSE)",
+            "Guardrails",
+            "Structured outputs",
+            "AI chat assistants",
+            "Python",
+            "FastAPI",
+            "pytest",
+            "Test automation",
+            "CI/CD",
+            "GitHub Actions",
+            "Docker",
+            "Full stack web development",
+            "Laravel",
+            "React",
+            "Next.js",
+            "TypeScript",
+            "Node.js",
+            "PostgreSQL",
+            "MySQL",
+            "CARLA simulator"
+          ],
+          "sameAs": [
+            "https://github.com/mohakamran",
+            "https://www.linkedin.com/in/mokamran/",
+            "https://x.com/being_m_kamran",
+            "https://www.youtube.com/@muhkamran1034",
+            "https://www.instagram.com/being_m_kamran/"
+          ],
+          "hasCredential": [
+            {
+              "@type": "EducationalOccupationalCredential",
+              "credentialCategory": "degree",
+              "name": "M.Sc. Applied Information Systems",
+              "recognizedBy": {
+                "@type": "CollegeOrUniversity",
+                "name": "University of Kitakyushu"
+              }
+            }
+          ],
+          "award": [
+            "MEXT Scholarship (Japanese Government)"
+          ],
+          "workLocation": {
+            "@type": "Place",
+            "name": "Kitakyushu, Fukuoka, Japan"
+          },
+          "seeks": {
+            "@type": "Demand",
+            "description": "AI Engineer roles (LLMs, RAG, AI automation) and full stack roles with AI work in Japan, plus remote freelance AI projects"
+          }
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://kamranweb.vercel.app/#website",
+          "url": "https://kamranweb.vercel.app/",
+          "name": "Muhammad Kamran — Full Stack & AI Engineer",
+          "inLanguage": [
+            "en",
+            "ja"
+          ],
+          "publisher": {
+            "@id": "https://kamranweb.vercel.app/#person"
+          }
+        },
+        {
+          "@type": "ProfilePage",
+          "@id": "https://kamranweb.vercel.app/#profile",
+          "url": "https://kamranweb.vercel.app/",
+          "name": "Muhammad Kamran — Full Stack & AI Engineer Portfolio",
+          "isPartOf": {
+            "@id": "https://kamranweb.vercel.app/#website"
+          },
+          "mainEntity": {
+            "@id": "https://kamranweb.vercel.app/#person"
+          },
+          "dateModified": "2026-12-23",
+          "inLanguage": "en"
+        },
+        {
+          "@type": "ItemList",
+          "@id": "https://kamranweb.vercel.app/#case-studies",
+          "name": "Case studies by Muhammad Kamran",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "item": {
+                "@type": "SoftwareSourceCode",
+                "name": "Scholaria — Private AI Research Assistant",
+                "description": "A full-stack research workspace that runs entirely on your own computer: chat with your papers with page-cited answers, analyse datasets and draft academic writing with a local LLM.",
+                "codeRepository": "https://github.com/mohakamran/scholaria",
+                "image": "https://kamranweb.vercel.app/img/projects/scholaria.webp",
+                "keywords": "Python 3.11, Ollama, FastAPI, Streamlit, SQLite FTS5, statsmodels",
+                "author": {
+                  "@id": "https://kamranweb.vercel.app/#person"
+                }
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "item": {
+                "@type": "SoftwareSourceCode",
+                "name": "Personal Doctor AI — Health Companion",
+                "description": "A private, local-first health workspace with a streaming AI Doctor chat, health dashboard, symptom journal, measurements, medications and plain-language lab-report explanations.",
+                "codeRepository": "https://github.com/mohakamran/personal-doctor-ai",
+                "image": "https://kamranweb.vercel.app/img/projects/personal-doctor-ai.webp",
+                "keywords": "React 19, TypeScript, FastAPI, OpenAI Responses API, SQLite, Tailwind CSS 4",
+                "author": {
+                  "@id": "https://kamranweb.vercel.app/#person"
+                }
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "item": {
+                "@type": "SoftwareSourceCode",
+                "name": "Japanese AI Tutor",
+                "description": "An AI Japanese teacher for English speakers: vocabulary builder with flashcards, grammar explanations, seven quiz types, writing correction, role-play conversation and progress tracking.",
+                "codeRepository": "https://github.com/mohakamran/japanese-ai-tutor",
+                "image": "https://kamranweb.vercel.app/img/projects/japanese-ai-tutor.webp",
+                "keywords": "Python, Streamlit, OpenAI Responses API, Pydantic v2, SQLite, Plotly",
+                "author": {
+                  "@id": "https://kamranweb.vercel.app/#person"
+                }
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "item": {
+                "@type": "SoftwareSourceCode",
+                "name": "JobAI Japan — Career Accelerator",
+                "description": "A job-hunting platform for international professionals in Japan: AI-generated Japanese résumés, a job explorer with match scores, an application tracker and JLPT progress.",
+                "codeRepository": "https://github.com/mohakamran/jobai-japan",
+                "image": "https://kamranweb.vercel.app/img/projects/jobai-japan.webp",
+                "keywords": "React 18, TypeScript, Google Gemini, Firebase, Tailwind CSS, Framer Motion",
+                "author": {
+                  "@id": "https://kamranweb.vercel.app/#person"
+                }
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 5,
+              "item": {
+                "@type": "SoftwareSourceCode",
+                "name": "LearnFlow AI",
+                "description": "An AI learning platform that turns a goal into a step-by-step roadmap with curated videos and articles, XP levels, streaks and progress tracking.",
+                "codeRepository": "https://github.com/mohakamran/LearnFlow",
+                "image": "https://kamranweb.vercel.app/img/projects/learnflow.webp",
+                "keywords": "Laravel 12, React 19, TypeScript, MySQL, OpenAI GPT-4o, Docker",
+                "author": {
+                  "@id": "https://kamranweb.vercel.app/#person"
+                }
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 6,
+              "item": {
+                "@type": "SoftwareSourceCode",
+                "name": "GymFlow — Gym Management SaaS",
+                "description": "All-in-one gym software where every gym gets its own branded, fully isolated workspace: members, memberships, QR check-in, invoices, classes, trainers and reports.",
+                "codeRepository": "https://github.com/mohakamran/gymflow",
+                "image": "https://kamranweb.vercel.app/img/projects/gymflow.webp",
+                "keywords": "Laravel 13, PHP 8.3, Blade, Tailwind CSS, Alpine.js, MySQL / PostgreSQL",
+                "author": {
+                  "@id": "https://kamranweb.vercel.app/#person"
+                }
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 7,
+              "item": {
+                "@type": "SoftwareSourceCode",
+                "name": "MediCore — Pharmacy ERP",
+                "description": "A complete ERP for pharmacies: batch and expiry inventory, a barcode point of sale, purchasing, invoices, returns, staff permissions, reports and a full audit trail.",
+                "codeRepository": "https://github.com/mohakamran/medicore-pharmacy-erp",
+                "image": "https://kamranweb.vercel.app/img/projects/medicore.webp",
+                "keywords": "Laravel 13, PHP 8.3, MySQL 8, Tailwind CSS, Alpine.js, Blade",
+                "author": {
+                  "@id": "https://kamranweb.vercel.app/#person"
+                }
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 8,
+              "item": {
+                "@type": "SoftwareSourceCode",
+                "name": "PixelForge — Image Toolkit",
+                "description": "A fast, privacy-first image toolkit: compress, convert, resize, crop, filter and watermark images in batches — all inside the browser, no login.",
+                "codeRepository": "https://github.com/mohakamran/pixelforge",
+                "image": "https://kamranweb.vercel.app/img/projects/pixelforge.webp",
+                "keywords": "React 19, TypeScript, Vite, Tailwind CSS, Canvas API, Gemini API",
+                "author": {
+                  "@id": "https://kamranweb.vercel.app/#person"
+                }
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 9,
+              "item": {
+                "@type": "SoftwareSourceCode",
+                "name": "MICHI 道 — Japanese Driving Simulator",
+                "description": "An open-source, browser-based 3-D driving simulator set in Japan: cars, motorbikes and e-bikes on a driving-school course and in a living town, with instructor lessons, a graded driving test, Japanese signals and rules, and research telemetry.",
+                "codeRepository": "https://github.com/mohakamran/michi-driving-simulator",
+                "url": "https://michi-driving-sim.vercel.app",
+                "image": "https://kamranweb.vercel.app/img/projects/michi.webp",
+                "keywords": "React 19, TypeScript, three.js, React Three Fiber, Zustand, Vitest",
+                "author": {
+                  "@id": "https://kamranweb.vercel.app/#person"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://kamranweb.vercel.app/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Who is Muhammad Kamran?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Muhammad Kamran is a full stack engineer in Japan with 5+ years of experience (Laravel, React, Next.js, Python). He now focuses on AI engineering — building LLM applications, RAG systems and AI automation — and is growing these skills through hands-on projects."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What kind of AI work does he do?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "He has built practical LLM applications: retrieval-augmented generation (RAG) with page-level citations, local models with Ollama, structured outputs with the OpenAI API and Pydantic, and AI automation workflows. Examples include Scholaria, Personal Doctor AI, Japanese AI Tutor and JobAI Japan."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is he available for hire?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. He is open to AI engineering roles — and full stack or backend roles with AI work — anywhere in Japan, including Tokyo, and to remote freelance projects. He currently lives in Kitakyushu and holds a student visa valid until November 2029, which he can change to a work visa on receiving an offer. He usually replies within 24 hours."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Which languages does he work in?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "He works in English at a business level. He speaks and understands Japanese at a basic conversational level and is actively studying to improve it."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What is his tech stack?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "AI: LLMs (OpenAI, Claude, Gemini, Ollama), LangChain, RAG, FAISS, Pinecone, prompt engineering and structured outputs. Engineering: Python, FastAPI, pytest, Laravel, React, Next.js, TypeScript and Node.js, with PostgreSQL, MySQL, Docker and CI/CD on GitHub Actions."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What is his education?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "He holds an M.Sc. in Applied Information Systems from the University of Kitakyushu (2026), earned as a MEXT scholar, with research on traffic behaviour using Python and the CARLA driving simulator. He also has a B.Sc. in IT from the University of Gujrat."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+</head>
+<body>
+<a class="skip" href="#about" data-i18n="a11y.skip">Skip to content</a>
+<div class="sky" aria-hidden="true"><canvas id="bridge"></canvas></div>
+
+<header id="bar" data-tone="dark">
+  <a class="mark" href="#top" aria-label="Muhammad Kamran"><svg class="km" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15"/><g><path d="M12 15v34M32 15v34M53 15v34"/><path d="M13 34C22 31 28 25 32 15c3 13 7 18 10.500 18S50 28 53 15"/><path d="M19 32.500 31 49"/></g></svg><span>Kamran</span></a>
+  <nav class="dock" data-i18n-attr="aria-label:a11y.nav" aria-label="Main menu"><span class="glide" aria-hidden="true"></span><div class="dk has"><a href="#about" data-for="about journey experience education life"><i class="fa-solid fa-user" aria-hidden="true"></i><span data-i18n="nav.about"></span><svg class="car-d" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></a><div class="fly"><img src="/img/kamran-portrait-sm.webp" width="640" height="400" loading="lazy" alt=""><div><a href="#about"><i class="fa-solid fa-user" aria-hidden="true"></i><span><b data-i18n="nav.about"></b><span data-i18n="dock.about"></span></span></a><a href="#experience"><i class="fa-solid fa-briefcase" aria-hidden="true"></i><span><b data-i18n="nav.experience"></b><span data-i18n="dock.experience"></span></span></a><a href="#education"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i><span><b data-i18n="nav.education"></b><span data-i18n="dock.education"></span></span></a><a href="#life"><i class="fa-solid fa-images" aria-hidden="true"></i><span><b data-i18n="nav.life"></b><span data-i18n="dock.life"></span></span></a></div></div></div><div class="dk"><a href="#skills" data-for="skills approach ask"><i class="fa-solid fa-code" aria-hidden="true"></i><span data-i18n="nav.skills"></span></a></div><div class="dk has"><a href="#work" data-for="work cases spotlight portfolio publications"><i class="fa-solid fa-folder-open" aria-hidden="true"></i><span data-i18n="dock.work"></span><svg class="car-d" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></a><div class="fly"><img src="/img/projects/scholaria-sm.webp" width="640" height="400" loading="lazy" alt=""><div><a href="#work"><i class="fa-solid fa-book-open" aria-hidden="true"></i><span><b data-i18n="nav.cases"></b><span data-i18n="dock.cases"></span></span></a><a href="#portfolio"><i class="fa-solid fa-folder-open" aria-hidden="true"></i><span><b data-i18n="nav.portfolio"></b><span data-i18n="dock.portfolio"></span></span></a><a href="#publications"><i class="fa-solid fa-file-lines" aria-hidden="true"></i><span><b data-i18n="nav.research"></b><span data-i18n="dock.research"></span></span></a></div></div></div><div class="dk"><a href="#services" data-for="services play"><i class="fa-solid fa-gears" aria-hidden="true"></i><span data-i18n="nav.services"></span></a></div><div class="dk"><a href="#faq" data-for="faq"><i class="fa-solid fa-comments" aria-hidden="true"></i><span data-i18n="nav.faq"></span></a></div></nav>
+  <nav id="nav" data-i18n-attr="aria-label:a11y.nav" aria-label="Main menu">
+    <a href="#about"><i class="fa-solid fa-user" aria-hidden="true"></i><span data-i18n="nav.about"></span></a><a href="#skills"><i class="fa-solid fa-code" aria-hidden="true"></i><span data-i18n="nav.skills"></span></a><a href="#work"><i class="fa-solid fa-book-open" aria-hidden="true"></i><span data-i18n="nav.cases"></span></a><a href="#portfolio"><i class="fa-solid fa-folder-open" aria-hidden="true"></i><span data-i18n="nav.portfolio"></span></a><a href="#experience"><i class="fa-solid fa-briefcase" aria-hidden="true"></i><span data-i18n="nav.experience"></span></a><a href="#education"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i><span data-i18n="nav.education"></span></a><a href="#services"><i class="fa-solid fa-gears" aria-hidden="true"></i><span data-i18n="nav.services"></span></a><a class="only-menu" href="#publications"><i class="fa-solid fa-file-lines" aria-hidden="true"></i><span data-i18n="nav.research"></span></a><a href="#life"><i class="fa-solid fa-images" aria-hidden="true"></i><span data-i18n="nav.life"></span></a><a class="only-menu" href="#contact"><i class="fa-solid fa-envelope" aria-hidden="true"></i><span data-i18n="nav.contact"></span></a>
+    <a class="only-menu wide" data-cv href="/kamran-resume-en.pdf" download><i class="fa-solid fa-download" aria-hidden="true"></i><span data-i18n="hero.cv"></span></a>
+    <div class="menu-t"><button type="button" data-lang-btn="en" lang="en">English</button><button type="button" data-lang-btn="ja" lang="ja">日本語</button><button type="button" data-tint-open><i class="fa-solid fa-palette" aria-hidden="true"></i><span data-i18n="tint.short"></span></button></div>
+    <div class="menu-x"><svg class="cable" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 18Q100 118 200 18T400 18M0 108H400"/><path d="M25 38V108M50 55V108M75 64V108M100 68V108M125 64V108M150 55V108M175 38V108M225 38V108M250 55V108M275 64V108M300 68V108M325 64V108M350 55V108M375 38V108"/></svg><p class="avail" data-i18n="contact.availabilityVal"></p><p class="soc"><a href="https://github.com/mohakamran" target="_blank" rel="noopener me" aria-label="GitHub" title="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a><a href="https://www.linkedin.com/in/mokamran/" target="_blank" rel="noopener me" aria-label="LinkedIn" title="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a><a href="https://x.com/being_m_kamran" target="_blank" rel="noopener me" aria-label="X" title="X"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a><a href="https://www.instagram.com/being_m_kamran/" target="_blank" rel="noopener me" aria-label="Instagram" title="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a><a href="https://www.youtube.com/@muhkamran1034" target="_blank" rel="noopener me" aria-label="YouTube" title="YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a></p></div>
+  </nav>
+  <div class="right"><div class="lang" role="group" data-i18n-attr="aria-label:a11y.language" aria-label="Language"><button type="button" data-lang-btn="en" lang="en">EN</button><button type="button" data-lang-btn="ja" lang="ja">日本語</button></div>
+  <a class="btn small cvb" data-cv href="/kamran-resume-en.pdf" download data-i18n-attr="aria-label:hero.cv" aria-label="Resume"><i class="fa-solid fa-download" aria-hidden="true"></i><span data-i18n="cv.short"></span></a><a class="btn small" href="#contact"><i class="fa-solid fa-envelope" aria-hidden="true"></i><span data-i18n="nav.contact"></span></a>
+  </div><button class="burger" type="button" aria-expanded="false" aria-controls="nav" data-i18n-attr="aria-label:a11y.menu" aria-label="Menu"><i></i><i></i></button>
+  <span class="read" aria-hidden="true"></span>
+<button type="button" class="lamp" data-mode aria-pressed="false" data-i18n-attr="aria-label:mode.aria;title:mode.aria" aria-label="Dark mode" title="Dark mode"><svg viewBox="0 0 48 118" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><path class="cord" d="M24 -400V72"/><path class="cap" d="M18 70h12v11H18z"/><path class="glass" d="M18 81h12q0 5 4 9a13 13 0 1 1-20 0q4-4 4-9z"/><path class="wire" d="M20 98l2.500-6 1.500 5 1.500-5 2.500 6"/></svg></button></header>
+<div class="beam" aria-hidden="true"></div>
+
+<main>
+<section id="top" class="window hero" data-view="hero" data-tone="dark">
+  <div class="hero-in">
+    <p class="hi" data-i18n="hero.kicker">Hi, I'm Muhammad Kamran</p>
+    <h1 data-i18n-html="hero.title"></h1>
+    <p class="typer"><span data-i18n="type.pre"></span> <span id="typed" data-i18n="type.first" aria-hidden="true"></span><i class="caret" aria-hidden="true"></i><span class="sr-only" data-i18n="type.all"></span></p>
+    <div class="hero-foot">
+      <p class="lead" data-i18n-html="hero.lead"></p>
+      <p class="acts"><a class="btn" href="#work"><i class="fa-solid fa-folder-open" aria-hidden="true"></i><span data-i18n="hero.ctaWork"></span></a><a class="btn line" data-cv href="/kamran-resume-en.pdf" download><i class="fa-solid fa-download" aria-hidden="true"></i><span data-i18n="hero.cv"></span></a></p>
+      <p class="status"><span data-i18n="hero.status"></span><span data-i18n="hero.metaLocation"></span><span data-i18n="hero.metaLang"></span><span data-i18n="hero.metaGrad"></span><span data-i18n="hero.statusExtra"></span></p>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="band paper" data-tone="dark">
+  <h2 class="rise" data-i18n-html="about.title"></h2>
+  <div class="about">
+    <figure class="portrait">
+      <svg class="pan" viewBox="0 0 400 400" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60Q90 250 210 292T400 60M0 330H400"/><path d="M28 105V330M62 160V330M96 206V330M130 242V330M164 270V330M198 288V330M232 289V330M266 262V330M300 218V330M334 164V330M368 104V330"/></svg>
+      <span class="cut"><img src="/img/kamran-portrait.webp" srcset="/img/kamran-portrait-sm.webp 560w, /img/kamran-portrait.webp 960w" sizes="(min-width:820px) 38vw, 92vw" width="960" height="1163" loading="lazy" data-i18n-attr="alt:alt.portrait" alt=""></span>
+      <span class="chip a"><i class="fa-solid fa-code" aria-hidden="true"></i><span><b data-i18n="about.chip1"></b><span data-i18n="about.chip1b"></span></span></span>
+      <figcaption class="chip b"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i><span data-i18n-html="about.badge"></span></figcaption>
+    </figure>
+    <div>
+      <p class="big" data-i18n="about.p1"></p><p data-i18n="about.p2"></p><p data-i18n="about.p3"></p>
+      <div class="acts"><a class="btn" href="#contact"><i class="fa-solid fa-envelope" aria-hidden="true"></i><span data-i18n="nav.contact"></span></a><a class="btn line" href="https://www.linkedin.com/in/mokamran/" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>LinkedIn</a></div>
+    </div>
+  </div>
+  <dl class="facts">
+    <div><i class="fa-solid fa-location-dot" aria-hidden="true"></i><dt data-i18n="facts.location"></dt><dd data-i18n="facts.locationVal"></dd></div>
+    <div><i class="fa-solid fa-language" aria-hidden="true"></i><dt data-i18n="facts.languages"></dt><dd data-i18n="facts.languagesVal"></dd></div>
+    <div><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i><dt data-i18n="facts.education"></dt><dd data-i18n="facts.educationVal"></dd></div>
+    <div><i class="fa-solid fa-briefcase" aria-hidden="true"></i><dt data-i18n="facts.openTo"></dt><dd data-i18n="facts.openToVal"></dd></div>
+    <div><i class="fa-solid fa-plane" aria-hidden="true"></i><dt data-i18n="facts.visa"></dt><dd data-i18n="facts.visaVal"></dd></div>
+    <div><i class="fa-solid fa-award" aria-hidden="true"></i><dt data-i18n="facts.recognition"></dt><dd data-i18n="facts.recognitionVal"></dd></div>
+    <div><i class="fa-solid fa-brain" aria-hidden="true"></i><dt data-i18n="facts.focus"></dt><dd data-i18n="facts.focusVal"></dd></div>
+    <div><i class="fa-solid fa-envelope" aria-hidden="true"></i><dt data-i18n="facts.email"></dt><dd><a href="mailto:mohammadkamran1515@gmail.com">mohammadkamran1515<wbr>@gmail.com</a></dd></div>
+  </dl>
+  <ul class="stats">
+    <li><strong><span data-n="5">5</span><small data-i18n="stats.yearsSuffix">+</small></strong><span data-i18n="stats.years"></span></li>
+    <li><strong><span data-n="50">50</span><small data-i18n="stats.projectsSuffix">+</small></strong><span data-i18n="stats.projects"></span></li>
+    <li><strong><span data-n="15">15</span><small data-i18n="stats.appsSuffix">+</small></strong><span data-i18n="stats.apps"></span></li>
+    <li><strong><span data-n="70">70</span><small>%</small></strong><span data-i18n="stats.efficiency"></span></li>
+  </ul>
+</section>
+
+<section id="skills" class="band night skills" data-tone="light">
+  <div class="split"><h2 class="rise" data-i18n-html="skills.title"></h2><p class="sub" data-i18n="skills.sub"></p></div>
+  <div class="lab">
+    <div class="lab-bar"><div class="modes" role="group" data-i18n-attr="aria-label:phys.modes" aria-label="Gravity"><button type="button" data-g="earth" aria-pressed="true"><i class="fa-solid fa-globe" aria-hidden="true"></i><span data-i18n="phys.earth"></span><small>9.8 m/s²</small></button><button type="button" data-g="moon" aria-pressed="false"><i class="fa-solid fa-rocket" aria-hidden="true"></i><span data-i18n="phys.moon"></span><small>1.6 m/s²</small></button><button type="button" data-g="orbit" aria-pressed="false"><i class="fa-solid fa-rotate" aria-hidden="true"></i><span data-i18n="phys.orbit"></span><small>F = GMm/r²</small></button></div><button type="button" class="shake" id="shake"><i class="fa-solid fa-bolt" aria-hidden="true"></i><span data-i18n="phys.shake"></span></button><p data-i18n="phys.hint"></p></div>
+    <canvas id="lab" role="img" data-i18n-attr="aria-label:phys.aria" aria-label="Technology logos"></canvas>
+    <p class="used" id="used" aria-live="polite"></p>
+  </div>
+  <div class="toolset" data-r="tools">{{tools}}</div>
+</section>
+
+<section id="journey" class="window drive" data-view="journey" data-tone="light">
+  <div class="pin">
+    <h2 class="drive-t" data-i18n="jr.title">My journey</h2>
+    <div class="stop"></div>
+    <ol class="route" data-r="route">{{route}}</ol>
+  </div>
+</section>
+
+<section id="work" class="band paper head" data-tone="dark"><h2 class="rise" data-i18n-html="work.title"></h2><p class="sub" data-i18n="work.sub"></p><ul class="caselist" data-r="caselist">{{caselist}}</ul></section>
+
+<div id="cases" class="cases" data-tone="dark" data-r="cases">{{cases}}</div>
+
+<section id="spotlight" class="band night" data-tone="light">
+  <div class="split"><h2 class="rise" data-i18n-html="spot.title"></h2><p class="sub" data-i18n="spot.sub"></p></div>
+  <figure class="film"><video id="film" muted loop playsinline controls preload="none" poster="/video/michi-trailer-poster.webp" width="1280" height="720" aria-label="MICHI driving simulator release trailer"><source src="/video/michi-trailer.webm" type="video/webm"><source src="/video/michi-trailer.mp4" type="video/mp4"></video></figure>
+  <ul class="stats"><li><strong><span data-n="2">2</span></strong><span data-i18n="spot.s1"></span></li><li><strong><span data-n="12">12</span></strong><span data-i18n="spot.s2"></span></li><li><strong><span data-n="3">3</span></strong><span data-i18n="spot.s3"></span></li><li><strong><span data-n="120">120</span></strong><span data-i18n="spot.s4"></span></li></ul>
+  <div class="split top">
+    <div><p class="big" data-i18n="spot.lead"></p>
+      <p class="acts"><a class="btn" href="https://michi-driving-sim.vercel.app" target="_blank" rel="noopener" data-i18n="spot.live"></a><a class="btn line" href="https://github.com/mohakamran/michi-driving-simulator" target="_blank" rel="noopener" data-i18n="spot.github"></a></p>
+      <p class="note"><a href="https://michi-driving-sim.vercel.app/downloads" target="_blank" rel="noopener" data-i18n="spot.download"></a></p>
+      <p class="note" data-i18n="spot.note"></p></div>
+    <div><h3 data-i18n="spot.doingH"></h3><ul class="ticks"><li data-i18n="spot.d1"></li><li data-i18n="spot.d2"></li><li data-i18n="spot.d3"></li><li data-i18n="spot.d4"></li><li data-i18n="spot.d5"></li></ul><p class="tools">React 19, TypeScript, three.js, React Three Fiber, Zustand, Tailwind CSS, Vitest</p></div>
+  </div>
+</section>
+
+<section id="portfolio" class="band paper" data-tone="dark">
+  <div class="split"><h2 class="rise" data-i18n="port.title"></h2><p class="sub" data-i18n="port.sub"></p></div>
+  <div class="bar2"><label class="find"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><span class="sr-only" data-i18n="archive.searchLabel"></span><input type="search" id="find" autocomplete="off" placeholder="Search" data-i18n-attr="placeholder:archive.searchPh"></label>
+    <div class="filters" id="filters" role="group" data-i18n-attr="aria-label:archive.filterAria" aria-label="Filter"><button type="button" data-f="all" aria-pressed="true" data-i18n="archive.all"></button><button type="button" data-f="web-app" aria-pressed="false" data-i18n="archive.web"></button><button type="button" data-f="ai" aria-pressed="false" data-i18n="archive.ai"></button><button type="button" data-f="wordpress" aria-pressed="false" data-i18n="archive.wordpress"></button><button type="button" data-f="javascript" aria-pressed="false" data-i18n="archive.javascript"></button></div>
+    <label class="tick"><input type="checkbox" id="live"><span data-i18n="archive.liveOnly"></span></label></div>
+  <p class="shown" id="shown" aria-live="polite"></p>
+  <ul class="grid" id="grid" data-r="portfolio">{{portfolio}}</ul>
+  <p class="acts center"><button class="btn" type="button" id="more"></button><a class="btn line" href="https://github.com/mohakamran" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i><span data-i18n="archive.github"></span></a></p>
+</section>
+
+<section id="experience" class="band sea" data-tone="light">
+  <h2 class="rise" data-i18n-html="exp.title"></h2><div id="roles" data-r="roles">{{roles}}</div>
+</section>
+
+<section id="education" class="band night space" data-tone="light"><canvas id="stars" aria-hidden="true"></canvas>
+  <div class="split"><h2 class="rise" data-i18n-html="edu.title"></h2><p class="sub" data-i18n="edu.sub"></p></div>
+  <div class="flight" id="flight"><svg viewBox="0 0 1200 330" aria-hidden="true"><defs><radialGradient id="eg" cx=".5" cy="0" r=".9"><stop offset="0" stop-color="#1b6f94"/><stop offset=".45" stop-color="#0c3b57"/><stop offset="1" stop-color="#081a28"/></radialGradient></defs>
+    <ellipse class="halo" cx="600" cy="640" rx="1010" ry="420"/><ellipse class="earth" cx="600" cy="650" rx="1000" ry="410" fill="url(#eg)"/>
+    <path class="way" d="M170 268Q600 -90 1030 268"/><path class="done" id="route" pathLength="1" d="M170 268Q600 -90 1030 268"/><g class="pin"><circle cx="170" cy="268" r="8"/><circle class="ping" cx="170" cy="268" r="8"/></g><g class="pin to"><circle cx="1030" cy="268" r="8"/><circle class="ping" cx="1030" cy="268" r="8"/></g>
+    <g id="ship"><path class="flame" d="M-22 -5L-46 0L-22 5Z"/><path d="M-22 -9H6Q22 -7 30 0Q22 7 6 9H-22Z" fill="#fff"/><path d="M-22 -9L-31 -18H-14L-4 -9ZM-22 9L-31 18H-14L-4 9Z" fill="#ff7a5c"/><circle cx="8" cy="0" r="4" fill="#10252c"/></g></svg>
+    <p class="from"><b data-i18n="edu.from"></b><span data-i18n="edu.fromD"></span></p><p class="dist"><strong><span data-n="5200">5,200</span> km</strong><span data-i18n="edu.dist"></span></p><p class="to"><b data-i18n="edu.toP"></b><span data-i18n="edu.toD"></span></p></div>
+  <div class="edu" data-r="edu">{{edu}}</div>
+  <h3 class="mid" data-i18n="edu.certs"></h3>
+  <ul class="certs2" data-r="certs">{{certs}}</ul>
+</section>
+
+<section id="approach" class="band red" data-tone="light">
+  <div class="split"><h2 class="rise" data-i18n-html="approach.title"></h2><p class="sub" data-i18n="approach.sub"></p></div>
+  <div class="lane" id="lane"><div class="road" aria-hidden="true"><i class="done"></i>
+    <svg class="car" viewBox="0 0 92 44"><rect x="2" y="3" width="88" height="38" rx="13" fill="#fff"/><path d="M24 7h36q6 15 0 30H24q-5-15 0-30z" fill="#152a30"/><path d="M30 9h22v26H30z" fill="#fff"/><path d="M84 8q5 3 5 8l-5-1zM84 36q5-3 5-8l-5 1z" fill="#ffe9b0"/></svg></div>
+    <ol id="steps" data-r="steps">{{steps}}</ol></div>
+  <p class="say" id="say"></p>
+  <p class="note" data-i18n="pb.tests"></p>
+</section>
+
+<section id="ask" class="band night" data-tone="light">
+  <div class="split"><h2 class="rise" data-i18n="ask.title"></h2><p class="sub" data-i18n="ask.sub"></p></div>
+  <div class="askw"><div><form id="ask-f"><label class="sr-only" for="ask-i" data-i18n="ask.label"></label><input id="ask-i" type="search" autocomplete="off" maxlength="120" data-i18n-attr="placeholder:ask.label" placeholder="Ask a question"><button class="btn" type="submit"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><span data-i18n="ask.go"></span></button></form>
+    <div class="ask-c" id="ask-c"><button type="button" data-i18n="ask.q1"></button><button type="button" data-i18n="ask.q2"></button><button type="button" data-i18n="ask.q3"></button><button type="button" data-i18n="ask.q4"></button></div>
+    <ol id="ask-o" aria-live="polite"></ol></div>
+    <div class="ask-m"><canvas id="ask-v" role="img" data-i18n-attr="aria-label:ask.aria" aria-label="Star map"></canvas><ul class="ask-k" aria-hidden="true"><li style="--k:#ff8f75" data-i18n="ask.k0"></li><li style="--k:#fff" data-i18n="ask.k1"></li><li style="--k:#f6bd1b" data-i18n="ask.k2"></li><li style="--k:#6fd3a6" data-i18n="ask.k3"></li></ul></div></div>
+  <p class="note" data-i18n="ask.note"></p>
+</section>
+
+<section id="services" class="band paper" data-tone="dark">
+  <h2 class="rise" data-i18n-html="services.title"></h2>
+  <div class="offers" data-r="offers">{{offers}}</div>
+  <div class="process"><div><div class="cradle" id="cradle" aria-hidden="true">{{pends}}</div><p class="note" aria-hidden="true" data-i18n="cradle.hint"></p></div><div><h3 class="mid" data-i18n="proc.title"></h3><ol class="proc" data-r="proc">{{proc}}</ol></div></div>
+</section>
+
+<section id="play" class="band night" data-tone="light">
+  <div class="split"><h2 class="rise" data-i18n="orb.title"></h2><p class="sub" data-i18n="orb.sub"></p></div>
+  <canvas id="orbit" role="img" data-i18n-attr="aria-label:orb.aria" aria-label="Orbit simulation"></canvas>
+  <div class="orb-b"><button type="button" class="btn" data-orb="circle"><i class="fa-solid fa-globe" aria-hidden="true"></i><span data-i18n="orb.circle"></span></button><button type="button" class="btn line" data-orb="moon"><i class="fa-solid fa-rocket" aria-hidden="true"></i><span data-i18n="orb.moon"></span></button><button type="button" class="btn line" data-orb="clear"><i class="fa-solid fa-rotate" aria-hidden="true"></i><span data-i18n="orb.clear"></span></button><p id="orb-say" role="status" data-i18n="orb.hint"></p></div>
+</section>
+
+<section id="publications" class="band sea" data-tone="light">
+  <div class="split"><h2 class="rise" data-i18n-html="pubs.title"></h2><p class="sub" data-i18n="pubs.sub"></p></div>
+  <ul class="stats"><li><strong><span data-n="3">3</span></strong><span data-i18n="pubs.statPapers"></span></li><li><strong><span data-n="3">3</span></strong><span data-i18n="pubs.statConf"></span></li><li><strong><span data-n="3">3</span></strong><span data-i18n="pubs.statPublished"></span></li></ul>
+  <canvas id="wave" aria-hidden="true"></canvas>
+  <div id="pubs" data-r="pubs">{{pubs}}</div>
+</section>
+
+<section id="life" class="life paper" data-tone="dark"><div class="pin">
+  <div class="life-h"><div><h2 class="rise" data-i18n-html="gallery.title"></h2><p class="sub" data-i18n="gallery.sub"></p></div>
+    <div class="slide-b"><button type="button" data-slide="1" data-i18n-attr="aria-label:gallery.prev" aria-label="Previous photos"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button><button type="button" data-slide="0" data-i18n-attr="aria-label:gallery.pause" aria-label="Pause" aria-pressed="false"><i class="fa-solid fa-pause" aria-hidden="true"></i></button><button type="button" data-slide="-1" data-i18n-attr="aria-label:gallery.next" aria-label="Next photos"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button></div></div>
+  <div class="slider" id="slider" role="region" aria-label="Photos" data-i18n-attr="aria-label:gallery.aria"><div class="strip" id="strip" data-r="strip">{{strip}}</div></div></div>
+</section>
+
+<section id="faq" class="band paper" data-tone="dark">
+  <div class="qa"><div><h2 class="rise" data-i18n-html="faq.title"></h2><p class="sub" data-i18n="faq.sub"></p>
+    <p class="acts qcta"><a class="btn" href="#contact"><i class="fa-solid fa-comments" aria-hidden="true"></i><span data-i18n="faq.cta"></span></a></p></div>
+    <div id="qs" data-r="qs">{{qs}}</div></div>
+</section>
+
+<section id="contact" class="window end" data-view="contact" data-tone="light">
+  <div class="end-in"><div>
+    <h2 class="rise" data-i18n-html="contact.title"></h2>
+    <p class="lead" data-i18n="contact.sub"></p>
+    <p class="mail"><a href="mailto:mohammadkamran1515@gmail.com">mohammadkamran1515<wbr>@gmail.com</a></p>
+    <p class="acts"><button class="btn line" type="button" data-copy="mohammadkamran1515@gmail.com" data-done="toast.emailCopied"><i class="fa-solid fa-copy" aria-hidden="true"></i><span data-i18n="cmdk.copyEmail"></span></button><a class="btn line" data-cv href="/kamran-resume-en.pdf" download><i class="fa-solid fa-download" aria-hidden="true"></i><span data-i18n="hero.cv"></span></a></p>
+  </div>
+  <form id="contact-form" novalidate><h3 data-i18n="form.title"></h3><div class="two"><div class="field"><label for="name" data-i18n="form.name"></label><input id="name" name="from_name" required type="text" autocomplete="name" data-i18n-attr="placeholder:form.namePh" aria-describedby="name-error"><p class="field-error" id="name-error" aria-live="polite"></p></div><div class="field"><label for="email" data-i18n="form.email"></label><input id="email" name="from_email" required type="email" autocomplete="email" data-i18n-attr="placeholder:form.emailPh" aria-describedby="email-error"><p class="field-error" id="email-error" aria-live="polite"></p></div></div><div class="field"><label for="subject" data-i18n="form.subject"></label><input id="subject" name="subject" required type="text" data-i18n-attr="placeholder:form.subjectPh" aria-describedby="subject-error"><p class="field-error" id="subject-error" aria-live="polite"></p></div><div class="field"><label for="message" data-i18n="form.message"></label><textarea id="message" name="message" rows="4" required maxlength="2000" data-lenis-prevent data-i18n-attr="placeholder:form.messagePh" aria-describedby="message-error"></textarea><p class="field-error" id="message-error" aria-live="polite"></p></div>
+    <button type="submit" class="btn submit-btn" data-state="idle"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i><span class="submit-text" data-i18n="form.submit"></span></button>
+    <div role="status"><p class="ok" id="form-success" hidden data-i18n="form.success"></p><p class="bad" id="form-error" hidden data-i18n="form.error"></p></div></form>
+  </div>
+</section>
+</main>
+
+<footer data-tone="light">
+  <div class="f-cta"><p class="f-say" data-i18n="footer.say"></p><div class="acts"><a class="btn" href="#contact"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i><span data-i18n="footer.write"></span></a><a class="btn line" data-cv href="/kamran-resume-en.pdf" download><i class="fa-solid fa-download" aria-hidden="true"></i><span data-i18n="hero.cv"></span></a></div></div>
+  <div class="f-b" aria-hidden="true"><svg class="f-bridge" viewBox="0 0 1200 130" preserveAspectRatio="none" aria-hidden="true"><path class="deck" d="M0 112H1200"/><path class="tower" d="M300 8V130M900 8V130"/><path class="cab" d="M0 100Q170 96 300 12Q600 196 900 12Q1030 96 1200 100"/><path d="M60 98V112M120 90V112M180 76V112M240 53V112M360 47V112M420 74V112M480 92V112M540 102V112M600 104V112M660 102V112M720 92V112M780 74V112M840 47V112M960 53V112M1020 76V112M1080 90V112M1140 98V112"/></svg><span class="fv" style="width:46px;--t:19s;--dl:-2s;--at:18%"><svg viewBox="0 0 60 20"><path d="M2 14Q2 9 9 8L17 2.500Q19 1.500 22 1.500H36Q39 1.500 41 3L47 8L56 9.500Q59 10.500 59 14V15.500H2Z" fill="#ffffff"/><path d="M14 8L19 4Q20 3.300 22 3.300H28V8ZM30 3.300H35.500Q37.500 3.300 39 4.500L43 8H30Z" fill="#1a2a33"/><g fill="#12181b"><circle cx="14" cy="15.500" r="4.300"/><circle cx="47" cy="15.500" r="4.300"/></g><g fill="#c9d0d3"><circle cx="14" cy="15.500" r="2"/><circle cx="47" cy="15.500" r="2"/></g><path d="M56 10.500h3v2h-3z" fill="#ffe9a8"/><path d="M1.500 10h2.500v2.500H1.500z" fill="#ff4a3a"/></svg></span><span class="fv" style="width:88px;--t:27s;--dl:-9s;--at:44%"><svg viewBox="0 0 110 32"><rect x="1" y="2" width="108" height="25" rx="4" fill="#f4f5f3"/><path d="M5 6H94V15H5ZM97 6H107V18H97Z" fill="#1a2a33"/><path d="M1 19H109V21.500H1Z" fill="#1f6fb0"/><g fill="#12181b"><circle cx="24" cy="26.500" r="5.200"/><circle cx="86" cy="26.500" r="5.200"/></g><g fill="#c9d0d3"><circle cx="24" cy="26.500" r="2.300"/><circle cx="86" cy="26.500" r="2.300"/></g><path d="M106 22h3v2.500h-3z" fill="#ffe9a8"/></svg></span><span class="fv" style="width:46px;--t:17s;--dl:-12s;--at:70%"><svg viewBox="0 0 60 20"><path d="M2 14Q2 9 9 8L17 2.500Q19 1.500 22 1.500H36Q39 1.500 41 3L47 8L56 9.500Q59 10.500 59 14V15.500H2Z" fill="#2f7fc4"/><path d="M14 8L19 4Q20 3.300 22 3.300H28V8ZM30 3.300H35.500Q37.500 3.300 39 4.500L43 8H30Z" fill="#1a2a33"/><g fill="#12181b"><circle cx="14" cy="15.500" r="4.300"/><circle cx="47" cy="15.500" r="4.300"/></g><g fill="#c9d0d3"><circle cx="14" cy="15.500" r="2"/><circle cx="47" cy="15.500" r="2"/></g><path d="M56 10.500h3v2h-3z" fill="#ffe9a8"/><path d="M1.500 10h2.500v2.500H1.500z" fill="#ff4a3a"/></svg></span><span class="fv back" style="width:70px;--t:31s;--dl:-24s;--at:84%"><svg viewBox="0 0 86 32"><rect x="1" y="1" width="58" height="24" rx="1.500" fill="#e9ecec"/><path d="M61 6H74Q77 6 79 9L84 16Q85 18 85 20V26H61Z" fill="#f6bd1b"/><path d="M65 9H74Q75.500 9 76.500 10.500L80 16H65Z" fill="#1a2a33"/><path d="M1 25H85V27H1Z" fill="#30393d"/><g fill="#12181b"><circle cx="16" cy="27" r="4.800"/><circle cx="72" cy="27" r="4.800"/></g><g fill="#c9d0d3"><circle cx="16" cy="27" r="2.100"/><circle cx="72" cy="27" r="2.100"/></g></svg></span><span class="fv back" style="width:46px;--t:23s;--dl:-6s;--at:32%"><svg viewBox="0 0 60 20"><path d="M2 14Q2 9 9 8L17 2.500Q19 1.500 22 1.500H36Q39 1.500 41 3L47 8L56 9.500Q59 10.500 59 14V15.500H2Z" fill="#e0503a"/><path d="M14 8L19 4Q20 3.300 22 3.300H28V8ZM30 3.300H35.500Q37.500 3.300 39 4.500L43 8H30Z" fill="#1a2a33"/><g fill="#12181b"><circle cx="14" cy="15.500" r="4.300"/><circle cx="47" cy="15.500" r="4.300"/></g><g fill="#c9d0d3"><circle cx="14" cy="15.500" r="2"/><circle cx="47" cy="15.500" r="2"/></g><path d="M56 10.500h3v2h-3z" fill="#ffe9a8"/><path d="M1.500 10h2.500v2.500H1.500z" fill="#ff4a3a"/></svg></span></div>
+  <div class="f-top"><div><a class="mark" href="#top" aria-label="Muhammad Kamran"><svg class="km" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15"/><g><path d="M12 15v34M32 15v34M53 15v34"/><path d="M13 34C22 31 28 25 32 15c3 13 7 18 10.500 18S50 28 53 15"/><path d="M19 32.500 31 49"/></g></svg><span data-i18n="footer.brand"></span></a><p data-i18n="footer.tagline"></p><p class="avail" data-i18n="contact.availabilityVal"></p><p class="soc"><a href="https://github.com/mohakamran" target="_blank" rel="noopener me" aria-label="GitHub" title="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a><a href="https://www.linkedin.com/in/mokamran/" target="_blank" rel="noopener me" aria-label="LinkedIn" title="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a><a href="https://x.com/being_m_kamran" target="_blank" rel="noopener me" aria-label="X" title="X"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a><a href="https://www.instagram.com/being_m_kamran/" target="_blank" rel="noopener me" aria-label="Instagram" title="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a><a href="https://www.youtube.com/@muhkamran1034" target="_blank" rel="noopener me" aria-label="YouTube" title="YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a></p></div>
+    <nav aria-label="Footer"><h2 data-i18n="footer.explore"></h2><a href="#about"><i class="fa-solid fa-user" aria-hidden="true"></i><span data-i18n="nav.about"></span></a><a href="#skills"><i class="fa-solid fa-code" aria-hidden="true"></i><span data-i18n="nav.skills"></span></a><a href="#work"><i class="fa-solid fa-book-open" aria-hidden="true"></i><span data-i18n="nav.cases"></span></a><a href="#portfolio"><i class="fa-solid fa-folder-open" aria-hidden="true"></i><span data-i18n="nav.portfolio"></span></a><a href="#experience"><i class="fa-solid fa-briefcase" aria-hidden="true"></i><span data-i18n="nav.experience"></span></a><a href="#education"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i><span data-i18n="nav.education"></span></a><a href="#services"><i class="fa-solid fa-gears" aria-hidden="true"></i><span data-i18n="nav.services"></span></a><a href="#publications"><i class="fa-solid fa-file-lines" aria-hidden="true"></i><span data-i18n="nav.research"></span></a><a href="#life"><i class="fa-solid fa-images" aria-hidden="true"></i><span data-i18n="nav.life"></span></a><a href="#faq"><i class="fa-solid fa-comments" aria-hidden="true"></i><span data-i18n="nav.faq"></span></a></nav>
+    <div><h2 data-i18n="footer.work"></h2><button type="button" data-story="scholaria" data-i18n="footer.p1"></button><button type="button" data-story="personal-doctor-ai" data-i18n="footer.p2"></button><a href="#spotlight" data-i18n="footer.p3"></a><button type="button" data-story="japanese-ai-tutor" data-i18n="footer.p4"></button><button type="button" data-story="jobai-japan" data-i18n="footer.p5"></button><a href="#portfolio" data-i18n="footer.allProjects"></a></div>
+    <address><h2 data-i18n="footer.connect"></h2><a href="mailto:mohammadkamran1515@gmail.com"><i class="fa-solid fa-envelope" aria-hidden="true"></i><span>mohammadkamran1515<wbr>@gmail.com</span></a><p><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span data-i18n="footer.live"></span></p><p><i class="fa-solid fa-clock" aria-hidden="true"></i><time id="jst"></time></p><p><i class="fa-solid fa-language" aria-hidden="true"></i><span data-i18n="contact.languagesVal"></span></p></address></div>
+  <div class="f-end"><p>© 2026 <span data-i18n="footer.name"></span> <span data-i18n="footer.rights"></span></p></div>
+</footer>
+
+
+<a class="gm" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=mohammadkamran1515@gmail.com" target="_blank" rel="noopener" data-i18n-attr="aria-label:gm.aria;title:gm.aria" aria-label="Email me with Gmail" title="Email me with Gmail"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></svg></a>
+<a class="totop" href="#top" data-i18n-attr="aria-label:footer.backTop" aria-label="Back to top"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="25"/><circle class="ring" cx="28" cy="28" r="25" pathLength="1"/></svg><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></a>
+<dialog id="story"><button type="button" class="x" data-i18n-attr="aria-label:work.close" aria-label="Close">×</button><div id="story-in"></div></dialog>
+<dialog id="cv" aria-labelledby="cv-t"><button type="button" class="x" data-i18n-attr="aria-label:work.close" aria-label="Close">×</button><h2 id="cv-t" data-i18n="cv.title"></h2><p data-i18n="cv.sub"></p>
+  <a class="cvo" href="/kamran-resume-en.pdf" download="Muhammad-Kamran-Resume-EN.pdf"><b lang="en">EN</b><span><strong lang="en">English resume</strong><span data-i18n="cv.en"></span></span><i class="fa-solid fa-download" aria-hidden="true"></i></a>
+  <a class="cvo" href="/kamran-resume-ja.pdf" download="Muhammad-Kamran-CV-JA.pdf"><b lang="ja">日本</b><span><strong lang="ja">職務経歴書（日本語）</strong><span data-i18n="cv.ja"></span></span><i class="fa-solid fa-download" aria-hidden="true"></i></a></dialog>
+<button type="button" class="tint" aria-expanded="false" aria-controls="tints" data-i18n-attr="aria-label:theme.customize" aria-label="Change colour theme"><i class="fa-solid fa-palette" aria-hidden="true"></i></button>
+<div id="tints" role="dialog" aria-labelledby="tints-t"><button type="button" class="x" data-tint-x data-i18n-attr="aria-label:work.close" aria-label="Close">×</button><h2 id="tints-t" data-i18n="tint.title"></h2><p data-i18n="tint.sub"></p>
+  <div class="rail" role="radiogroup" aria-labelledby="tints-t"><button type="button" class="rib" role="radio" aria-checked="true" data-tint="#d2341a" style="--c:#d2341a;--o:#fff"><i></i><span data-i18n="tint.red"></span></button><button type="button" class="rib" role="radio" aria-checked="false" data-tint="#e8590c" style="--c:#e8590c;--o:#10252c"><i></i><span data-i18n="tint.orange"></span></button><button type="button" class="rib" role="radio" aria-checked="false" data-tint="#f2b705" style="--c:#f2b705;--o:#10252c"><i></i><span data-i18n="tint.yellow"></span></button><button type="button" class="rib" role="radio" aria-checked="false" data-tint="#0a7d55" style="--c:#0a7d55;--o:#fff"><i></i><span data-i18n="tint.emerald"></span></button><button type="button" class="rib" role="radio" aria-checked="false" data-tint="#1767b8" style="--c:#1767b8;--o:#fff"><i></i><span data-i18n="tint.ocean"></span></button><button type="button" class="rib" role="radio" aria-checked="false" data-tint="#6d3fd1" style="--c:#6d3fd1;--o:#fff"><i></i><span data-i18n="tint.violet"></span></button><button type="button" class="rib" role="radio" aria-checked="false" data-tint="#c2286b" style="--c:#c2286b;--o:#fff"><i></i><span data-i18n="tint.pink"></span></button><label class="rib any"><i></i><span data-i18n="tint.any"></span><input type="color" value="#d2341a" data-i18n-attr="aria-label:tint.any" aria-label="Your colour"></label></div></div>
+<p id="toast" role="status"></p>
+<div id="cursor" aria-hidden="true"><svg viewBox="0 0 34 46"><path class="flame" d="M12 35Q17 52 22 35z"/><path class="fin" d="M10 22L2 36l9-3zM24 22l8 14-9-3z"/><path class="hull" d="M17 1Q28 12 24 35H10Q6 12 17 1z"/><circle cx="17" cy="17" r="4"/></svg></div>
+<dialog class="lang-pick" id="lang-pick" aria-labelledby="lp-title" aria-describedby="lp-note">
+        <div class="lp-card">
+            <svg class="km" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15"/><g><path d="M12 15v34M32 15v34M53 15v34"/><path d="M13 34C22 31 28 25 32 15c3 13 7 18 10.500 18S50 28 53 15"/><path d="M19 32.500 31 49"/></g></svg>
+            <p class="lp-hello" aria-hidden="true"><span>Welcome</span><span>ようこそ</span></p>
+            <h2 id="lp-title">Choose your language <span lang="ja">言語を選択してください</span></h2>
+            <div class="lp-options">
+                <button type="button" class="lp-opt" data-lp="en" lang="en">
+                    <span class="lp-badge" aria-hidden="true">EN</span>
+                    <span class="lp-txt"><strong>English</strong><small>View the site in English</small></span>
+                    <span class="lp-rec">Suggested</span>
+                </button>
+                <button type="button" class="lp-opt" data-lp="ja" lang="ja">
+                    <span class="lp-badge" aria-hidden="true">日本</span>
+                    <span class="lp-txt"><strong>日本語</strong><small>日本語で表示する</small></span>
+                    <span class="lp-rec">おすすめ</span>
+                </button>
+            </div>
+            <p class="lp-note" id="lp-note">You can switch anytime with <b>EN / 日本語</b> in the menu. <span lang="ja">メニューの「EN／日本語」でいつでも切り替えられます。</span></p>
+        </div>
+    </dialog>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+<script src="/js/data.js" defer></script>
+<script src="/js/i18n.js" defer></script>
+<script src="/js/tech-icons.js" defer></script>
+<script src="/js/render.js" defer></script>
+<script src="/js/physics.js" defer></script>
+<script src="/js/ask.js" defer></script>
+<script src="/js/bridge.js" defer></script>
+<script src="/js/lang-pick.js" defer></script>
+<script src="/js/contact.js" defer></script>
+<script src="/js/site.js" defer></script>
+</body>
+</html>

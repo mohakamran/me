@@ -4,8 +4,8 @@
   "description": "Portfolio of Muhammad Kamran, Full Stack & AI Engineer in Japan.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f7f7fc",
-  "theme_color": "#10b981",
+  "background_color": "#ffffff",
+  "theme_color": "#d2341a",
   "icons": [
     { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" },
     { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },

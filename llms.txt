@@ -1,8 +1,8 @@
 # Muhammad Kamran — Full Stack & AI Engineer (Japan)
 
-> Muhammad Kamran is a full stack engineer in Japan with 5+ years of professional experience (Laravel, React, Next.js, Python). He now focuses on AI engineering — building LLM applications, RAG systems and AI automation with Python, FastAPI and the OpenAI API — and is growing these skills through hands-on projects. He works in business-level English, speaks and understands Japanese at JLPT N4 level (and is improving), and is open to roles anywhere in Japan, including Tokyo, and to remote freelance projects.
+> Muhammad Kamran is a full stack engineer in Japan with 5+ years of professional experience (Laravel, React, Next.js, Python). He now focuses on AI engineering — building LLM applications, RAG systems and AI automation with Python, FastAPI and the OpenAI API — and is growing these skills through hands-on projects. He works in business-level English, speaks and understands Japanese at a basic conversational level (and is improving), and is open to roles anywhere in Japan, including Tokyo, and to remote freelance projects.
 
-Website: https://kamranweb.vercel.app/
+Website: https://kamranweb.vercel.app/ (English), https://kamranweb.vercel.app/ja/ (Japanese)
 GitHub: https://github.com/mohakamran
 LinkedIn: https://www.linkedin.com/in/mokamran/
 Email: mohammadkamran1515@gmail.com
@@ -10,7 +10,7 @@ Email: mohammadkamran1515@gmail.com
 ## Key facts
 - Role: Full Stack Engineer (5+ years) focusing on AI engineering (LLM applications, RAG, AI automation)
 - Location: Kitakyushu, Fukuoka, Japan (JST, UTC+9)
-- Languages: English (business level); Japanese (JLPT N4 level — speaks and understands, actively improving)
+- Languages: English (business level); Japanese (basic conversational — speaks and understands, actively improving)
 - Residence & visa: lives in Kitakyushu; student visa valid until November 2029, can change to a work visa on receiving an offer; open to roles in Tokyo and across Japan
 - Education: M.Sc. Applied Information Systems, University of Kitakyushu (September 2026), MEXT scholar; B.Sc. IT, University of Gujrat
 - Experience: ~4 years as Full Stack Engineer at Reblate Solutions (15+ production apps, CRM that improved workflow efficiency by 70%); freelance Full Stack & AI Engineer since August 2024
@@ -38,5 +38,6 @@ Email: mohammadkamran1515@gmail.com
 - Also: [StayEase](https://github.com/mohakamran/stayease), [Task Manager](https://github.com/mohakamran/task-manager), [Bulk Email Sender](https://github.com/mohakamran/bulk_email_sender), [TravelX](https://github.com/mohakamran/travelx)
 
 ## Optional
-- [CV (PDF)](https://kamranweb.vercel.app/japan-kamran-cv.pdf)
+- [Resume in English (PDF)](https://kamranweb.vercel.app/kamran-resume-en.pdf)
+- [Resume in Japanese (PDF)](https://kamranweb.vercel.app/kamran-resume-ja.pdf)
 - [Sitemap](https://kamranweb.vercel.app/sitemap.xml)

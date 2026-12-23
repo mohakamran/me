@@ -137,6 +137,7 @@ window.SITE_DATA = {
             ],
             category: 'ai',
             image: 'img/projects/jobai-japan.webp',
+            tablet: 'img/projects/jobai-japan-tab.webp',
             label: { en: 'Generative AI · Careers', ja: '生成AI・就職支援' },
             title: { en: 'JobAI Japan — Career Accelerator', ja: 'JobAI Japan（就職支援AI）' },
             summary: {
@@ -168,6 +169,7 @@ window.SITE_DATA = {
             ],
             category: 'ai',
             image: 'img/projects/learnflow.webp',
+            tablet: 'img/projects/learnflow-tab.webp',
             label: { en: 'AI · Full stack', ja: 'AI・フルスタック' },
             title: { en: 'LearnFlow AI', ja: 'LearnFlow AI（AI学習プラットフォーム）' },
             summary: {
@@ -267,6 +269,7 @@ window.SITE_DATA = {
             ],
             category: 'web-app',
             image: 'img/projects/pixelforge.webp',
+            tablet: 'img/projects/pixelforge-tab.webp',
             label: { en: 'Web app · AI', ja: 'Webアプリ・AI' },
             title: { en: 'PixelForge — Image Toolkit', ja: 'PixelForge（画像編集ツール）' },
             summary: {

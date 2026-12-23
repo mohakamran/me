@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Social graphics</title>
+<!-- Source for the images in this folder. Open with ?c=banner, ?c=post, ?c=post-ja or ?c=og. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=block"><link rel="stylesheet" href="/css/icons.css">
+<style>
+@font-face{font-family:Overpass;src:url(/fonts/overpass-var.woff2);font-weight:300 800;unicode-range:U+0-B6,U+B8-FF,U+2000-206F}
+*{box-sizing:border-box;margin:0}body{font:500 26px/1.45 Overpass,Arial,"Zen Kaku Gothic New",sans-serif;color:#10252c;overflow:hidden}
+.c{display:none;position:relative;overflow:hidden;background:#fff}
+i{display:inline-block;flex:none;width:1.1em;height:1.1em;background:currentColor;-webkit-mask:var(--fa) center/contain no-repeat;mask:var(--fa) center/contain no-repeat}
+h1{font-weight:800;letter-spacing:-.03em;line-height:1.05}[lang=ja] h1{letter-spacing:0;line-height:1.25;font-weight:900}
+p{text-wrap:balance}#post-ja p{word-break:keep-all}#post .f{font-size:29px}.id{display:flex;align-items:center;gap:16px;font-weight:700}.id img{width:64px}.panel{position:absolute;background:#d2341a;overflow:hidden}.panel svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:rgba(255,255,255,.3);stroke-width:2}
+.me{position:absolute}.sky{position:absolute;inset:0;background:url(bridge.jpg) center/cover}
+#banner{width:1584px;height:396px}#banner .sky{background-position:0 66%;background-size:1584px}#banner .veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,0) 14%,rgba(255,255,255,.93) 32%,#fff 62%)}
+#banner .t{position:absolute;left:500px;top:62px;width:640px}#banner h1{font-size:62px}#banner p{font-size:25px;margin-top:14px}#banner .u{display:flex;align-items:center;gap:12px;font-weight:700;margin-top:26px;font-size:24px;color:#b52a13}
+#og{width:1200px;height:630px}#og .veil{position:absolute;inset:0;background:linear-gradient(90deg,#fff 30%,rgba(255,255,255,.84) 62%,rgba(255,255,255,.35))}#og .t{position:absolute;left:60px;top:58px;width:640px}#og h1{font-size:84px;margin-top:54px}#og p{font-size:28px;margin-top:22px;max-width:19em}#og .u{font-weight:700;font-size:27px;color:#b52a13}
+.post{width:1080px;height:1350px;padding:64px}.post h1{font-size:104px;margin-top:44px}.post .l{font-size:34px;margin-top:22px;max-width:23em;color:#3b5058}.post .row{position:absolute;left:64px;top:620px;width:390px;display:grid;gap:18px}.post .k{display:flex;gap:20px;align-items:center;background:#f1f5f5;border-radius:16px;padding:22px 22px 18px;font-size:27px;line-height:1.3}.post .k i{color:#d2341a;font-size:38px}.post .k b{display:block;font-size:31px}
+.post .f{position:absolute;left:0;right:0;bottom:0;height:118px;background:#10252c;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:6px 64px 0;font-weight:700;font-size:32px}.post .f span{display:flex;gap:14px;align-items:center}
+#post-ja h1{font-size:84px}
+</style>
+<svg width="0" height="0" style="position:absolute"><symbol id="cb" viewBox="0 0 400 400" preserveAspectRatio="none"><path d="M0 60Q90 250 210 292T400 60" stroke-width="6"/><path d="M28 105V400M62 160V400M96 206V400M130 242V400M164 270V400M232 289V400M266 262V400M300 218V400M334 164V400M368 104V400"/></symbol></svg>
+<div class="c" id="banner"><div class="sky"></div><div class="veil"></div>
+ <div class="t"><h1>Muhammad Kamran</h1><p><b>Full Stack &amp; AI Engineer</b><br>LLM apps, RAG and automation, from Kitakyushu, Japan</p><div class="u"><i class="fa-globe"></i>kamranweb.vercel.app</div></div>
+ <div class="panel" style="right:56px;top:66px;width:372px;height:330px;border-radius:18px 18px 0 0"><svg><use href="#cb"/></svg></div><img class="me" src="/img/kamran-portrait.webp" style="right:104px;bottom:-14px;width:324px"></div>
+<div class="c" id="og"><div class="sky"></div><div class="veil"></div>
+ <div class="t"><div class="id"><img src="/favicon.svg">Muhammad Kamran</div><h1>Full Stack &amp;<br>AI Engineer</h1><p>5+ years of production web apps, now LLM apps, RAG and automation. Based in Japan.</p><p class="u">kamranweb.vercel.app</p></div>
+ <div class="panel" style="right:0;top:118px;width:486px;height:512px;border-radius:24px 0 0 0"><svg><use href="#cb"/></svg></div><img class="me" src="/img/kamran-portrait.webp" style="right:12px;bottom:-14px;width:474px"></div>
+<div class="c post" id="post"><div class="id"><img src="/favicon.svg"><span>Muhammad Kamran<br><span style="font-weight:500;color:#3b5058">@being_m_kamran</span></span></div>
+ <h1>Full Stack &amp;<br>AI Engineer</h1><p class="l">I build web apps and LLM applications that go all the way to production.</p>
+ <div class="row"><div class="k"><i class="fa-code"></i><span><b>5+ years</b>full stack development</span></div><div class="k"><i class="fa-brain"></i><span><b>LLM apps</b>RAG and automation</span></div><div class="k"><i class="fa-award"></i><span><b>3 papers</b>as first author</span></div><div class="k"><i class="fa-location-dot"></i><span><b>Japan</b>Kitakyushu, Fukuoka</span></div></div>
+ <div class="panel" style="right:0;top:640px;width:578px;height:592px;border-radius:32px 0 0 0"><svg><use href="#cb"/></svg></div><img class="me" src="/img/kamran-portrait.webp" style="right:0;bottom:118px;width:578px"><div class="f"><span>Open to full-time and freelance work</span><span><i class="fa-globe"></i>kamranweb.vercel.app</span></div></div>
+<div class="c post" id="post-ja" lang="ja"><div class="id"><img src="/favicon.svg"><span>ムハンマド・カムラン<br><span style="font-weight:500;color:#3b5058">@being_m_kamran</span></span></div>
+ <h1>フルスタック<br>＆AIエンジニア</h1><p class="l">WebアプリとLLMアプリを、<wbr>本番環境まで開発します。</p>
+ <div class="row"><div class="k"><i class="fa-code"></i><span><b>5年以上</b>フルスタック開発</span></div><div class="k"><i class="fa-brain"></i><span><b>LLMアプリ</b>RAG・業務自動化</span></div><div class="k"><i class="fa-award"></i><span><b>論文3本</b>すべて筆頭著者</span></div><div class="k"><i class="fa-location-dot"></i><span><b>日本在住</b>福岡県北九州市</span></div></div>
+ <div class="panel" style="right:0;top:640px;width:578px;height:592px;border-radius:32px 0 0 0"><svg><use href="#cb"/></svg></div><img class="me" src="/img/kamran-portrait.webp" style="right:0;bottom:118px;width:578px"><div class="f"><span>正社員・業務委託のご相談受付中</span><span><i class="fa-globe"></i>kamranweb.vercel.app</span></div></div>
+<script>document.getElementById(new URLSearchParams(location.search).get('c')||'post').style.display='block'</script></html>
