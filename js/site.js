@@ -247,9 +247,9 @@ document.addEventListener('DOMContentLoaded', function () {
   var top = $('.totop'), sheets = $$('.band,.life'), glide = $('.glide'), hot = null;
   // the red highlight in the header slides to the current section, or softly to whatever is hovered
   var dock = $('.dock'), here = '';
-  var tabs = $('.tabs'), tabNow = -1, wasHere;   // phone menu: the little car drives to the part of the page you are in
+  var tabs = $('.tabs'), tabNow = -1, wasHere, spots = $$('main>section[id],#cases,body>footer,main~footer');   // phone menu: the little car drives to the part of the page you are in
   function tabGo() {
-    var i = root.classList.contains('menu') ? 4 : !here ? (scrollY > vh ? 3 : 0) : { top: 0, work: 1, cases: 1, portfolio: 1, products: 2, spotlight: 2, contact: 3 }[here];
+    var i = root.classList.contains('menu') ? 4 : !here ? 0 : { top: 0, work: 1, cases: 1, portfolio: 1, products: 2, spotlight: 2, contact: 3 }[here];
     if (i === undefined) { var u = document.getElementById(here); i = u && u.closest('#cases') ? 1 : 4; }
     if (i === tabNow) return; tabs.classList.toggle('back', i < tabNow); tabNow = i; tabs.style.setProperty('--t', i);
     $$('.tabs>:is(a,button)').forEach(function (e, j) { e.classList.toggle('at', j === i); if (e.tagName === 'A') j === i ? e.setAttribute('aria-current', 'true') : e.removeAttribute('aria-current'); });
@@ -325,7 +325,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (moved || dirty) {
       if (Math.abs(y - lastY) > 4) bar.classList.toggle('up', y > lastY && y > vh * 0.6);
       var tone = 'dark', under = null; tones().forEach(function (e) { var r = e.getBoundingClientRect(); if (r.top < 44 && r.bottom > 44) { tone = dark ? 'light' : e.dataset.tone; under = e; } }); bar.dataset.tone = tone;
-      here = under && under.id || (under && under.closest('section') || {}).id || ''; if (here !== wasHere) { wasHere = here; $$('#nav>a').forEach(function (l) { l.classList.toggle('at', l.getAttribute('href') === '#' + here); }); } glideTo(); tabGo(); scenes();
+      spots.forEach(function (e) { var r = e.getBoundingClientRect(); if (r.top <= vh * 0.4 && r.bottom > vh * 0.4) here = e.id || 'contact'; }); if (here !== wasHere) { wasHere = here; $$('#nav>a').forEach(function (l) { l.classList.toggle('at', l.getAttribute('href') === '#' + here); }); } glideTo(); tabGo(); scenes();
       var done = clamp(y / Math.max(1, root.scrollHeight - vh)); bar.style.setProperty('--p', done.toFixed(4)); top.style.setProperty('--p', done.toFixed(4)); top.classList.toggle('on', y > vh * 0.8);
       if (!reduce) sheets.forEach(function (e) { var r = e.getBoundingClientRect(); if (r.top > -80 && r.top < vh + 80) e.style.setProperty('--e', clamp(r.top / (vh * 0.7)).toFixed(3)); });
       if (under !== overEl) { overEl = under; bar.style.setProperty('--bb', under && !under.matches('.window') ? getComputedStyle(under).backgroundColor : dark || tone === 'light' ? '#0c2230' : '#dcebef'); }
