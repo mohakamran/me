@@ -13,7 +13,7 @@ Email: mohammadkamran1515@gmail.com
 - [LLM app and RAG development](https://kamranweb.vercel.app/services/llm-rag-development/): document search and assistants with citations
 - [AI automation](https://kamranweb.vercel.app/services/ai-automation/): workflows where AI drafts and people approve
 - [Laravel, React and Next.js web development](https://kamranweb.vercel.app/services/web-development/): SaaS, ERP, dashboards and stores
-- [All projects](https://kamranweb.vercel.app/projects/): 34 projects, nine with a full page
+- [All projects](https://kamranweb.vercel.app/projects/): 34 projects, eight with a full page, plus two games
 - [Research](https://kamranweb.vercel.app/research/): three first-author papers
 
 ## Key facts
@@ -34,8 +34,12 @@ Email: mohammadkamran1515@gmail.com
 - [JobAI Japan](https://github.com/mohakamran/jobai-japan): generates Japanese résumés (履歴書, 職務経歴書) with Gemini, plus job matching and an application tracker.
 - [LearnFlow AI](https://github.com/mohakamran/LearnFlow): GPT-4o turns a learning goal into a step-by-step roadmap (Laravel 12 API, React 19, Docker).
 
-## Spotlight project
+## Products (made and released by Muhammad Kamran; separate from the portfolio)
+- [The Last Frontier](https://kamranweb.vercel.app/products/the-last-frontier/): free jungle survival game for Mac and Windows, written in C++20 (bgfx, Jolt Physics, SDL3). One hunter and his horse, seven missions, four endings. Game website: https://mohakamran.github.io/the-last-frontier/ ; source: https://github.com/mohakamran/the-last-frontier
 - [MICHI 道 Japanese Driving Simulator](https://github.com/mohakamran/michi-driving-simulator) — live at https://michi-driving-sim.vercel.app (Windows and Mac apps at /downloads): open-source, browser-based 3-D driving simulator set in Japan (React 19, TypeScript, three.js / React Three Fiber). Four maps (driving school, town, mega city, countryside); 20 vehicles: cars, motorbikes (50–1300 cc) and e-bikes; 22 instructor lessons, 15 timed missions, Japanese signals with right-turn arrows and push-button crossings; 120 Hz physics and 20 Hz telemetry with CSV export for research. On the portfolio: https://kamranweb.vercel.app/#spotlight
+
+## Client website
+- [Fukuoka International Islamic School (FIIS)](https://fiis.ed.jp/): official website of an international school in Itoshima, Fukuoka, in English, Japanese and Arabic (Next.js, TypeScript, Tailwind CSS)
 
 ## More AI projects
 - [CVInsight](https://github.com/mohakamran/cvinsight-ai-resume-analyzer), [AceHire](https://github.com/mohakamran/acehire), [Sakura Learn](https://github.com/mohakamran/sakura-learn), [AI Engineering Academy](https://github.com/mohakamran/ai-engineering-academy)

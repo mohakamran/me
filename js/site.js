@@ -14,11 +14,12 @@ document.addEventListener('DOMContentLoaded', function () {
     $$('[data-r]').forEach(function (e) { e.innerHTML = R[e.dataset.r](); });
     I18N.apply(); root.dataset.built = I18N.lang;
   }
-  function refresh() { $$('.rise').forEach(split); stopNow = -1; step(stepNow); setSigns(); filterCards(); if (skill) showSkill(skill); layout(); watch(); }
+  var clips = new IntersectionObserver(function (es) { es.forEach(function (e) { var v = e.target; if (e.isIntersecting && !reduce) v.play().catch(function () {}); else v.pause(); }); }, { threshold: 0.3 });
+  function refresh() { clips.disconnect(); $$('[data-loop]').forEach(function (v) { v.muted = true; clips.observe(v); }); $$('.rise').forEach(split); stopNow = -1; step(stepNow); setSigns(); filterCards(); if (skill) showSkill(skill); layout(); watch(); }
 
   /* ---------- portfolio ---------- */
   function filterCards() {
-    var q = $('#find').value.trim().toLowerCase(), live = $('#live').checked, plain = !q && !live && filter === 'all', n = 0, hit = 0, max = all || !plain ? 99 : innerWidth < 560 ? 8 : 12;
+    var q = $('#find').value.trim().toLowerCase(), live = $('#live').checked, plain = !q && !live && filter === 'all', n = 0, hit = 0, max = all || !plain ? 99 : innerWidth < 560 ? 10 : 12;
     $$('#grid .card').forEach(function (c, i) {
       var e = IDX[i], ok = (filter === 'all' || (e.id && filter === 'web-app' ? !/^(ai|wordpress|javascript)$/.test(e.cat) : e.cat === filter)) && (!live || e.live) && (!q || q.split(/\s+/).every(function (w) { return e.text.toLowerCase().indexOf(w) > -1; }));
       if (ok) hit++; c.hidden = !(ok && n < max); if (!c.hidden) n++;
@@ -169,7 +170,7 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   /* ---------- reveal on view; numbers count every time they come back into view ---------- */
-  var RV = '.facts div,.toolset section,.caselist li,.card,.role,.edu article,.certs2 li,.offers article,.proc li,.pub,#qs details,.f-top>*,.about>div>p';
+  var RV = '.prod,.facts div,.toolset section,.caselist li,.card,.role,.edu article,.certs2 li,.offers article,.proc li,.pub,#qs details,.f-top>*,.about>div>p';
   var io = new IntersectionObserver(function (es) {
     es.forEach(function (e) {
       var el = e.target;

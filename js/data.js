@@ -294,11 +294,46 @@ window.SITE_DATA = {
         }
     ],
 
+    /* ---------- Products: things people can download, play or buy (not portfolio) ----------
+       To add one, copy a block. price: any text, e.g. { en: '¥1,500', ja: '1,500円' }.
+       video, page, note and highlights are optional; page: true writes /products/<id>/ from the texts here.   */
+    products: [
+        {
+            id: 'the-last-frontier', page: true, isNew: true,
+            image: 'img/projects/the-last-frontier.webp', image2: 'img/projects/the-last-frontier-2.webp', video: 'video/last-frontier-loop.mp4',
+            label: { en: 'Survival game', ja: 'サバイバルゲーム' },
+            title: { en: 'The Last Frontier', ja: 'The Last Frontier（ザ・ラスト・フロンティア）' },
+            price: { en: 'Free', ja: '無料' },
+            platforms: { en: 'Mac and Windows', ja: 'Mac・Windows' },
+            summary: { en: 'A jungle survival game about one hunter and his horse. A storm has taken their camp, and something hunts them after dark. Craft tools, ride, hunt, and last the night through seven missions and four endings.', ja: '一人の狩人と一頭の馬が主人公の、ジャングル・サバイバルゲーム。嵐で野営地を失い、夜になると何かが忍び寄ります。道具を作り、馬に乗り、狩りをして、7つのミッションと4つの結末に挑みます。' },
+            highlights: [
+                { en: 'A horse with a will of its own: feed it, treat its wounds and earn its trust, and it comes when you whistle', ja: '意思を持つ馬：餌を与え、傷を手当てして信頼を得ると、口笛で駆けつける' },
+                { en: 'A tiger that stalks at night, plus a leopard, crocodiles, elephants, buffalo, boars and cobras that react to you', ja: '夜に忍び寄るトラのほか、ヒョウ、ワニ、ゾウ、水牛、イノシシ、コブラが、プレイヤーに反応して行動' },
+                { en: 'Knife, axe, spear and bow, made by hand from stone, wood, fibre and hide', ja: '石・木・繊維・皮から、ナイフ、斧、槍、弓を手作り' },
+                { en: 'Seven story missions, seven side missions and four endings, then endless hunts that keep getting harder', ja: '7つのストーリーミッション、7つのサイドミッション、4つの結末。クリア後は、難しくなり続ける狩りに挑戦' },
+                { en: 'Day and night, storms and floods, three saved games, and a Hardcore mode with a single life', ja: '昼夜の変化、嵐や増水、3つのセーブデータ、一度きりの命で挑むハードコアモード' }
+            ],
+            note: { en: 'I wrote the game in C++20 with its own engine code on top of bgfx, Jolt Physics, SDL3 and miniaudio. No account is needed, and it plays without the internet. The apps are not signed by Apple or Microsoft yet, so the first start shows a warning; the download page explains how to open them. The Mac version is tested on an M1 MacBook Air. The Windows version is built and tested on automated machines so far.', ja: 'C++20で開発し、bgfx、Jolt Physics、SDL3、miniaudioの上に独自のエンジン部分を実装しています。アカウント登録は不要で、インターネットに接続しなくても遊べます。AppleやMicrosoftの署名はまだないため、初回起動時に警告が表示されます。開き方はダウンロードページで説明しています。Mac版はM1のMacBook Airで動作を確認済みです。Windows版は、現時点では自動化された環境でのビルドとテストのみ行っています。' },
+            stack: ['C++20', 'bgfx', 'Jolt Physics', 'SDL3', 'CMake'],
+            links: { site: 'https://mohakamran.github.io/the-last-frontier/', mac: 'https://github.com/mohakamran/the-last-frontier/releases/latest/download/TheLastFrontier-macOS.zip', win: 'https://github.com/mohakamran/the-last-frontier/releases/latest/download/TheLastFrontier-Windows.zip', help: 'https://mohakamran.github.io/the-last-frontier/download.html', github: 'https://github.com/mohakamran/the-last-frontier' }
+        },
+        {
+            id: 'michi-driving-simulator', more: '#spotlight',
+            image: 'img/projects/michi.webp', wide: 'img/projects/michi-wide.webp',
+            label: { en: 'Driving simulator', ja: '運転シミュレーター' },
+            title: { en: 'MICHI 道', ja: 'MICHI 道（みち）' },
+            price: { en: 'Free', ja: '無料' },
+            platforms: { en: 'Browser, Windows and Mac', ja: 'ブラウザ・Windows・Mac' },
+            summary: { en: 'Learn to drive the Japanese way. Four maps, 20 vehicles from kei cars to e-bikes, 22 lessons with a spoken instructor, and traffic that behaves like real drivers.', ja: '日本の交通ルールで運転を学べるシミュレーター。4つのマップ、軽自動車から電動アシスト自転車まで20種類の乗り物、音声で教えてくれる22の教習レッスン、本物らしく動く交通を収録しています。' },
+            links: { play: 'https://michi-driving-sim.vercel.app', apps: 'https://michi-driving-sim.vercel.app/downloads' }
+        }
+    ],
+
     /* ---------- All projects grid (case studies above are added automatically) ----------
        category: web-app | ai | wordpress | ecommerce | javascript                    */
     archive: [
         /* Web apps */
-        { image: 'img/projects/michi.webp', category: 'web-app', isNew: true, title: { en: 'MICHI 道 — Japanese Driving Simulator', ja: 'MICHI 道（日本の運転シミュレーター）' }, desc: { en: 'Open-source 3-D driving simulator set in Japan: four maps, 20 vehicles from kei cars to e-bikes, 22 driving lessons and AI traffic.', ja: '日本が舞台のオープンソース3D運転シミュレーター。4つのマップ、軽自動車から電動アシスト自転車まで20種類の乗り物、22の教習レッスン、AI車両の交通。' }, tags: ['React 19', 'TypeScript', 'three.js'], github: 'https://github.com/mohakamran/michi-driving-simulator', live: 'https://michi-driving-sim.vercel.app' },
+        { image: 'img/projects/fiis.webp', category: 'web-app', isNew: true, title: { en: 'Fukuoka International Islamic School', ja: '福岡インターナショナルイスラミックスクール（FIIS）' }, desc: { en: 'The official website I built for an international school in Itoshima, Fukuoka: school and Academy pages in English, Japanese and Arabic, course search, trial-class booking and online class registration.', ja: '福岡県糸島市のインターナショナルスクールの公式サイトを制作。英語・日本語・アラビア語に対応し、学校とアカデミーの紹介、コース検索、無料体験の予約、オンライン授業の申し込みを備えています。' }, tags: ['Next.js', 'TypeScript', 'Tailwind CSS'], search: 'FIIS fiis.ed.jp school education client website 学校', live: 'https://fiis.ed.jp/' },
         { image: 'img/projects/pinspire.webp', category: 'web-app', isNew: true, title: { en: 'Pinspire', ja: 'Pinspire（ビジュアル発見アプリ）' }, desc: { en: 'Full-stack visual discovery app with a masonry feed, boards and pin details — Next.js 16 front end on a Laravel 13 REST API.', ja: 'メイソンリー型フィード、ボード、ピン詳細を備えたビジュアル発見アプリ。Next.js 16のフロントエンドとLaravel 13のREST API。' }, tags: ['Next.js 16', 'Laravel 13'], github: 'https://github.com/mohakamran/pinspire' },
         { image: 'img/projects/stayease.webp', category: 'web-app', title: { en: 'StayEase — Property Booking Platform', ja: 'StayEase（宿泊予約プラットフォーム）' }, desc: { en: 'An Airbnb-style booking platform with guest and host roles, search, conflict-free bookings, payments and reviews (Django REST + React).', ja: 'ゲスト／ホストの権限、検索、日程が重複しない予約、決済、レビューを備えたAirbnb風の予約プラットフォーム（Django REST＋React）。' }, tags: ['Django REST', 'React'], github: 'https://github.com/mohakamran/stayease' },
         { image: 'img/projects/task-manager.webp', category: 'web-app', title: { en: 'MERN Task Manager', ja: 'MERNタスク管理アプリ' }, desc: { en: 'A full-stack task manager with JWT accounts and a drag-and-drop board across Pending, Working and Completed.', ja: 'JWT認証のアカウントと、「未着手・作業中・完了」を移動できるドラッグ＆ドロップのボードを備えたタスク管理アプリ。' }, tags: ['MongoDB', 'React'], github: 'https://github.com/mohakamran/task-manager' },

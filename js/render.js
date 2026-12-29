@@ -28,7 +28,7 @@
         .concat(D.archive.map(function (p) { return { p: p, cat: p.category, ai: p.category === 'ai', desc: p.desc, tags: p.tags || [], live: p.live, github: p.github, text: [p.title.en, p.title.ja, p.desc.en, p.desc.ja, (p.tags || []).join(' '), p.search || ''].join(' ') }; }));
     }
     R.index = index;
-    R.url = function (id) { return (c.lang() === 'ja' ? '/ja' : '') + '/projects/' + id + '/'; };
+    R.url = function (id, dir) { return (c.lang() === 'ja' ? '/ja' : '') + '/' + (dir || 'projects') + '/' + id + '/'; };
     R.links = function (l, cls) { return (l.live ? '<a class="' + cls + '" href="' + l.live + '" ' + OUT + '>' + ic('globe') + k('archive.viewLive') + '</a>' : '') + (l.github ? '<a class="' + cls + '" href="' + l.github + '" ' + OUT + '>' + ic('github', 1) + k('archive.viewCode') + '</a>' : ''); };
     R.cases = function () {
       var one = function (p, lead) {
@@ -93,6 +93,13 @@
     R.card = function (e) {
       var i = e.p.image, n = tx(e.p.title), m = '<img src="' + img(i.replace('.webp', '-sm.webp')) + '" width="640" height="400" loading="lazy" alt="' + (c.lang() === 'ja' ? n + 'の画面（' + esc(e.tags.slice(0, 2).join('・')) + '）' : 'Screenshot of ' + n + ' (' + esc(e.tags.slice(0, 2).join(', ')) + ')') + '">', to = e.live || e.github;
       return '<li class="card">' + (e.id ? '<button type="button" class="thumb" data-story="' + e.id + '">' + m + '<em>' + k('archive.featured') + '</em></button>' : to ? '<a class="thumb" href="' + to + '" ' + OUT + ' tabindex="-1">' + m + '</a>' : '<div class="thumb">' + m + '</div>') + '<h3>' + n + '</h3><p>' + tx(e.desc) + '</p><p class="tags">' + esc(e.tags.join(', ')) + '</p><p class="go">' + (e.id ? '<a href="' + R.url(e.id) + '" data-story="' + e.id + '">' + ic('book-open') + k('work.caseStudy') + '</a>' : '') + R.links(e, '') + '</p></li>';
+    };
+    R.products = function () {
+      return D.products.map(function (p) {
+        var l = p.links, w = p.wide || p.image, cap = p.video ? '<video muted loop playsinline preload="none" data-loop poster="' + img(w) + '" width="1280" height="720" aria-hidden="true" tabindex="-1"><source src="' + img(p.video) + '" type="video/mp4"></video>' : '<img src="' + img(w) + '" width="1280" height="720" loading="lazy" alt="' + tx(p.title) + '">';
+        var a = function (h, i, key, b, cls) { return h ? '<a class="' + (cls || 'btn line') + '" href="' + h + '"' + (h[0] === '#' || h[0] === '/' ? '' : ' ' + OUT) + '>' + (i ? ic(i, b) : '') + '<span>' + k(key) + '</span></a>' : ''; };
+        return '<li class="prod" id="product-' + p.id + '"><div class="prod-m">' + cap + '</div><div class="prod-t"><p class="prod-k">' + tx(p.label) + '</p><h3>' + tx(p.title) + '</h3><p>' + tx(p.summary) + '</p><dl><div><dt>' + k('prod.price') + '</dt><dd>' + tx(p.price) + '</dd></div><div><dt>' + k('prod.on') + '</dt><dd>' + tx(p.platforms) + '</dd></div></dl><p class="acts">' + a(l.play, 'gamepad', 'prod.play', 0, 'btn') + a(l.mac, 'apple', 'prod.mac', 1, 'btn') + a(l.win, 'windows', 'prod.win', 1, 'btn') + a(l.apps, 'download', 'prod.apps') + '</p><p class="go">' + a(p.page ? R.url(p.id, 'products') : p.more, 'book-open', 'prod.more', 0, ' ') + a(l.site, 'globe', 'prod.site', 0, ' ') + '</p></div></li>';
+      }).join('');
     };
     R.portfolio = function () { return index().map(R.card).join(''); };
     R.story = function (id) {
