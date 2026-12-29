@@ -2,7 +2,7 @@
 document.addEventListener('DOMContentLoaded', function () {
   'use strict';
   var $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return Array.from((r || document).querySelectorAll(s)); };
-  var t = I18N.t, pick = I18N.pick, D = SITE_DATA, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches || /[?&]still/.test(location.search);
+  var t = I18N.t, pick = I18N.pick, D = SITE_DATA, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches || (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && /[?&]still/.test(location.search));
   var esc = function (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }, tx = function (o) { return esc(pick(o)); }, k = function (key) { return esc(t(key)); };
   var clamp = function (v) { return Math.max(0, Math.min(1, v)); }, out = 'target="_blank" rel="noopener"';
   document.documentElement.classList.add(reduce ? 'no-motion' : 'motion');
@@ -171,17 +171,21 @@ document.addEventListener('DOMContentLoaded', function () {
 
   /* ---------- reveal on view; numbers count every time they come back into view ---------- */
   var RV = '.prod,.facts div,.toolset section,.caselist li,.card,.role,.edu article,.certs2 li,.offers article,.proc li,.pub,#qs details,.f-top>*,.about>div>p';
+  var MV = '.band .sub,.case-t>*,.case .shot,.stats li,.ride ol li,.bar2>*,.askw>*,.process>*,.end-in>*,#contact-form>*,.two-lab .lab,.band h3.mid,#lane,.pl3>*,.about .acts';   // quieter parts: a soft rise
+  // everything plays again each time it comes back, from below on the way down and from above on the way up;
+  // it is only put back once it is completely off the screen, so nothing disappears while someone is looking
   var io = new IntersectionObserver(function (es) {
     es.forEach(function (e) {
-      var el = e.target;
-      if (e.isIntersecting) { if (!el.classList.contains('in')) { el.classList.add('in'); if (el.dataset.n) count(el); } }
-      else if (el.dataset.n) { el.classList.remove('in'); el._run = (el._run || 0) + 1; el.textContent = (+el.dataset.n).toLocaleString('en'); }
-      else if (e.boundingClientRect.top > innerHeight) el.classList.remove('in');   // below the screen again: play once more on the way down
+      var el = e.target, c = el.classList;
+      if (e.isIntersecting && (e.intersectionRatio >= 0.12 || e.intersectionRect.height > innerHeight * 0.25)) { if (!c.contains('in')) { c.add('in'); if (el.dataset.n) count(el); } }
+      else if (!e.isIntersecting) { c.remove('in'); c.toggle('up', e.boundingClientRect.height > 0 && e.boundingClientRect.top < 0); if (el.dataset.n) { el._run = (el._run || 0) + 1; el.textContent = (+el.dataset.n).toLocaleString('en'); } }
     });
-  }, { threshold: 0.12 });
+  }, { threshold: [0, 0.12, 0.3] });
   function watch() {
+    $$('.pl3 b').forEach(function (b) { if (!b.firstElementChild) b.innerHTML = esc(b.textContent).replace(/\d+/, '<span data-n="$&">$&</span>'); });
     $$(RV).forEach(function (e) { e.classList.add('rv'); e.style.setProperty('--d', Array.prototype.indexOf.call(e.parentNode.children, e) % 4); });
-    io.disconnect(); $$('.rise,.portrait,[data-n],.rv').forEach(function (e) { io.observe(e); });
+    $$(MV).forEach(function (e) { if (e.matches('.rv,.rise')) return; e.classList.add('mv'); e.style.setProperty('--d', Array.prototype.indexOf.call(e.parentNode.children, e) % 6); });
+    io.disconnect(); $$('.rise,.portrait,[data-n],.rv,.mv').forEach(function (e) { io.observe(e); });
   }
   function count(el) {   // each run owns the number, so a quick scroll can never leave two runs fighting or a half-way value
     var n = +el.dataset.n, id = el._run = (el._run || 0) + 1, s = 0, ms = 900 + Math.min(900, n * 14); if (reduce) return; el.style.minWidth = String(n).length + 'ch'; el.textContent = '0';
@@ -282,15 +286,25 @@ document.addEventListener('DOMContentLoaded', function () {
 
   /* ---------- education flight, experience cable, research wave ---------- */
   var flight = $('#flight'), route = $('#route'), ship = $('#ship'), roles = $('#roles'), LEN = route.getTotalLength();
+  var km = $('.kmn'), fu = 0, goal = 1, idle = 0, drawn = '';
+  // the rocket flies to Japan on the way down and back to Pakistan on the way up; when the page rests it always sets off for Japan again
+  function flightTick(dt, dy) {
+    var r = flight.getBoundingClientRect(); if (r.top > vh) { fu = 0; goal = 1; } else if (r.bottom < 0) { fu = 1; goal = 0; }
+    if (r.top > vh || r.bottom < 0) return;
+    if (dy > 1) goal = 1; else if (dy < -1) goal = 0; idle = Math.abs(dy) > 1 ? 0 : idle + dt; if (idle > 0.7 && !goal && !fu) goal = 1;
+    if (r.top < vh * 0.8 && r.bottom > vh * 0.14) fu = clamp(fu + (goal ? dt : -dt) / 2.4);
+    var k = fu + '|' + goal; if (k !== drawn) { drawn = k; fly(fu * fu * (3 - 2 * fu)); }
+  }
   function fly(f) {
+    km.textContent = Math.round(5200 * f).toLocaleString('en');
     route.style.setProperty('--f', f.toFixed(4)); var a = route.getPointAtLength(LEN * f), b = route.getPointAtLength(Math.min(LEN, LEN * f + 2)), c = route.getPointAtLength(Math.max(0, LEN * f - 2));
-    ship.setAttribute('transform', 'translate(' + a.x.toFixed(1) + ' ' + a.y.toFixed(1) + ') rotate(' + (Math.atan2(b.y - c.y, b.x - c.x) * 57.3).toFixed(1) + ') scale(' + (innerWidth < 700 ? 1.7 : 1.15) + ')');
+    ship.setAttribute('transform', 'translate(' + a.x.toFixed(1) + ' ' + a.y.toFixed(1) + ') rotate(' + (Math.atan2(b.y - c.y, b.x - c.x) * 57.3 + (goal ? 0 : 180)).toFixed(1) + ') scale(' + (innerWidth < 700 ? 1.7 : 1.15) + ')');
   }
   var hangs = $('.hangs');
   function scenes() {
     var h = hangs.getBoundingClientRect(); if (!reduce) hangs.style.setProperty('--b', clamp((vh * 0.96 - h.top) / (vh * 0.5)).toFixed(4));   // the stats bridge builds on the way down and un-builds on the way up
-    var r = flight.getBoundingClientRect(); if (r.top < vh * 1.2 && r.bottom > -100) fly(reduce ? 1 : clamp((vh * 0.92 - r.top) / (vh * 0.62)));
-    r = roles.getBoundingClientRect(); if (!reduce && r.top < vh * 1.2 && r.bottom > -100) { roles.style.setProperty('--t', clamp((vh * 0.62 - r.top) / r.height).toFixed(4)); $$('.role').forEach(function (e) { e.classList.toggle('lit', e.getBoundingClientRect().top < vh * 0.6); }); }
+    if (reduce && drawn !== 'end') { drawn = 'end'; fly(1); }
+    var r = roles.getBoundingClientRect(); if (!reduce && r.top < vh * 1.2 && r.bottom > -100) { roles.style.setProperty('--t', clamp((vh * 0.62 - r.top) / r.height).toFixed(4)); $$('.role').forEach(function (e) { e.classList.toggle('lit', e.getBoundingClientRect().top < vh * 0.6); }); }
   }
   function canvasLoop(cv, draw) {   // runs only while on screen
     var x = cv.getContext('2d'), on = false, W = 0, H = 0;
@@ -321,7 +335,7 @@ document.addEventListener('DOMContentLoaded', function () {
   function frame(now) {
     requestAnimationFrame(frame); if (lenis) lenis.raf(now);
     var dt = Math.min(0.05, (now - last) / 1000); last = now;
-    var y = scrollY, moved = y !== lastY;
+    var y = scrollY, moved = y !== lastY; if (!reduce) flightTick(dt, y - lastY);
     if (moved || dirty) {
       if (Math.abs(y - lastY) > 4) bar.classList.toggle('up', y > lastY && y > vh * 0.6);
       var tone = 'dark', under = null; tones().forEach(function (e) { var r = e.getBoundingClientRect(); if (r.top < 44 && r.bottom > 44) { tone = dark ? 'light' : e.dataset.tone; under = e; } }); bar.dataset.tone = tone;

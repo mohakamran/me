@@ -418,3 +418,10 @@ html:not(.at-top) .lamp-tip.on:not(.lamp:is(:hover,:focus-visible)+.lamp-tip){op
 @media(min-width:561px) and (max-width:1179px){.pg .more li:nth-child(3):last-child{grid-column:1/-1}.pg .more li:nth-child(3):last-child{display:flow-root}.pg .more li:nth-child(3):last-child img{float:left;width:calc(50% - 10px);margin:0 20px 0 0}}
 @media(min-width:700px) and (max-width:1179px){.pair .shot .met,.pair .shot .tab~.met{gap:8px;padding:11px 12px 8px;max-width:56%;font-size:.88rem}.pair .met strong{font-size:1.7rem;flex:none}}
 @media(min-width:700px) and (max-width:999px){:lang(ja) .pair .case h3{font-size:1.22rem}}
+/* replay on scroll: from below going down, from above going up */
+.motion .rv.up:not(.in){transform:translateY(-46px)}.js .rise.up:not(.in) .w>i{transform:translateY(-112%)}
+.motion .mv{opacity:0;translate:0 34px;transition:opacity .7s calc(var(--d,0)*70ms),translate .9s calc(var(--d,0)*70ms) var(--ease)}.motion .mv.up{translate:0 -34px}.motion .mv.in{opacity:1;translate:none}
+.kmn{display:inline-block;min-width:2.6em;text-align:right;font-variant-numeric:tabular-nums}
+@media print{.motion :is(.rv,.mv){opacity:1!important;transform:none!important;translate:none!important}}
+/* nothing that swings or flies inside a section may widen the page */
+main>section,footer{overflow-x:clip}
